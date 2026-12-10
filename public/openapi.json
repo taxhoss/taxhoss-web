@@ -1,0 +1,213 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TaxHoss.com Form 7004 e-File API (Draft)",
+    "version": "0.1.0-draft",
+    "summary": "Zero-account IRS Form 7004 business tax extension validation, mobile checkout link generation, and IRS MeF status polling.",
+    "description": "Pre-Launch / Early Access specification — Pending IRS MeF Certification. TaxHoss.com is not yet an Authorized IRS e-file Provider. Endpoints mirror the public zero-auth Remote MCP tools (validate_7004, create_checkout_link, check_status).",
+    "contact": {
+      "name": "TaxHoss.com",
+      "url": "https://taxhoss.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.taxhoss.com",
+      "description": "Production API (activates after IRS MeF ATS certification)"
+    }
+  ],
+  "paths": {
+    "/v1/7004/validate": {
+      "post": {
+        "operationId": "validate_7004",
+        "summary": "Statelessly validate IRS Form 7004 fields",
+        "description": "Validates EIN format, 4-character IRS Name Control, US address/ZIP, Form Code (09, 25, 12), and tax year without persisting PII.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Form7004ValidationRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validation result",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Form7004ValidationResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/7004/checkout-link": {
+      "post": {
+        "operationId": "create_checkout_link",
+        "summary": "Generate a 1-click mobile review & Apple Pay checkout URL ($9 flat)",
+        "description": "Creates a 30-minute ephemeral checkout token. Payment, IRC §7216 consent, and IRS anti-fraud telemetry are captured in the taxpayer's browser before IRS MeF transmission.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CheckoutLinkRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Checkout link created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CheckoutLinkResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/7004/status/{filing_id}": {
+      "get": {
+        "operationId": "check_status",
+        "summary": "Check IRS MeF filing and acknowledgement status",
+        "parameters": [
+          {
+            "name": "filing_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "minLength": 8, "maxLength": 64 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current filing status",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FilingStatusResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UsAddress": {
+        "type": "object",
+        "required": ["street", "city", "state", "zip"],
+        "properties": {
+          "street": { "type": "string", "minLength": 2, "maxLength": 35 },
+          "street2": { "type": "string", "maxLength": 35 },
+          "city": { "type": "string", "minLength": 2, "maxLength": 22 },
+          "state": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "zip": { "type": "string", "pattern": "^\\d{5}(-?\\d{4})?$" }
+        }
+      },
+      "Form7004ValidationRequest": {
+        "type": "object",
+        "required": ["entity_name", "ein", "form_code", "tax_year", "address"],
+        "properties": {
+          "entity_name": { "type": "string", "minLength": 2, "maxLength": 75 },
+          "ein": { "type": "string", "pattern": "^\\d{2}-?\\d{7}$" },
+          "name_control": { "type": "string", "pattern": "^[A-Z0-9&-]{1,4}$" },
+          "form_code": {
+            "type": "string",
+            "enum": ["09", "25", "12"],
+            "description": "09 = Form 1065, 25 = Form 1120-S, 12 = Form 1120"
+          },
+          "tax_year": { "type": "integer", "minimum": 2025, "maximum": 2027 },
+          "is_fiscal_year": { "type": "boolean", "default": false },
+          "tax_year_start": { "type": "string", "format": "date" },
+          "tax_year_end": { "type": "string", "format": "date" },
+          "address": { "$ref": "#/components/schemas/UsAddress" },
+          "tentative_tax_usd": { "type": "number", "minimum": 0, "default": 0 },
+          "payments_and_credits_usd": { "type": "number", "minimum": 0, "default": 0 }
+        }
+      },
+      "Form7004ValidationResponse": {
+        "type": "object",
+        "required": ["valid", "derived_name_control", "errors", "warnings"],
+        "properties": {
+          "valid": { "type": "boolean" },
+          "derived_name_control": { "type": "string" },
+          "form_label": { "type": "string" },
+          "original_due_date": { "type": "string", "format": "date" },
+          "extended_due_date": { "type": "string", "format": "date" },
+          "balance_due_usd": { "type": "number" },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["field", "code", "message"],
+              "properties": {
+                "field": { "type": "string" },
+                "code": { "type": "string" },
+                "message": { "type": "string" }
+              }
+            }
+          },
+          "warnings": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "CheckoutLinkRequest": {
+        "allOf": [
+          { "$ref": "#/components/schemas/Form7004ValidationRequest" },
+          {
+            "type": "object",
+            "required": ["receipt_email"],
+            "properties": {
+              "receipt_email": { "type": "string", "format": "email" }
+            }
+          }
+        ]
+      },
+      "CheckoutLinkResponse": {
+        "type": "object",
+        "required": ["filing_id", "checkout_url", "expires_at", "price_usd"],
+        "properties": {
+          "filing_id": { "type": "string" },
+          "checkout_url": { "type": "string", "format": "uri" },
+          "expires_at": { "type": "string", "format": "date-time" },
+          "price_usd": { "type": "number", "example": 9 },
+          "status": { "type": "string", "enum": ["pending_payment", "waitlist_preview"] }
+        }
+      },
+      "FilingStatusResponse": {
+        "type": "object",
+        "required": ["filing_id", "status", "updated_at"],
+        "properties": {
+          "filing_id": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_payment",
+              "expired",
+              "paid_queued",
+              "transmitted_to_irs",
+              "irs_accepted",
+              "irs_rejected"
+            ]
+          },
+          "irs_submission_id": { "type": ["string", "null"] },
+          "accepted_at": { "type": ["string", "null"], "format": "date-time" },
+          "extended_due_date": { "type": ["string", "null"], "format": "date" },
+          "confirmation_pdf_url": { "type": ["string", "null"], "format": "uri" },
+          "irs_rejection_errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["rule_number", "message"],
+              "properties": {
+                "rule_number": { "type": "string" },
+                "message": { "type": "string" }
+              }
+            }
+          },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

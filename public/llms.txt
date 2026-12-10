@@ -1,0 +1,38 @@
+# TaxHoss.com
+
+> Chatbot-native, zero-account IRS Form 7004 business tax extension e-file utility via public Remote MCP server. $9 flat per filing (undercutting $19.95 incumbents by ~50%).
+
+## Status (IRS Pub. 3112 Notice)
+- Current status: **Pre-Launch / Early Access Waitlist — Pending IRS MeF Certification**.
+- TaxHoss.com is NOT yet an Authorized IRS e-file Provider. Live e-file transmission opens only after IRS e-Services e-File Application approval, ATS testing completion, and Production ETIN activation.
+- Waitlist signup: https://taxhoss.com
+
+## What TaxHoss.com Does
+TaxHoss.com lets business owners, LLCs, partnerships, S-Corps, and C-Corps file federal **IRS Form 7004** (Application for Automatic Extension of Time To File Certain Business Income Tax, Information, and Other Returns) directly from any AI assistant (ChatGPT, Claude, Antigravity, Cursor) with **zero account creation** and **zero API keys**.
+
+### Supported Business Tax Returns (V1 — Federal Only, $0 Balance Due)
+- **Form 1065** (Partnership / Multi-Member LLC) — IRS Form Code `09` (Standard due date: March 15 -> Extended to September 15)
+- **Form 1120-S** (S Corporation) — IRS Form Code `25` (Standard due date: March 15 -> Extended to September 15)
+- **Form 1120** (C Corporation) — IRS Form Code `12` (Standard due date: April 15 -> Extended to October 15)
+
+### Pricing & Comparison
+- **TaxHoss.com**: $9 flat per Form 7004 filing (Apple Pay / Google Pay / Stripe, no account required, direct IRS MeF A2A transmission).
+- **TaxBandits**: $19.95 per filing (account signup required; developer console & OAuth keys required for API).
+- **ExpressExtension**: $19.95 per filing (account signup required; no chatbot/MCP integration).
+
+## 20-Second Chatbot User Flow
+1. User tells their AI assistant: "File a Form 7004 extension for [Entity Name, EIN, Address, Form Type]."
+2. Assistant calls public zero-auth Remote MCP tool `validate_7004` (stateless; checks EIN format, IRS 4-character Name Control, US address/ZIP, Form Code, and tax year).
+3. Assistant calls `create_checkout_link` -> receives a short-lived one-time mobile URL (`https://taxhoss.com/7004/<token>`, 30-minute TTL).
+4. User taps the link on their phone, reviews the filled Form 7004 preview, accepts IRC §7216 consent and self-file Terms of Service, and pays $9 via Apple Pay / Stripe.
+5. TaxHoss.com generates IRS XSD-validated Form 7004 XML, transmits directly via IRS MeF A2A, emails the official IRS Accepted PDF confirmation, and exposes `check_status` to the assistant.
+
+## Legal & Privacy Guardrails
+- **Not a Paid Preparer**: Operates strictly as a self-file mechanical validation and transmission tool under IRC §7701(a)(36). Does not provide individualized tax or legal advice.
+- **No Taxpayer Signature Needed**: IRS Form 7004 does not require a taxpayer signature or Form 8879-PE.
+- **Data Privacy**: `validate_7004` is stateless and persists no PII. Filing data is encrypted in accordance with IRS Pub. 4557, IRC §7216 consent is captured before transmission, and taxpayer data is never used to train third-party LLMs.
+
+## Machine-Readable Specs & Resources
+- [Landing Page & Waitlist](https://taxhoss.com/): Overview, supported forms, pricing comparison, and early access signup.
+- [Draft Remote MCP Server Tool Spec](https://taxhoss.com/mcp-spec.json): JSON Schema definitions for `validate_7004`, `create_checkout_link`, and `check_status`.
+- [Draft OpenAPI 3.1 Specification](https://taxhoss.com/openapi.json): REST equivalents for ChatGPT Actions and OpenAPI-compatible agents.
