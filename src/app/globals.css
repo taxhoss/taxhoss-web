@@ -8,6 +8,23 @@
   }
 
   body {
-    @apply bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200;
+    @apply bg-white text-night antialiased selection:bg-volt/40 selection:text-night;
   }
+}
+
+.sphere-dot-grid {
+  background-image: radial-gradient(
+    rgba(153, 255, 75, 0.16) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+.sphere-radial-glow {
+  background: radial-gradient(
+    60% 50% at 50% 45%,
+    rgba(58, 75, 9, 0.42) 0%,
+    rgba(153, 255, 75, 0.06) 45%,
+    rgba(13, 14, 13, 0) 78%
+  );
 }

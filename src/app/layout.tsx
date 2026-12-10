@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import { FAQ_ITEMS, SITE_CONFIG } from "@/lib/config";
 import "./globals.css";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -93,8 +101,11 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans">
+    <html
+      lang="en"
+      className={`${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="font-sans bg-white text-night antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

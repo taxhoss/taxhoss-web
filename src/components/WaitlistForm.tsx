@@ -10,7 +10,11 @@ const ENTITY_OPTIONS = [
   { value: "pro", label: "CPA / Bookkeeper / Tax Pro" },
 ];
 
-export function WaitlistForm() {
+interface WaitlistFormProps {
+  variant?: "dark" | "light";
+}
+
+export function WaitlistForm({ variant = "dark" }: WaitlistFormProps) {
   const [email, setEmail] = useState("");
   const [entityType, setEntityType] = useState("1065");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -44,7 +48,8 @@ export function WaitlistForm() {
 
       setStatus("success");
       setMessage(
-        data.message ?? "You're on the early access waitlist. We'll email you once IRS MeF certification is live."
+        data.message ??
+          "You're on the early access waitlist. We'll email you once IRS MeF certification is live."
       );
       setEmail("");
     } catch {
@@ -53,13 +58,18 @@ export function WaitlistForm() {
     }
   }
 
+  const isDark = variant === "dark";
+
   return (
-    <div className="w-full max-w-xl">
-      <form
-        onSubmit={handleSubmit}
-        className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-2xl shadow-emerald-950/20 backdrop-blur"
-      >
-        <div className="flex flex-col gap-3 sm:flex-row">
+    <div id="waitlist" className="mx-auto w-full max-w-xl">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+        <div
+          className={`flex flex-col gap-2 rounded-2xl p-1.5 sm:flex-row sm:items-center sm:rounded-full ${
+            isDark
+              ? "border border-white/20 bg-white/[0.06] backdrop-blur-md"
+              : "border border-stone60 bg-white shadow-sm"
+          }`}
+        >
           <label htmlFor="waitlist-email" className="sr-only">
             Work or personal email
           </label>
@@ -68,23 +78,34 @@ export function WaitlistForm() {
             type="email"
             required
             autoComplete="email"
-            placeholder="you@company.com"
+            placeholder="Enter your email for early access"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={status === "submitting"}
-            className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 disabled:opacity-60"
+            className={`min-h-[44px] flex-1 bg-transparent px-4 text-sm focus:outline-none disabled:opacity-60 ${
+              isDark
+                ? "text-white placeholder:text-white/45"
+                : "text-night placeholder:text-inkMuted"
+            }`}
           />
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/50 disabled:cursor-not-allowed disabled:opacity-60"
+            className={`inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-full px-6 text-sm font-medium transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
+              isDark
+                ? "bg-white text-night hover:bg-volt"
+                : "bg-night text-white hover:bg-midnight"
+            }`}
           >
             {status === "submitting" ? "Joining..." : "Join Early Access"}
           </button>
         </div>
 
-        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
-          <label htmlFor="waitlist-entity" className="text-xs text-slate-400">
+        <div className="flex flex-col items-center justify-center gap-2 sm:flex-row">
+          <label
+            htmlFor="waitlist-entity"
+            className={`text-xs ${isDark ? "text-white/55" : "text-inkMuted"}`}
+          >
             Primary filing type:
           </label>
           <select
@@ -92,10 +113,14 @@ export function WaitlistForm() {
             value={entityType}
             onChange={(e) => setEntityType(e.target.value)}
             disabled={status === "submitting"}
-            className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none"
+            className={`rounded-full px-3.5 py-1.5 text-xs transition focus:outline-none ${
+              isDark
+                ? "border border-white/15 bg-midnight text-white/85 focus:border-volt/60"
+                : "border border-borderGrey bg-stone20 text-night focus:border-night"
+            }`}
           >
             {ENTITY_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
+              <option key={opt.value} value={opt.value} className="bg-night text-white">
                 {opt.label}
               </option>
             ))}
@@ -104,18 +129,28 @@ export function WaitlistForm() {
       </form>
 
       {status === "success" && (
-        <p className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-300">
+        <p
+          className={`mt-3 rounded-xl px-4 py-2.5 text-center text-sm ${
+            isDark
+              ? "border border-volt/30 bg-volt/10 text-volt"
+              : "border border-forest/20 bg-mint text-night"
+          }`}
+        >
           {message}
         </p>
       )}
 
       {status === "error" && (
-        <p className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-sm text-rose-300">
+        <p className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-center text-sm text-rose-300">
           {message}
         </p>
       )}
 
-      <p className="mt-2.5 text-xs text-slate-500">
+      <p
+        className={`mt-3 text-center text-xs ${
+          isDark ? "text-white/45" : "text-inkMuted"
+        }`}
+      >
         One launch notification ahead of the March 15 deadline. No spam. Never sold.
       </p>
     </div>
