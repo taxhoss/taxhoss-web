@@ -38,16 +38,20 @@ export async function POST(request: NextRequest) {
   const resendApiKey = process.env.RESEND_API_KEY;
   const resendAudienceId = process.env.RESEND_AUDIENCE_ID;
 
-  // Adapter 1: Supabase REST insert (zero extra SDK dependency)
+  // Adapter 1: Supabase REST insert (supports both new sb_secret_... keys and legacy service_role JWTs)
   if (supabaseUrl && supabaseKey) {
+    const supabaseHeaders: Record<string, string> = {
+      "Content-Type": "application/json",
+      apikey: supabaseKey,
+      Prefer: "resolution=ignore-duplicates",
+    };
+    if (supabaseKey.startsWith("eyJ")) {
+      supabaseHeaders.Authorization = `Bearer ${supabaseKey}`;
+    }
+
     const res = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/waitlist_signups`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-        Prefer: "resolution=ignore-duplicates",
-      },
+      headers: supabaseHeaders,
       body: JSON.stringify({
         email,
         entity_type: entityType,

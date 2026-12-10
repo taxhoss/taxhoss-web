@@ -156,7 +156,7 @@ export default function HomePage() {
                       </p>
                     </div>
                     <span className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-950">
-                       Pay {SITE_CONFIG.priceDisplay}
+                      Apple Pay {SITE_CONFIG.priceDisplay}
                     </span>
                   </div>
                   <p className="mt-2.5 text-xs text-slate-400">
