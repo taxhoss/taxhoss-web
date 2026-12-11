@@ -39,11 +39,10 @@ const TRUST_GUARANTEES = [
 ];
 
 const TOP_SELLING_POINTS = [
-  "$9 Flat Per Filing",
-  "No Subscriptions",
-  "No Account Required",
-  "Works With Any AI",
-  "Zero-PII Pre-Flight Validator",
+  "No Upselling",
+  "No Accounts",
+  "No Nonsense",
+  "Under 5 Minutes",
 ];
 
 export default function HomePage() {
