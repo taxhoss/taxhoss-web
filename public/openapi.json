@@ -7,7 +7,7 @@
     "description": "Pre-Launch / Early Access specification — Pending IRS MeF Certification. TaxHoss.com is not yet an Authorized IRS e-file Provider. Endpoints mirror the public zero-auth Remote MCP tools (validate_7004, create_checkout_link, check_status).",
     "contact": {
       "name": "TaxHoss.com",
-      "url": "https://taxhoss.com"
+      "url": "https://www.taxhoss.com"
     }
   },
   "servers": [

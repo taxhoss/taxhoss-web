@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { FAQ_ITEMS, SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG } from "@/lib/config";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,9 +17,20 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+const bingVerification = process.env.BING_SITE_VERIFICATION;
+
+const verification: NonNullable<Metadata["verification"]> = {
+  ...(googleVerification ? { google: googleVerification } : {}),
+  ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
-  title: `TaxHoss — ${SITE_CONFIG.priceDisplay} Form 7004 extensions from your AI chat`,
+  title: {
+    default: `TaxHoss — ${SITE_CONFIG.priceDisplay} Form 7004 extensions from your AI chat`,
+    template: "%s | TaxHoss",
+  },
   description: `E-file IRS Form 7004 business tax extensions (Form 1065, 1120-S, 1120) from ChatGPT, Claude, Antigravity, or Cursor for ${SITE_CONFIG.priceDisplay} flat. No account, no API keys, 1-click Apple Pay. Pre-launch preview pending IRS MeF certification.`,
   keywords: [
     "Form 7004 e-file",
@@ -28,9 +39,10 @@ export const metadata: Metadata = {
     "Form 1065 extension",
     "Form 1120-S extension",
     "Form 1120 extension",
+    "Form 7004 codes 09 12 25",
+    "IRS Name Control rules",
+    "Form 7004 vs Form 4868",
     "Form 7004 MCP server",
-    "Form 7004 API",
-    "chatbot tax extension",
     "TaxHoss.com",
   ],
   openGraph: {
@@ -45,13 +57,11 @@ export const metadata: Metadata = {
     title: `TaxHoss — ${SITE_CONFIG.priceDisplay} Form 7004 extensions from your AI chat`,
     description: `${SITE_CONFIG.priceDisplay} flat for Form 1065, 1120-S, and 1120. No account. No API keys.`,
   },
-  alternates: {
-    canonical: SITE_CONFIG.url,
-  },
   robots: {
     index: true,
     follow: true,
   },
+  ...(Object.keys(verification).length > 0 ? { verification } : {}),
 };
 
 export default function RootLayout({
@@ -62,6 +72,13 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        name: "TaxHoss",
+        url: SITE_CONFIG.url,
+        description:
+          "Chatbot-native IRS Form 7004 business tax extension e-file utility (pre-launch pending IRS MeF certification).",
+      },
       {
         "@type": "SoftwareApplication",
         name: "TaxHoss.com",
@@ -76,17 +93,6 @@ export default function RootLayout({
           priceCurrency: "USD",
           availability: "https://schema.org/PreOrder",
         },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: FAQ_ITEMS.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
       },
     ],
   };

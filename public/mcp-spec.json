@@ -16,9 +16,9 @@
       "currency": "USD",
       "model": "flat_per_filing"
     },
-    "homepage": "https://taxhoss.com",
-    "llmsTxt": "https://taxhoss.com/llms.txt",
-    "openApi": "https://taxhoss.com/openapi.json"
+    "homepage": "https://www.taxhoss.com",
+    "llmsTxt": "https://www.taxhoss.com/llms.txt",
+    "openApi": "https://www.taxhoss.com/openapi.json"
   },
   "tools": [
     {
@@ -158,7 +158,7 @@
     {
       "name": "create_checkout_link",
       "title": "Create One-Time Form 7004 Mobile Review & Checkout Link",
-      "description": "Creates an encrypted, short-lived (30-minute TTL) mobile review and checkout URL (https://taxhoss.com/7004/<token>) for a validated Form 7004. Does not charge the user or transmit to the IRS until the user opens the link, reviews the filled Form 7004 PDF preview, accepts IRC §7216 consent & Terms of Service, and completes $9 Apple Pay / Stripe checkout.",
+      "description": "Creates an encrypted, short-lived (30-minute TTL) mobile review and checkout URL (https://www.taxhoss.com/7004/<token>) for a validated Form 7004. Does not charge the user or transmit to the IRS until the user opens the link, reviews the filled Form 7004 PDF preview, accepts IRC §7216 consent & Terms of Service, and completes $9 Apple Pay / Stripe checkout.",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,

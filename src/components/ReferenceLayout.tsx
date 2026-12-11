@@ -1,0 +1,173 @@
+import Link from "next/link";
+import { REFERENCE_GUIDES, SITE_CONFIG } from "@/lib/config";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { FaqSection, type FaqItem } from "@/components/FaqSection";
+
+interface ReferenceLayoutProps {
+  currentPath: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  lastUpdated: string;
+  faqs: FaqItem[];
+  children: React.ReactNode;
+}
+
+export function ReferenceLayout({
+  currentPath,
+  eyebrow,
+  title,
+  summary,
+  lastUpdated,
+  faqs,
+  children,
+}: ReferenceLayoutProps) {
+  const otherGuides = REFERENCE_GUIDES.filter((g) => g.href !== currentPath);
+  const pageUrl = `${SITE_CONFIG.url}${currentPath}`;
+
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: title,
+    description: summary,
+    url: pageUrl,
+    dateModified: lastUpdated,
+    datePublished: lastUpdated,
+    author: {
+      "@type": "Organization",
+      name: "TaxHoss",
+      url: SITE_CONFIG.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "TaxHoss",
+      url: SITE_CONFIG.url,
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "TaxHoss",
+        item: `${SITE_CONFIG.url}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: title,
+        item: pageUrl,
+      },
+    ],
+  };
+
+  return (
+    <div className="min-h-screen bg-canvas text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
+      <SiteHeader />
+
+      <main className="mx-auto max-w-[720px] px-6 pt-12 sm:pt-16">
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-2 text-[13px] text-muted"
+        >
+          <Link href="/" className="transition hover:text-ink">
+            TaxHoss
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-ink">{eyebrow}</span>
+        </nav>
+
+        {/* Article Header */}
+        <header className="mt-6 border-b border-line pb-8">
+          <h1 className="text-balance text-[clamp(30px,4.5vw,44px)] font-semibold leading-[1.1] tracking-[-0.035em] text-ink">
+            {title}
+          </h1>
+          <p className="mt-4 text-[16.5px] leading-[1.6] text-muted">
+            {summary}
+          </p>
+          <p className="mt-4 font-mono text-[12px] text-muted">
+            Updated {lastUpdated} &middot; Federal IRS reference &middot; Informational only (not tax advice)
+          </p>
+        </header>
+
+        {/* Main Reference Content */}
+        <article className="mt-10 space-y-12 text-[15px] leading-[1.7] text-ink">
+          {children}
+        </article>
+
+        {/* Page-Specific Visible FAQs + FAQPage JSON-LD */}
+        <FaqSection
+          items={faqs}
+          className="mt-16"
+        />
+
+        {/* Quiet CTA back to TaxHoss */}
+        <section className="mt-16 rounded-[14px] border border-line bg-surface p-6">
+          <p className="text-[15px] font-medium text-ink">
+            File Form 7004 from your AI chat for {SITE_CONFIG.priceDisplay} flat.
+          </p>
+          <p className="mt-1.5 text-[14px] leading-[1.6] text-muted">
+            TaxHoss validates your EIN, IRS 4-character Name Control, and return
+            code (09, 25, or 12) directly from ChatGPT, Claude, or Cursor — no
+            account and no API keys. Currently in pre-launch pending IRS MeF
+            certification.
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-[14px]">
+            <Link
+              href="/"
+              className="inline-flex items-center rounded-[10px] bg-ink px-4 py-2 font-medium text-white transition hover:bg-ink/90"
+            >
+              Try the interactive demo &rarr;
+            </Link>
+            <a
+              href="/mcp-spec.json"
+              className="font-mono text-[13px] text-muted transition hover:text-ink"
+            >
+              View MCP spec
+            </a>
+          </div>
+        </section>
+
+        {/* Related Guides */}
+        <section className="mt-16">
+          <h2 className="text-[13px] font-medium text-muted">
+            Related IRS extension guides
+          </h2>
+          <ul className="mt-4 divide-y divide-line border-t border-line">
+            {otherGuides.map((guide) => (
+              <li key={guide.href}>
+                <Link
+                  href={guide.href}
+                  className="group flex flex-col justify-between gap-1 py-4 transition sm:flex-row sm:items-baseline sm:gap-6"
+                >
+                  <span className="text-[15px] font-medium text-ink group-hover:text-accent">
+                    {guide.title}
+                  </span>
+                  <span className="shrink-0 font-mono text-[12.5px] text-muted group-hover:text-ink">
+                    Read guide &rarr;
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}

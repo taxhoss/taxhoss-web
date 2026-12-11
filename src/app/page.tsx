@@ -1,36 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { InteractiveTaxChat } from "@/components/InteractiveTaxChat";
-import { SITE_CONFIG } from "@/lib/config";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { FaqSection } from "@/components/FaqSection";
+import { FAQ_ITEMS, REFERENCE_GUIDES, SITE_CONFIG } from "@/lib/config";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      {/* Minimal Header */}
-      <header>
-        <div className="mx-auto flex h-[72px] max-w-[1080px] items-center justify-between px-6">
-          <Link
-            href="/"
-            className="text-[17px] font-semibold tracking-[-0.02em] text-ink"
-          >
-            TaxHoss
-          </Link>
-
-          <nav
-            aria-label="Primary"
-            className="flex items-center gap-7 text-[14px] text-muted"
-          >
-            <a href="#pricing" className="transition hover:text-ink">
-              Pricing
-            </a>
-            <a href="/mcp-spec.json" className="transition hover:text-ink">
-              MCP
-            </a>
-            <a href="/llms.txt" className="transition hover:text-ink">
-              Docs
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         {/* Focused Single-Column Hero + Interactive Chat */}
@@ -88,29 +73,45 @@ export default function HomePage() {
             </tbody>
           </table>
         </section>
+
+        {/* Form 7004 & 4868 Reference Guides */}
+        <section id="guides" className="mx-auto mt-24 max-w-[680px] px-6">
+          <h2 className="text-[13px] font-medium text-muted">
+            Form 7004 &amp; LLC extension reference
+          </h2>
+
+          <ul className="mt-4 divide-y divide-line border-t border-line">
+            {REFERENCE_GUIDES.map((guide) => (
+              <li key={guide.href}>
+                <Link
+                  href={guide.href}
+                  className="group block py-4 transition"
+                >
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="text-[15px] font-medium text-ink group-hover:text-accent">
+                      {guide.title}
+                    </span>
+                    <span className="shrink-0 font-mono text-[12.5px] text-muted group-hover:text-ink">
+                      &rarr;
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[14px] leading-[1.55] text-muted">
+                    {guide.description}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Visible FAQs + Matching FAQPage JSON-LD */}
+        <FaqSection
+          items={FAQ_ITEMS}
+          className="mx-auto mt-24 max-w-[680px] px-6"
+        />
       </main>
 
-      {/* Minimal Single-Row Footer */}
-      <footer className="mt-28 border-t border-line">
-        <div className="mx-auto flex max-w-[1080px] flex-col justify-between gap-4 px-6 pb-10 pt-7 text-[13px] text-muted sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-5 font-mono text-[12.5px]">
-            <a href="/llms.txt" className="transition hover:text-ink">
-              /llms.txt
-            </a>
-            <a href="/mcp-spec.json" className="transition hover:text-ink">
-              /mcp-spec.json
-            </a>
-            <a href="/openapi.json" className="transition hover:text-ink">
-              /openapi.json
-            </a>
-          </div>
-
-          <p>
-            Pre-launch preview pending IRS MeF certification. Not a CPA firm or
-            government agency.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

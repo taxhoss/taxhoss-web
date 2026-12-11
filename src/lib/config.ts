@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   name: "TaxHoss.com",
-  domain: "taxhoss.com",
-  url: "https://taxhoss.com",
+  domain: "www.taxhoss.com",
+  url: "https://www.taxhoss.com",
   tagline: "Chatbot-Native IRS Form 7004 Business Tax Extension e-File",
   /**
    * Single source of truth for display pricing across the site.
@@ -13,7 +13,51 @@ export const SITE_CONFIG = {
     "Early Access Waitlist — Pending IRS MeF Certification. Not yet an Authorized IRS e-file Provider.",
   mcpEndpoint: "https://mcp.taxhoss.com/mcp",
   githubRepo: "https://github.com/taxhoss/form-7004-mcp",
+  indexNowKey: "d480acc613a04e438dd40b4512756e75",
 } as const;
+
+export interface ReferenceGuide {
+  href: string;
+  shortTitle: string;
+  title: string;
+  description: string;
+  lastModified: string;
+}
+
+export const REFERENCE_GUIDES: ReferenceGuide[] = [
+  {
+    href: "/form-7004-codes",
+    shortTitle: "Form 7004 Codes",
+    title: "IRS Form 7004 Return Codes (09, 12, 25)",
+    description:
+      "Lookup table for IRS Form 7004 Part I return codes (09 for Form 1065, 25 for Form 1120-S, 12 for Form 1120) and common LLC entity traps.",
+    lastModified: "2026-12-10",
+  },
+  {
+    href: "/form-7004-deadlines",
+    shortTitle: "Form 7004 Deadlines",
+    title: "Form 7004 Deadlines & 2027 Extension Calendar",
+    description:
+      "Tax Year 2026 filing and 6-month extension due dates for Form 1065, 1120-S, and 1120, plus fiscal-year and IRC §7503 rollover rules.",
+    lastModified: "2026-12-10",
+  },
+  {
+    href: "/irs-name-control",
+    shortTitle: "IRS Name Control Rules",
+    title: "IRS 4-Character Business Name Control Rules",
+    description:
+      "Exact IRS MeF derivation rules for the 4-character Business Name Control—handling 'The', '&', hyphens, punctuation, and CP 575 lookups.",
+    lastModified: "2026-12-10",
+  },
+  {
+    href: "/form-7004-vs-4868",
+    shortTitle: "Form 7004 vs. 4868",
+    title: "LLC Tax Extension: Form 7004 vs. Form 4868",
+    description:
+      "Which IRS extension form your LLC or business needs—Single-Member LLC (Form 4868) vs. Multi-Member LLC, S-Corp, and C-Corp (Form 7004).",
+    lastModified: "2026-12-10",
+  },
+];
 
 export interface SupportedForm {
   formNumber: string;
@@ -117,6 +161,11 @@ export const FAQ_ITEMS = [
     question: "What about state business tax extensions and taxes owed?",
     answer:
       "V1 is federal-only and designed for $0 balance-due extensions (typical for pass-through Form 1065 partnerships and Form 1120-S S-Corporations). Most states automatically honor a federal extension when $0 state tax is owed. If your C-Corp (Form 1120) owes tentative tax, Form 7004 extends the time to file—not the time to pay—so any payment should be remitted directly via IRS Direct Pay or EFTPS.",
+  },
+  {
+    question: "Which form does a Single-Member LLC use—Form 7004 or Form 4868?",
+    answer:
+      "A default Single-Member LLC is a disregarded entity reported on Schedule C of your personal Form 1040, so it uses Form 4868 (due April 15), not Form 7004. Multi-Member LLCs (Form 1065, code 09), S-Corps (Form 1120-S, code 25), and C-Corps (Form 1120, code 12) use Form 7004. TaxHoss launches with Form 7004 first, with Form 4868 planned next.",
   },
   {
     question: "How is my EIN and business data protected?",
