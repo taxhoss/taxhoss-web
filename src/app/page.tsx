@@ -73,7 +73,7 @@ export default function HomePage() {
               style={{ animationDelay: "480ms" }}
             >
               <blockquote className="font-serif text-[18px] italic leading-[1.5] text-ink/90 sm:text-[20px]">
-                &ldquo;Your AI Assistant can help draft a tax extension in
+                &ldquo;Your AI Assistant can help draft a tax form in
                 seconds&mdash;it just can&apos;t file it. TaxHoss is built to
                 validate and transmit it to the IRS.&rdquo;
               </blockquote>
