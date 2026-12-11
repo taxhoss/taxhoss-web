@@ -35,11 +35,13 @@ export const SITE_CONFIG = {
 export type PrimaryNavSectionSlug =
   | "forms"
   | "how-it-works"
-  | "humans"
-  | "ai";
+  | "information-hub"
+  | "other";
 
 export type NavSectionSlug =
   | PrimaryNavSectionSlug
+  | "ai"
+  | "humans"
   | "developers"
   | "transmission-guides"
   | "articles";
@@ -67,22 +69,36 @@ export const NAV_SECTIONS: NavSection[] = [
       "AI prepares. TaxHoss transmits. See how validation, taxpayer review, IRC §7216 consent, and IRS MeF transmission work.",
   },
   {
+    slug: "information-hub",
+    href: "/information-hub",
+    label: "Information Hub",
+    description:
+      "CPA-reviewed IRS filing references for humans and AI agents—starting with Extensions and expanding to additional IRS forms.",
+  },
+  {
+    slug: "other",
+    href: "/other",
+    label: "Other",
+    description:
+      "Pre-flight validation tools, FAQ, developer API specs, security architecture, and IRS reference guides.",
+  },
+];
+
+const LEGACY_SECTIONS: NavSection[] = [
+  {
+    slug: "ai",
+    href: "/ai",
+    label: "AI Agents",
+    description:
+      "AI agent caller guides, live Form 7004 sandbox, and machine-readable discovery specs.",
+  },
+  {
     slug: "humans",
     href: "/humans",
     label: "Humans",
     description:
       "Plain-English IRS extension guides, deadlines, Name Control lookup, and free pre-flight validation for business owners.",
   },
-  {
-    slug: "ai",
-    href: "/ai",
-    label: "AI Agents",
-    description:
-      "AI Hub - Extensions, caller specifications, live Form 7004 validation endpoints, and machine-readable MCP discovery specs.",
-  },
-];
-
-const LEGACY_SECTIONS: NavSection[] = [
   {
     slug: "developers",
     href: "/developers",

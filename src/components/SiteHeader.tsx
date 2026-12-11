@@ -12,38 +12,41 @@ import {
 interface DropdownItem {
   label: string;
   description?: string;
-  href: string;
+  href?: string;
   external?: boolean;
+  placeholder?: boolean;
 }
 
 const DROPDOWN_MENUS: Record<PrimaryNavSectionSlug, DropdownItem[]> = {
-  forms: [
+  forms: [],
+  "how-it-works": [],
+  "information-hub": [
     {
-      label: "Form 1065",
-      description: "Partnership / Multi-Member LLC · Code 09",
-      href: "/forms#form-1065",
+      label: "Extensions",
+      description: "20 CPA-reviewed IRS Form 7004 & 4868 topics",
+      href: "/ai/extensions",
     },
     {
-      label: "Form 1120-S",
-      description: "S Corporation · Code 25",
-      href: "/forms#form-1120-s",
+      label: "Future Form #2",
+      description: "Coming soon",
+      placeholder: true,
     },
     {
-      label: "Form 1120",
-      description: "C Corporation · Code 12",
-      href: "/forms#form-1120",
-    },
-    {
-      label: "Form 7004 vs. Form 4868",
-      description: "LLC & individual extension comparison",
-      href: "/form-7004-vs-4868",
+      label: "Future Form #3",
+      description: "Coming soon",
+      placeholder: true,
     },
   ],
-  "how-it-works": [
+  other: [
     {
-      label: "How TaxHoss Works",
-      description: "AI prepares. TaxHoss transmits.",
-      href: "/how-it-works",
+      label: "All Tools, Guides & Specs",
+      description: "Complete directory of TaxHoss pages",
+      href: "/other",
+    },
+    {
+      label: "FAQ",
+      description: "Quick answers on Form 7004 & TaxHoss",
+      href: "/faq",
     },
     {
       label: "Form 7004 Pre-Flight Checker",
@@ -51,75 +54,24 @@ const DROPDOWN_MENUS: Record<PrimaryNavSectionSlug, DropdownItem[]> = {
       href: "/form-7004-checker",
     },
     {
-      label: "Security & MeF Compliance",
-      description: "Data boundaries, Pub. 4557 & §7216",
-      href: "/mef-security-and-privacy",
-    },
-    {
-      label: "FAQ",
-      description: "Common questions on extensions & MeF",
-      href: "/faq",
-    },
-  ],
-  humans: [
-    {
-      label: "Filing Hub for Humans",
-      description: "Self-file extensions, deadlines & tools",
-      href: "/humans",
-    },
-    {
-      label: "Frequently Asked Questions",
-      description: "Plain-English answers on Form 7004",
-      href: "/faq",
-    },
-    {
-      label: "Form 7004 Return Codes",
-      description: "Codes 09, 12, and 25",
-      href: "/form-7004-codes",
-    },
-    {
-      label: "Form 7004 Deadlines",
-      description: "2027 calendar & IRC §7503 rules",
-      href: "/form-7004-deadlines",
-    },
-    {
-      label: "IRS Name Control Lookup",
-      description: "4-character Business Name Control tool",
-      href: "/irs-name-control",
-    },
-  ],
-  ai: [
-    {
-      label: "AI Hub - Extensions",
-      description: "20 CPA-reviewed IRS extension topics",
-      href: "/ai/extensions",
-    },
-    {
-      label: "AI Agents Hub & Discovery",
-      description: "Agent overview, MCP & llms.txt",
-      href: "/ai",
-    },
-    {
-      label: "AI Agent Integration Guide",
-      description: "Caller spec & live sandbox",
-      href: "/chatbot-form-7004-4868",
-    },
-    {
       label: "Form 7004 API & Sandbox",
       description: "Live cURL quickstart & provider matrix",
       href: "/form-7004-api",
     },
     {
-      label: "MCP Server Spec",
-      description: "/mcp-spec.json",
-      href: "/mcp-spec.json",
-      external: true,
+      label: "AI Agent Integration Guide",
+      description: "Caller spec, MCP & live sandbox",
+      href: "/chatbot-form-7004-4868",
     },
     {
-      label: "llms.txt",
-      description: "LLM-readable TaxHoss overview",
-      href: "/llms.txt",
-      external: true,
+      label: "Security & MeF Compliance",
+      description: "Data boundaries, Pub. 4557 & §7216",
+      href: "/mef-security-and-privacy",
+    },
+    {
+      label: "IRS Name Control Lookup",
+      description: "4-character Business Name Control tool",
+      href: "/irs-name-control",
     },
   ],
 };
@@ -185,27 +137,25 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
         >
           {NAV_SECTIONS.map((section, index) => {
             const slug = section.slug as PrimaryNavSectionSlug;
+            const items = DROPDOWN_MENUS[slug];
+            const hasDropdown = items.length > 0;
+
             const isActive =
               pathname === section.href ||
-              (slug === "ai" &&
-                (pathname.startsWith("/ai") ||
-                  pathname === "/developers" ||
-                  pathname === "/form-7004-api" ||
-                  pathname === "/chatbot-form-7004-4868")) ||
-              (slug === "how-it-works" &&
-                (pathname === "/how-it-works" ||
-                  pathname === "/form-7004-checker" ||
-                  pathname === "/mef-security-and-privacy" ||
-                  pathname === "/transmission-guides")) ||
-              (slug === "humans" &&
-                (pathname === "/humans" ||
+              (slug === "information-hub" &&
+                (pathname === "/information-hub" ||
+                  pathname === "/ai/extensions")) ||
+              (slug === "other" &&
+                (pathname === "/other" ||
                   pathname === "/faq" ||
+                  pathname === "/developers" ||
+                  pathname === "/ai" ||
+                  pathname === "/humans" ||
                   pathname === "/articles" ||
-                  activeGuide?.section === "articles")) ||
-              (slug === "forms" &&
-                (pathname === "/forms" || pathname === "/form-7004-vs-4868"));
+                  pathname === "/transmission-guides" ||
+                  Boolean(activeGuide)));
+
             const isOpen = openMenu === slug;
-            const items = DROPDOWN_MENUS[slug];
 
             return (
               <div
@@ -229,87 +179,111 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
                   >
                     {section.label}
                   </Link>
-                  <button
-                    type="button"
-                    aria-label={`Toggle ${section.label} menu`}
-                    aria-expanded={isOpen}
-                    aria-haspopup="menu"
-                    onClick={() =>
-                      setOpenMenu((prev) => (prev === slug ? null : slug))
-                    }
-                    className="inline-flex items-center p-1 text-muted transition hover:text-ink"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 12 12"
-                      className={`h-3 w-3 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-ink" : "text-muted"
-                      }`}
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                  {hasDropdown ? (
+                    <button
+                      type="button"
+                      aria-label={`Toggle ${section.label} menu`}
+                      aria-expanded={isOpen}
+                      aria-haspopup="menu"
+                      onClick={() =>
+                        setOpenMenu((prev) => (prev === slug ? null : slug))
+                      }
+                      className="inline-flex items-center p-1 text-muted transition hover:text-ink"
                     >
-                      <path d="M3 4.5L6 7.5L9 4.5" />
-                    </svg>
-                  </button>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 12 12"
+                        className={`h-3 w-3 transition-transform duration-200 ${
+                          isOpen ? "rotate-180 text-ink" : "text-muted"
+                        }`}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M3 4.5L6 7.5L9 4.5" />
+                      </svg>
+                    </button>
+                  ) : null}
                 </div>
 
-                <div
-                  role="menu"
-                  data-open={isOpen ? "true" : "false"}
-                  className={`th-dropdown absolute top-full mt-2 w-[260px] overflow-hidden rounded-[12px] border border-line bg-canvas shadow-[0_12px_32px_-8px_rgba(17,17,17,0.12)] ${
-                    section.slug === "forms"
-                      ? "left-0 sm:left-auto sm:right-0"
-                      : "right-0"
-                  }`}
-                >
-                  <ul className="divide-y divide-line">
-                    {items.map((item) => {
-                      const itemClassName =
-                        "group block px-4 py-3 text-left transition-colors duration-150 hover:bg-surface";
-
-                      return (
-                        <li key={item.href} role="none">
-                          {item.external ? (
-                            <a
-                              role="menuitem"
-                              href={item.href}
-                              onClick={() => setOpenMenu(null)}
-                              className={itemClassName}
+                {hasDropdown ? (
+                  <div
+                    role="menu"
+                    data-open={isOpen ? "true" : "false"}
+                    className="th-dropdown absolute right-0 top-full mt-2 w-[270px] overflow-hidden rounded-[12px] border border-line bg-canvas shadow-[0_12px_32px_-8px_rgba(17,17,17,0.12)]"
+                  >
+                    <ul className="divide-y divide-line">
+                      {items.map((item) => {
+                        if (item.placeholder || !item.href) {
+                          return (
+                            <li
+                              key={item.label}
+                              role="none"
+                              className="cursor-default select-none bg-surface/40 px-4 py-3 text-left"
                             >
-                              <span className="block text-[14px] font-medium text-ink transition-transform duration-150 group-hover:translate-x-0.5">
-                                {item.label}
-                              </span>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-[14px] font-medium text-muted">
+                                  {item.label}
+                                </span>
+                                <span className="rounded-full border border-line bg-canvas px-2 py-0.5 font-mono text-[10.5px] text-muted">
+                                  Soon
+                                </span>
+                              </div>
                               {item.description && (
-                                <span className="mt-0.5 block text-[12px] text-muted">
+                                <span className="mt-0.5 block text-[12px] text-muted/80">
                                   {item.description}
                                 </span>
                               )}
-                            </a>
-                          ) : (
-                            <Link
-                              role="menuitem"
-                              href={item.href}
-                              onClick={() => setOpenMenu(null)}
-                              className={itemClassName}
-                            >
-                              <span className="block text-[14px] font-medium text-ink transition-transform duration-150 group-hover:translate-x-0.5">
-                                {item.label}
-                              </span>
-                              {item.description && (
-                                <span className="mt-0.5 block text-[12px] text-muted">
-                                  {item.description}
+                            </li>
+                          );
+                        }
+
+                        const itemClassName =
+                          "group block px-4 py-3 text-left transition-colors duration-150 hover:bg-surface";
+
+                        return (
+                          <li key={item.href} role="none">
+                            {item.external ? (
+                              <a
+                                role="menuitem"
+                                href={item.href}
+                                onClick={() => setOpenMenu(null)}
+                                className={itemClassName}
+                              >
+                                <span className="block text-[14px] font-medium text-ink transition-transform duration-150 group-hover:translate-x-0.5">
+                                  {item.label}
                                 </span>
-                              )}
-                            </Link>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
+                                {item.description && (
+                                  <span className="mt-0.5 block text-[12px] text-muted">
+                                    {item.description}
+                                  </span>
+                                )}
+                              </a>
+                            ) : (
+                              <Link
+                                role="menuitem"
+                                href={item.href}
+                                onClick={() => setOpenMenu(null)}
+                                className={itemClassName}
+                              >
+                                <span className="block text-[14px] font-medium text-ink transition-transform duration-150 group-hover:translate-x-0.5">
+                                  {item.label}
+                                </span>
+                                {item.description && (
+                                  <span className="mt-0.5 block text-[12px] text-muted">
+                                    {item.description}
+                                  </span>
+                                )}
+                              </Link>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ) : null}
               </div>
             );
           })}

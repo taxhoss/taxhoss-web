@@ -7,14 +7,14 @@ import { ReviewerBanner } from "@/components/ReviewerBanner";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "AI Hub — Extensions: IRS Form 7004 & 4868 Reference",
+  title: "Information Hub — Extensions: IRS Form 7004 & 4868 Reference",
   description:
     "20 CPA-reviewed IRS tax extension topics for humans and AI agents: Form 7004 rejection codes, 5-day perfection period, Name Control rules, entity routing, penalties, state conformity, and MeF transmission.",
   alternates: {
     canonical: "/ai/extensions",
   },
   openGraph: {
-    title: "AI Hub — Extensions: IRS Form 7004 & 4868 Reference | TaxHoss",
+    title: "Information Hub — Extensions: IRS Form 7004 & 4868 Reference | TaxHoss",
     description:
       "CPA-reviewed IRS extension preparation and filing reference covering Form 7004, Form 4868, MeF rejection prevention, entity edge cases, and AI agent transmission workflows.",
     url: `${SITE_CONFIG.url}/ai/extensions`,
@@ -227,13 +227,13 @@ export default function AiHubExtensionsPage() {
       {
         "@type": "ListItem",
         position: 2,
-        name: "AI Agents",
-        item: `${SITE_CONFIG.url}/ai`,
+        name: "Information Hub",
+        item: `${SITE_CONFIG.url}/information-hub`,
       },
       {
         "@type": "ListItem",
         position: 3,
-        name: "AI Hub - Extensions",
+        name: "Extensions",
         item: `${SITE_CONFIG.url}/ai/extensions`,
       },
     ],
@@ -278,7 +278,7 @@ export default function AiHubExtensionsPage() {
         {/* Centered Header (GrantExtension-style) */}
         <header className="mb-10 text-center sm:mb-12">
           <p className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-accent">
-            AI Hub &mdash; Extensions
+            Information Hub &mdash; Extensions
           </p>
           <h1 className="mt-3 text-balance text-[clamp(30px,4.6vw,46px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
             IRS Tax Extension Preparation &amp; Filing Reference
