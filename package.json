@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "test": "node --import ./tests/register-alias.mjs --test tests/*.test.ts",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "bench:verify": "node scripts/test-extension-bench-key.mjs",
     "bench:dry-run": "node scripts/run-extension-bench.mjs --validate-key",
