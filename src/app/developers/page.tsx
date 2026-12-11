@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LiveSandboxTester } from "@/components/LiveSandboxTester";
+import { MefXmlInspector } from "@/components/MefXmlInspector";
 import { getGuidesBySection, getNavSection } from "@/lib/config";
 
 const section = getNavSection("developers");
@@ -18,6 +19,13 @@ export const metadata: Metadata = {
 const ENDPOINTS = [
   {
     method: "POST",
+    path: "/api/mcp",
+    status: "Live · Streamable HTTP MCP",
+    summary:
+      "Zero-auth JSON-RPC 2.0 MCP server exposing validate_7004, derive_name_control, explain_reject_code, prepare_filing_draft, and check_status.",
+  },
+  {
+    method: "POST",
     path: "/api/v1/7004/validate",
     status: "Live · Stateless",
     summary:
@@ -25,10 +33,24 @@ const ENDPOINTS = [
   },
   {
     method: "POST",
+    path: "/api/v1/7004/parse",
+    status: "Live · Stateless",
+    summary:
+      "Parse a completed Form 7004 PDF (AcroForm or flattened text) or AI-generated JSON into normalized fields + pre-flight validation.",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/7004/xml",
+    status: "Live · ATS Sandbox XML",
+    summary:
+      "Generate XSD-validated IRS Pub. 4164 manifest.xml + Form 7004 submission.xml (or download a standard MeF submission .zip via ?format=zip).",
+  },
+  {
+    method: "POST",
     path: "/api/v1/7004/draft",
     status: "Sandbox",
     summary:
-      "Prepare a 30-minute hosted Form 7004 review URL and opaque filing_id.",
+      "Prepare an encrypted 30-minute hosted /7004/<token> review & IRC §7216 authorization URL and opaque filing_id.",
   },
   {
     method: "GET",
@@ -90,6 +112,19 @@ export default function DevelopersPage() {
             </li>
             <li>
               <a
+                href="/.well-known/mcp.json"
+                className="group flex items-baseline justify-between gap-4 py-4 transition"
+              >
+                <span className="text-ink group-hover:text-accent">
+                  /.well-known/mcp.json
+                </span>
+                <span className="font-sans text-[13.5px] text-muted">
+                  Well-known Streamable HTTP MCP discovery card &rarr;
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
                 href="/llms.txt"
                 className="group flex items-baseline justify-between gap-4 py-4 transition"
               >
@@ -98,6 +133,19 @@ export default function DevelopersPage() {
                 </span>
                 <span className="font-sans text-[13.5px] text-muted">
                   LLM-readable hub overview &rarr;
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/llms-full.txt"
+                className="group flex items-baseline justify-between gap-4 py-4 transition"
+              >
+                <span className="text-ink group-hover:text-accent">
+                  /llms-full.txt
+                </span>
+                <span className="font-sans text-[13.5px] text-muted">
+                  Complete single-file IRS Form 7004 &amp; API reference &rarr;
                 </span>
               </a>
             </li>
@@ -176,6 +224,15 @@ export default function DevelopersPage() {
           </h2>
           <div className="mt-4">
             <LiveSandboxTester />
+          </div>
+        </section>
+
+        <section id="mef-xml" className="mt-16">
+          <h2 className="text-[13px] font-medium text-muted">
+            IRS MeF XML generator &amp; ATS submission packager
+          </h2>
+          <div className="mt-4">
+            <MefXmlInspector />
           </div>
         </section>
       </main>

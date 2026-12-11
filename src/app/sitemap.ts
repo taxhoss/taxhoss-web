@@ -19,6 +19,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.98,
     },
+    {
+      url: `${baseUrl}/4868`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/penalty-calculator`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.92,
+    },
+    {
+      url: `${baseUrl}/status`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "daily",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/refund-policy`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/support`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
     ...NAV_SECTIONS.map((section) => ({
       url: `${baseUrl}${section.href}`,
       lastModified: LAST_UPDATED,
@@ -89,10 +119,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}${guide.href}`,
       lastModified: new Date(guide.lastModified),
       changeFrequency:
-        guide.href === "/irs-extension-statistics"
+        guide.href === "/irs-extension-statistics" ||
+        guide.href === "/ai-tax-extension-benchmark"
           ? ("weekly" as const)
           : ("monthly" as const),
-      priority: guide.href === "/irs-extension-statistics" ? 0.95 : 0.9,
+      priority:
+        guide.href === "/irs-extension-statistics" ||
+        guide.href === "/ai-tax-extension-benchmark"
+          ? 0.95
+          : 0.9,
     })),
   ];
 }

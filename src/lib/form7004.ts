@@ -48,6 +48,69 @@ export interface Form7004ValidationResult {
   warnings: string[];
 }
 
+export interface IrsRejectCodeInfo {
+  code: string;
+  title: string;
+  cause: string;
+  remediation: string;
+}
+
+export const COMMON_7004_REJECT_CODES: Record<string, IrsRejectCodeInfo> = {
+  "R0000-900-01": {
+    code: "R0000-900-01",
+    title: "Return Type / EIN / Business Name Control Mismatch",
+    cause:
+      "The return type indicated in the return header does not match IRS records for this EIN, or the 4-character Business Name Control does not match the IRS database.",
+    remediation:
+      "Verify the exact legal business name on IRS CP 575 or Letter 147C (never a DBA), re-derive the 4-character Business Name Control, confirm Form Code (09, 25, or 12), and re-validate.",
+  },
+  "R0000-901-01": {
+    code: "R0000-901-01",
+    title: "EIN and Business Name Control Mismatch",
+    cause:
+      "The 9-digit EIN and 4-character Business Name Control in the MeF ReturnHeader do not match IRS master file records.",
+    remediation:
+      "Check the EIN for typos against Form SS-4 / CP 575 and verify whether the entity changed its name after the EIN was issued (the IRS may still expect the original Name Control).",
+  },
+  "R0000-905-01": {
+    code: "R0000-905-01",
+    title: "Electronic Filing Identification Number (EFIN) / ETIN Authorization",
+    cause:
+      "The transmitter or ERO credentials in the MeF header are not authorized for this return type or environment.",
+    remediation:
+      "Confirm the transmission is routed through an Authorized IRS e-file Provider with an active Production ETIN for Form 7004.",
+  },
+  "R0000-932-02": {
+    code: "R0000-932-02",
+    title: "Duplicate Form 7004 Filing",
+    cause:
+      "A Form 7004 extension for this EIN, return code, and tax period has already been accepted by the IRS.",
+    remediation:
+      "Do not retransmit. Confirm the existing accepted submission receipt with the taxpayer.",
+  },
+  "F7004-001": {
+    code: "F7004-001",
+    title: "Invalid or Missing Form 7004 Part I Return Code",
+    cause:
+      "The Form 7004 return code is missing or invalid for the selected tax period / entity type.",
+    remediation:
+      "Use '09' for Form 1065 (Partnership / Multi-Member LLC), '25' for Form 1120-S (S-Corp), or '12' for Form 1120 (C-Corp). Default Single-Member LLCs must file Form 4868 instead.",
+  },
+  "F7004-904": {
+    code: "F7004-904",
+    title: "Tax Period Ending Date Mismatch or Invalid Fiscal Period",
+    cause:
+      "The tax year start/end dates on Form 7004 do not align with the entity's IRS filing period or fall outside the open MeF processing window.",
+    remediation:
+      "Confirm calendar vs. fiscal year dates against the prior-year filed return or CP 575 notice and ensure the extension is filed on or before the original return due date.",
+  },
+};
+
+export function explainRejectCode(code: string): IrsRejectCodeInfo | null {
+  const normalized = code.trim().toUpperCase();
+  return COMMON_7004_REJECT_CODES[normalized] ?? null;
+}
+
 const VALID_US_STATES = new Set([
   "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL",
   "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME",
@@ -514,8 +577,75 @@ export function buildSandboxStatus(filingId: string) {
   };
 }
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ALLOWED_SCENARIOS = new Set<SandboxScenario>([
+  "accepted",
+  "reject_name_control",
+  "reject_duplicate_ein",
+]);
+
+export interface PrepareDraftInput extends Form7004ValidationInput {
+  receipt_email?: unknown;
+  sandbox_scenario?: unknown;
+}
+
+export function prepareSandboxDraft(input: PrepareDraftInput):
+  | { ok: true; draft: Record<string, unknown> }
+  | { ok: false; validation: Form7004ValidationResult } {
+  const validation = validateForm7004(input);
+  const receiptEmail =
+    typeof input.receipt_email === "string"
+      ? input.receipt_email.trim().toLowerCase()
+      : "";
+
+  if (!EMAIL_REGEX.test(receiptEmail) || receiptEmail.length > 254) {
+    validation.valid = false;
+    validation.errors.push({
+      field: "receipt_email",
+      code: "INVALID_RECEIPT_EMAIL",
+      message:
+        "receipt_email must be a valid email address where the IRS Accepted PDF confirmation will be sent.",
+    });
+  }
+
+  if (!validation.valid) {
+    return { ok: false, validation };
+  }
+
+  const requestedScenario =
+    typeof input.sandbox_scenario === "string" &&
+    ALLOWED_SCENARIOS.has(input.sandbox_scenario as SandboxScenario)
+      ? (input.sandbox_scenario as SandboxScenario)
+      : "accepted";
+
+  const filingId = createSandboxFilingId(requestedScenario);
+  const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+
+  return {
+    ok: true,
+    draft: {
+      filing_id: filingId,
+      review_url: `${SITE_CONFIG.url}/chatbot-form-7004-4868#sandbox`,
+      status_url: `${SITE_CONFIG.url}/api/v1/7004/status/${filingId}`,
+      expires_at: expiresAt,
+      price_usd: SITE_CONFIG.priceUsd,
+      status: "sandbox_preview",
+      mode: "sandbox",
+      irs_mef_transmission_active: false,
+      derived_name_control: validation.derived_name_control,
+      original_due_date: validation.original_due_date,
+      extended_due_date: validation.extended_due_date,
+      sandbox_scenario: requestedScenario,
+      sandbox_notice:
+        "Sandbox mode active (pending IRS MeF certification). Zero PII was stored, no card was charged, and nothing was transmitted to the IRS. Poll status_url with check_status to test simulated IRS MeF acknowledgements or rejections.",
+    },
+  };
+}
+
 export const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "Access-Control-Allow-Headers":
+    "Content-Type, Authorization, Accept, Mcp-Session-Id, MCP-Protocol-Version",
+  "Access-Control-Expose-Headers": "Mcp-Session-Id, MCP-Protocol-Version",
 };

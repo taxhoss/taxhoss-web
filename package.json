@@ -7,10 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "indexnow": "node scripts/submit-indexnow.mjs",
+    "bench:verify": "node scripts/test-extension-bench-key.mjs",
+    "bench:dry-run": "node scripts/run-extension-bench.mjs --validate-key",
+    "bench:run": "node scripts/run-extension-bench.mjs"
   },
   "dependencies": {
     "next": "^15.5.9",
+    "pdf-lib": "^1.17.1",
     "react": "^19.0.1",
     "react-dom": "^19.0.1"
   },

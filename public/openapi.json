@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "TaxHoss.com — Tax Transmission Hub for AI Agents API",
-    "version": "0.2.0-sandbox",
-    "summary": "Tax Transmission Hub for AI Agents: IRS Form 7004 validation, hosted browser filing draft handoff, and IRS MeF status polling.",
-    "description": "Live free Form 7004 validator and sandbox endpoints are active today on https://www.taxhoss.com/api. Production IRS MeF transmission opens after IRS e-Services e-File Application approval and ATS certification. Endpoints mirror the TaxHoss Remote MCP tools (validate_7004, prepare_filing_draft, check_status).",
+    "version": "0.4.0-sandbox",
+    "summary": "Tax Transmission Hub for AI Agents: IRS Form 7004 ($9) & Form 4868 ($5) validation, PDF/JSON parsing, MeF XML generation, hosted review handoff, status polling, and B2B platform API.",
+    "description": "Live free Form 7004 validator, Streamable HTTP MCP server (https://www.taxhoss.com/api/mcp), and sandbox endpoints are active today on https://www.taxhoss.com/api. Production IRS MeF transmission opens after IRS e-Services e-File Application approval and ATS certification. Complete LLM reference: https://www.taxhoss.com/llms-full.txt.",
     "contact": {
       "name": "TaxHoss.com",
       "url": "https://www.taxhoss.com"
@@ -101,6 +101,71 @@
             }
           }
         }
+      }
+    },
+    "/v1/7004/parse": {
+      "post": {
+        "operationId": "parse_7004",
+        "summary": "Statelessly parse a completed Form 7004 PDF or JSON into normalized fields + validation",
+        "responses": { "200": { "description": "Parsed fields and MeF pre-flight validation" } }
+      }
+    },
+    "/v1/7004/xml": {
+      "post": {
+        "operationId": "generate_7004_mef_xml",
+        "summary": "Generate XSD-validated IRS Pub. 4164 manifest.xml + Form 7004 submission.xml (or ?format=zip)",
+        "responses": { "200": { "description": "MeF XML + XSD validation report or ZIP binary" } }
+      }
+    },
+    "/v1/4868/validate": {
+      "post": {
+        "operationId": "validate_4868",
+        "summary": "Statelessly validate IRS Form 4868 fields without SSN (live & free)",
+        "description": "Validates Form 4868 Individual Name Control, address limits, Part II math, and IRC §7503 due dates. Hard-blocks any payload containing SSNs/ITINs.",
+        "responses": { "200": { "description": "Form 4868 validation result" } }
+      }
+    },
+    "/v1/4868/parse": {
+      "post": {
+        "operationId": "parse_4868",
+        "summary": "Statelessly parse a Form 4868 PDF or JSON (auto-strips any SSN)",
+        "responses": { "200": { "description": "Parsed Form 4868 fields + validation" } }
+      }
+    },
+    "/v1/4868/draft": {
+      "post": {
+        "operationId": "prepare_4868_draft",
+        "summary": "Prepare a 30-minute hosted /4868/<token> review & SSN entry URL ($5 flat at launch)",
+        "responses": { "200": { "description": "Hosted Form 4868 draft link" } }
+      }
+    },
+    "/v1/4868/status/{filing_id}": {
+      "get": {
+        "operationId": "check_4868_status",
+        "summary": "Check Form 4868 filing status by opaque filing_id (never echoes SSN)",
+        "parameters": [
+          {
+            "name": "filing_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "minLength": 8, "maxLength": 64 }
+          }
+        ],
+        "responses": { "200": { "description": "Form 4868 filing status" } }
+      }
+    },
+    "/status": {
+      "get": {
+        "operationId": "get_service_status",
+        "summary": "Live service operational status, pricing, and IRS Pub. 3112 certification state",
+        "responses": { "200": { "description": "Operational & certification status JSON" } }
+      }
+    },
+    "/v1/platform/account": {
+      "get": {
+        "operationId": "get_platform_account",
+        "summary": "Inspect authenticated B2B platform credit balance, key scope, and webhook endpoints (Bearer th_test_ / th_live_)",
+        "responses": { "200": { "description": "Platform account & credit balance" }, "401": { "description": "Unauthorized" } }
       }
     }
   },

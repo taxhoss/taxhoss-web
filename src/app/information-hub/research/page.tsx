@@ -23,6 +23,13 @@ export const metadata: Metadata = {
 const RESEARCH_STUDIES = [
   {
     title:
+      "TaxHoss ExtensionBench-100: AI Tax Extension Accuracy Benchmark",
+    summary:
+      "Reproducible 100-scenario synthetic benchmark measuring how accurately ChatGPT, Claude, Gemini, Muse, and Grok prepare IRS MeF-valid Form 7004, 4868, and 8868 filings cold vs. paired with TaxHoss deterministic validation.",
+    href: "/ai-tax-extension-benchmark",
+  },
+  {
+    title:
       "How Many People File IRS Tax Extensions? (2026–2027 Forecast & Statistics)",
     summary:
       "Official IRS Form 7004 and Form 4868 filing statistics, e-file adoption rates, and 2026–2027 volume forecasts using IRS Pub. 6186, Pub. 6187-A, and U.S. Census business formation data.",

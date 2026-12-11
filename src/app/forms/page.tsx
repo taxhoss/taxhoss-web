@@ -31,6 +31,22 @@ export default function FormsPage() {
           <p className="mt-3 text-[16px] leading-[1.6] text-muted">
             {section.description}
           </p>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Link
+              href="/7004"
+              className="inline-flex items-center gap-2 rounded-[10px] bg-ink px-4 py-2.5 text-[14px] font-medium text-canvas transition hover:bg-ink/90"
+            >
+              <span>Upload Form 7004 ($9)</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <Link
+              href="/4868"
+              className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-canvas px-4 py-2.5 text-[14px] font-medium text-ink transition hover:border-ink/30 hover:bg-surface"
+            >
+              <span>Upload Form 4868 ($5)</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
         </header>
 
         <section className="mt-12">

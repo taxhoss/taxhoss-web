@@ -144,6 +144,7 @@ curl -X POST https://www.taxhoss.com/api/mcp \
    - https://www.taxhoss.com/information-hub
    - https://www.taxhoss.com/information-hub/extensions
    - https://www.taxhoss.com/information-hub/research
+   - https://www.taxhoss.com/ai-tax-extension-benchmark (Original Research Benchmark: TaxHoss ExtensionBench-100 — 100 CPA-verified synthetic scenarios across Tiers A–D evaluating Raw AI vs. AI + TaxHoss validateForm7004 repair loop across ChatGPT, Claude, Gemini, Muse, and Grok; raw JSON at https://www.taxhoss.com/data/ai-extension-benchmark.json and https://www.taxhoss.com/data/extension-bench-100-cases.json)
    - https://www.taxhoss.com/irs-extension-statistics (Original Research Dataset: IRS Pub. 6186 & 6187-A CY 2027 forecast = 32,285,100 combined extensions [11,036,000 Form 7004 at 91.5% e-file + 21,249,100 Form 4868 at 92.8% e-file]; Census BFS = 5,763,799 Jan–Nov 2026 business applications; raw JSON at https://www.taxhoss.com/data/irs-extension-forecast.json)
    - https://www.taxhoss.com/form-7004-rejection-codes
    - https://www.taxhoss.com/state-business-tax-extensions

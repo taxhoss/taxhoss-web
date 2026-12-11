@@ -241,6 +241,24 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
     lastModified: "2026-12-11",
   },
   {
+    href: "/ai-tax-extension-benchmark",
+    section: "information-hub",
+    shortTitle: "AI Extension Benchmark",
+    title: "TaxHoss ExtensionBench-100 — AI Tax Extension Accuracy Benchmark",
+    description:
+      "Reproducible 100-scenario synthetic benchmark evaluating ChatGPT, Claude, Gemini, Muse, and Grok cold vs. paired with TaxHoss Form 7004 deterministic validation.",
+    lastModified: "2026-12-11",
+  },
+  {
+    href: "/irs-extension-statistics",
+    section: "information-hub",
+    shortTitle: "IRS Extension Statistics",
+    title: "2026–2027 U.S. Tax Extension Forecast & IRS Filing Statistics",
+    description:
+      "Primary-source IRS Publication 6186 & 6187-A return projections, multi-year e-file actuals, U.S. Census BFS business formations, and downloadable CSV/JSON dataset.",
+    lastModified: "2026-12-11",
+  },
+  {
     href: "/form-7004-cost-comparison",
     section: "information-hub",
     shortTitle: "Cost Comparison & IRS Stats",

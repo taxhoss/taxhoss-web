@@ -7,16 +7,19 @@ Pre-launch landing page, live stateless Form 7004 validation & sandbox API (`/ap
 ## What's Included
 
 - **Landing Page (`src/app/page.tsx`)**: Repositioned for AI agents & accounting platforms, interactive agent-to-web handoff demo, live sandbox preview, dual-track early access waitlist (Solo Business Filer & AI Accounting/Tax Agent Builder), competitor pricing comparison, reference guides, and compliance FAQ.
-- **Live Validation & Sandbox API (`src/app/api/v1/7004/`)**:
+- **Live Validation, MCP & Sandbox API (`src/app/api/`)**:
+  - `POST /api/mcp` — Live zero-auth Streamable HTTP MCP server (`validate_7004`, `derive_name_control`, `explain_reject_code`, `prepare_filing_draft`, `check_status`, plus IRS reference resources)
   - `POST /api/v1/7004/validate` — Free, stateless IRS Form 7004 validator (`validate_7004`, zero PII persisted)
   - `POST /api/v1/7004/draft` — Zero-PII sandbox draft preparation (`prepare_filing_draft`) with IRS MeF scenario selection
   - `GET /api/v1/7004/status/[filing_id]` — Stateless sandbox IRS MeF acknowledgement & rejection recovery (`check_status`)
 - **Waitlist API (`src/app/api/waitlist/route.ts`)**: Supports both solo business filers and AI accounting/tax agent builders (`ai_agent_builder`), backed by **Supabase** (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) and/or **Resend** (`RESEND_API_KEY`, `RESEND_AUDIENCE_ID`), with a zero-config dev fallback.
 - **GEO / AI Discoverability (`public/`)**:
-  - `public/llms.txt` — LLM-readable service summary
-  - `public/mcp-spec.json` — Remote MCP server tool schemas (`validate_7004`, `prepare_filing_draft`, `check_status`)
+  - `public/llms.txt` & `public/llms-full.txt` — Concise and complete single-file LLM technical references
+  - `public/.well-known/mcp.json` — Standard Streamable HTTP MCP discovery card
+  - `public/mcp-spec.json` — Remote MCP server tool schemas (`validate_7004`, `derive_name_control`, `explain_reject_code`, `prepare_filing_draft`, `check_status`)
   - `public/openapi.json` — OpenAPI 3.1 spec pointing to the live free validator & sandbox endpoints
   - `public/robots.txt` — Explicitly allows search and AI crawlers
+  - `scripts/submit-indexnow.mjs` (`npm run indexnow`) — Submits all canonical HTML URLs to IndexNow
 
 ## Local Development
 

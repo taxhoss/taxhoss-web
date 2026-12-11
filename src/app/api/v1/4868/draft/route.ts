@@ -1,0 +1,50 @@
+import { NextRequest, NextResponse } from "next/server";
+import { CORS_HEADERS } from "@/lib/form7004";
+import {
+  Create4868DraftInput,
+  createHosted4868Draft,
+} from "@/lib/draftStore4868";
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+}
+
+export async function GET() {
+  return NextResponse.json(
+    {
+      tool: "prepare_4868_draft",
+      mode: "sandbox",
+      price_usd_at_launch: 5,
+      irs_mef_transmission_active: false,
+      ssn_policy:
+        "Do NOT include SSN/ITIN in this request. Calling this endpoint returns a 30-minute hosted /4868/<token> URL where the taxpayer enters their SSN directly inside TLS.",
+      docs: "https://www.taxhoss.com/4868",
+    },
+    { headers: CORS_HEADERS }
+  );
+}
+
+export async function POST(request: NextRequest) {
+  let body: Create4868DraftInput;
+  try {
+    body = (await request.json()) as Create4868DraftInput;
+  } catch {
+    return NextResponse.json(
+      { error: "INVALID_JSON", message: "Request body must be valid JSON." },
+      { status: 400, headers: CORS_HEADERS }
+    );
+  }
+
+  const outcome = createHosted4868Draft(body, "api");
+  if (!outcome.ok) {
+    return NextResponse.json(outcome.validation, {
+      status: 422,
+      headers: { ...CORS_HEADERS, "Cache-Control": "no-store" },
+    });
+  }
+
+  return NextResponse.json(outcome.draft, {
+    status: 200,
+    headers: { ...CORS_HEADERS, "Cache-Control": "no-store" },
+  });
+}

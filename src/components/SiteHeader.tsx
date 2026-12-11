@@ -44,9 +44,34 @@ const DROPDOWN_MENUS: Record<PrimaryNavSectionSlug, DropdownItem[]> = {
   ],
   other: [
     {
+      label: "Upload Form 7004 ($9 · PDF / JSON)",
+      description: "Business extensions · 1065, 1120-S, 1120",
+      href: "/7004",
+    },
+    {
+      label: "Upload Form 4868 ($5 · PDF / JSON)",
+      description: "Individual / SMLLC extensions · Hosted SSN",
+      href: "/4868",
+    },
+    {
       label: "All Tools, Guides & Specs",
       description: "Complete directory of TaxHoss pages",
       href: "/other",
+    },
+    {
+      label: "IRS Late-Filing Penalty Calculator",
+      description: "IRC §6698, §6699 & §6651 savings math",
+      href: "/penalty-calculator",
+    },
+    {
+      label: "Service & IRS Status",
+      description: "Live API availability & MeF certification tracker",
+      href: "/status",
+    },
+    {
+      label: "Refund Policy & Support",
+      description: "Free rejection fixes & 100% refund rules",
+      href: "/refund-policy",
     },
     {
       label: "About James Speroni, CPA",

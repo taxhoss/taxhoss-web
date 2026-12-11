@@ -1,25 +1,31 @@
 {
-  "specVersion": "0.2.0-sandbox",
-  "status": "pre-launch-pending-irs-mef-certification",
+  "specVersion": "0.4.0-sandbox",
+  "status": "live-validator-and-sandbox-pending-irs-mef-certification",
   "server": {
-    "name": "taxhoss-form-7004",
-    "title": "TaxHoss.com — Tax Transmission Hub for AI Agents (Form 7004 MCP Server)",
-    "description": "Tax Transmission Hub for AI Agents. Exposes stateless Form 7004 validation (Form 1065 Code 09, Form 1120-S Code 25, Form 1120 Code 12), hosted browser filing draft handoff ($9 flat retail, no account required), and IRS MeF status polling. Live free validation and sandbox endpoints are active today; production IRS MeF transmission activates after IRS certification.",
+    "name": "taxhoss-tax-extensions",
+    "title": "TaxHoss.com — Tax Transmission Hub for AI Agents (Form 7004 & Form 4868 MCP Server)",
+    "description": "Tax Transmission Hub for AI Agents. Exposes live stateless Form 7004 ($9 flat) and Form 4868 ($5 flat) validation, Name Control derivation, IRS MeF rejection code lookup, hosted 30-minute browser review/authorization handoff (with SSN strictly isolated to hosted TLS review), and IRS MeF status polling.",
     "transport": "streamable-http",
-    "endpoint": "https://mcp.taxhoss.com/mcp",
+    "endpoint": "https://www.taxhoss.com/api/mcp",
     "sandboxRestBaseUrl": "https://www.taxhoss.com/api/v1/7004",
     "authentication": {
       "type": "optional",
-      "notes": "Zero-auth public access for validate_7004 and hosted browser handoff (review, IRC §7216 consent, and payment occur on taxhoss.com, never inside AI chat). Self-serve prepaid API keys (Bearer auth) for AI accounting and tax platforms open at launch."
+      "notes": "Zero-auth public access for validate_7004, derive_name_control, explain_reject_code, and sandbox handoff (review, IRC §7216 consent, and payment occur on taxhoss.com, never inside AI chat). Self-serve prepaid API keys (Bearer auth) for AI accounting and tax platforms open at launch."
     },
     "pricing": {
-      "amountUsd": 9,
+      "form7004AmountUsd": 9,
+      "form4868AmountUsd": 5,
       "currency": "USD",
       "model": "flat_per_filing_retail_plus_platform_prepaid_api",
+      "subscriptionRequired": false,
       "validateTool": "free"
     },
     "homepage": "https://www.taxhoss.com",
+    "statusApi": "https://www.taxhoss.com/api/status",
+    "refundPolicy": "https://www.taxhoss.com/refund-policy",
+    "wellKnownMcp": "https://www.taxhoss.com/.well-known/mcp.json",
     "llmsTxt": "https://www.taxhoss.com/llms.txt",
+    "llmsFullTxt": "https://www.taxhoss.com/llms-full.txt",
     "openApi": "https://www.taxhoss.com/openapi.json",
     "securityAndCompliance": "https://www.taxhoss.com/mef-security-and-privacy"
   },
@@ -157,6 +163,54 @@
           "warnings": {
             "type": "array",
             "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    {
+      "name": "derive_name_control",
+      "title": "Derive 4-Character IRS Business Name Control (Live Free)",
+      "description": "Deterministically computes the 1-to-4-character IRS Business Name Control from a legal business name per IRS Pub. 4163 rules (handling leading 'The', '&', '-', and punctuation stripping) to prevent R0000-900-01 MeF rejections. Stateless and persists ZERO PII.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entity_name"],
+        "properties": {
+          "entity_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 75,
+            "description": "Exact legal business name from IRS CP 575 or Form SS-4."
+          }
+        }
+      }
+    },
+    {
+      "name": "explain_reject_code",
+      "title": "Explain IRS Form 7004 MeF Rejection Code (Live Free)",
+      "description": "Returns structured cause and plain-English remediation steps for common IRS MeF Form 7004 rejection codes (R0000-900-01, R0000-901-01, R0000-905-01, R0000-932-02, F7004-001, F7004-904).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_number"],
+        "properties": {
+          "rule_number": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 32,
+            "description": "IRS MeF Business Rule / rejection code (e.g., R0000-900-01)."
           }
         }
       }
@@ -318,6 +372,79 @@
             "type": "string",
             "format": "date-time"
           }
+        }
+      }
+    },
+    {
+      "name": "validate_4868",
+      "title": "Validate IRS Form 4868 Inputs (Individual / Single-Member LLC)",
+      "description": "Stateless validator for IRS Form 4868 ($5 flat at launch). Derives Individual Name Control, checks MeF address limits, and computes IRC §7503 April 15 -> October 15 due dates. NEVER pass an SSN or ITIN; requests containing SSNs are rejected.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["first_name", "last_name", "tax_year", "address"],
+        "properties": {
+          "filing_status": { "type": "string", "enum": ["single_or_hoh", "married_filing_jointly"], "default": "single_or_hoh" },
+          "first_name": { "type": "string", "minLength": 1, "maxLength": 20 },
+          "middle_initial": { "type": "string", "pattern": "^[A-Za-z]$" },
+          "last_name": { "type": "string", "minLength": 1, "maxLength": 20 },
+          "spouse_first_name": { "type": "string", "maxLength": 20 },
+          "spouse_last_name": { "type": "string", "maxLength": 20 },
+          "is_single_member_llc": { "type": "boolean", "default": false },
+          "tax_year": { "type": "integer", "minimum": 2025, "maximum": 2027 },
+          "address": { "type": "object", "required": ["street", "city", "state", "zip"] },
+          "estimated_total_tax_usd": { "type": "number", "minimum": 0, "default": 0 },
+          "total_payments_usd": { "type": "number", "minimum": 0, "default": 0 },
+          "is_out_of_country": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    {
+      "name": "prepare_4868_draft",
+      "title": "Prepare Hosted Form 4868 Review & SSN Entry Link ($5 Flat, Sandbox)",
+      "description": "Creates a 30-minute encrypted hosted /4868/<token> URL where the taxpayer enters their SSN/ITIN directly inside TLS, grants IRC §7216 consent, and authorizes $5 flat filing. NEVER include an SSN in this call.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["first_name", "last_name", "tax_year", "address", "receipt_email"],
+        "properties": {
+          "first_name": { "type": "string", "minLength": 1, "maxLength": 20 },
+          "last_name": { "type": "string", "minLength": 1, "maxLength": 20 },
+          "tax_year": { "type": "integer", "minimum": 2025, "maximum": 2027 },
+          "address": { "type": "object", "required": ["street", "city", "state", "zip"] },
+          "receipt_email": { "type": "string", "format": "email" },
+          "sandbox_scenario": { "type": "string", "enum": ["accepted", "reject_ssn_name_control", "reject_duplicate_ssn"], "default": "accepted" }
+        }
+      }
+    },
+    {
+      "name": "check_4868_status",
+      "title": "Check IRS Form 4868 MeF Filing Status (Sandbox)",
+      "description": "Polls Form 4868 filing status by opaque filing_id (sandbox prefix 'sbx4868_'). Never returns SSNs.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["filing_id"],
+        "properties": {
+          "filing_id": { "type": "string", "minLength": 8, "maxLength": 64 }
         }
       }
     }

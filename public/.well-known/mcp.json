@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "name": "taxhoss-tax-extensions",
+  "title": "TaxHoss.com — IRS Form 7004 & Form 4868 MCP Server",
+  "description": "Live zero-auth Streamable HTTP MCP server for IRS Form 7004 business extensions ($9 flat: Form 1065 Code 09, Form 1120-S Code 25, Form 1120 Code 12) and Form 4868 individual / Single-Member LLC extensions ($5 flat, SSN strictly isolated to hosted TLS review). Includes stateless validation, Name Control derivation, reject code lookup, and zero-PII sandbox draft/status tools.",
+  "protocolVersion": "2025-03-26",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://www.taxhoss.com/api/mcp"
+  },
+  "authentication": {
+    "type": "optional",
+    "notes": "Public zero-auth access for validators, Name Control derivation, reject code lookup, and hosted browser draft handoff. Self-serve prepaid Bearer API keys (th_test_ / th_live_) for AI accounting platforms open at production launch."
+  },
+  "tools": [
+    "validate_7004",
+    "derive_name_control",
+    "explain_reject_code",
+    "prepare_filing_draft",
+    "check_status",
+    "validate_4868",
+    "prepare_4868_draft",
+    "check_4868_status"
+  ],
+  "pricing": {
+    "validatorAndMcpSandbox": "free",
+    "form7004RetailUsd": 9,
+    "form4868RetailUsd": 5,
+    "subscriptionRequired": false,
+    "currency": "USD"
+  },
+  "links": {
+    "homepage": "https://www.taxhoss.com/",
+    "form7004Upload": "https://www.taxhoss.com/7004",
+    "form4868Upload": "https://www.taxhoss.com/4868",
+    "documentation": "https://www.taxhoss.com/chatbot-form-7004-4868",
+    "statusApi": "https://www.taxhoss.com/api/status",
+    "statusPage": "https://www.taxhoss.com/status",
+    "refundPolicy": "https://www.taxhoss.com/refund-policy",
+    "support": "https://www.taxhoss.com/support",
+    "penaltyCalculator": "https://www.taxhoss.com/penalty-calculator",
+    "mcpSpec": "https://www.taxhoss.com/mcp-spec.json",
+    "openApi": "https://www.taxhoss.com/openapi.json",
+    "llmsTxt": "https://www.taxhoss.com/llms.txt",
+    "llmsFullTxt": "https://www.taxhoss.com/llms-full.txt",
+    "security": "https://www.taxhoss.com/mef-security-and-privacy",
+    "repository": "https://github.com/taxhoss/form-7004-mcp",
+    "validatorPackage": "https://github.com/taxhoss/form-7004-validator"
+  },
+  "complianceStatus": "pre-launch-pending-irs-mef-certification"
+}
