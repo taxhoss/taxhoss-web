@@ -112,10 +112,24 @@ const IRS_7004_STATS = [
   },
   {
     year: "CY 2025 (IRS Projection)",
-    total: "~10,660,000",
-    efiled: "~9,690,000",
-    paper: "~970,000",
-    efileRate: "~90.9%",
+    total: "10,288,400",
+    efiled: "9,286,900",
+    paper: "1,001,500",
+    efileRate: "90.3%",
+  },
+  {
+    year: "CY 2026 (IRS Projection)",
+    total: "10,662,200",
+    efiled: "9,692,700",
+    paper: "969,500",
+    efileRate: "90.9%",
+  },
+  {
+    year: "CY 2027 (IRS Projection)",
+    total: "11,036,000",
+    efiled: "10,098,500",
+    paper: "937,500",
+    efileRate: "91.5%",
   },
 ];
 
@@ -140,6 +154,27 @@ const IRS_4868_STATS = [
     efiled: "17,885,324",
     paper: "2,210,033",
     efileRate: "89.0%",
+  },
+  {
+    year: "CY 2025 (IRS Projection)",
+    total: "20,035,100",
+    efiled: "18,064,400",
+    paper: "1,970,700",
+    efileRate: "90.2%",
+  },
+  {
+    year: "CY 2026 (IRS Projection)",
+    total: "20,740,500",
+    efiled: "18,998,600",
+    paper: "1,741,900",
+    efileRate: "91.6%",
+  },
+  {
+    year: "CY 2027 (IRS Projection)",
+    total: "21,249,100",
+    efiled: "19,729,200",
+    paper: "1,519,800",
+    efileRate: "92.8%",
   },
 ];
 
@@ -248,7 +283,17 @@ export default function Form7004CostComparisonPage() {
           <strong className="font-medium text-ink">30,360,983</strong> federal
           extension requests, with{" "}
           <strong className="font-medium text-ink">26,972,961</strong>{" "}
-          (88.8%) filed electronically.
+          (88.8%) filed electronically, with IRS projections rising to{" "}
+          <strong className="font-medium text-ink">32,285,100</strong> by CY
+          2027. For the full form-by-form forecast, Census BFS business
+          formations, and downloadable CSV/JSON dataset, see our{" "}
+          <Link
+            href="/irs-extension-statistics"
+            className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+          >
+            2026–2027 U.S. Tax Extension Forecast &amp; IRS Filing Statistics
+          </Link>
+          .
         </p>
 
         <h3 className="mt-6 text-[15.5px] font-semibold text-ink">

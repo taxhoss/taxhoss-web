@@ -439,17 +439,25 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
         question:
           "18. IRS tax extension filing statistics: How many Form 7004 and Form 4868 extensions are filed each year?",
         answer:
-          "According to IRS Statistics of Income (SOI) Publication 6186 (Calendar Year Return Projections for the United States and IRS Campuses), combined Form 7004 and Form 4868 volume exceeded 30.36 million filings in Calendar Year 2024. Specifically, Form 7004 business extensions grew from 9,759,864 total filings in CY 2022 (8,409,984 e-filed; 86.2%) to 9,800,257 in CY 2023 (8,584,603 e-filed; 87.6%) and 10,265,626 in CY 2024 (9,087,637 e-filed; 88.5%), with IRS CY 2025 projections at ~10.66 million (~9.69 million e-filed; ~90.9%). Individual Form 4868 extensions reached 19,371,584 in CY 2022 (16,799,164 e-filed; 86.7%) and 20,095,357 in CY 2024 (17,885,324 e-filed; 89.0%)—roughly 1 in 8 individual tax returns.",
+          "According to IRS Statistics of Income (SOI) Publication 6186 (Rev. 12-2025), combined Form 7004 and Form 4868 filings reached 30,360,983 in CY 2024 (10,265,626 Form 7004 at 88.5% e-file + 20,095,357 Form 4868 at 89.0% e-file) and are projected by the IRS to reach 31,402,700 in CY 2026 and 32,285,100 in CY 2027 (11,036,000 Form 7004 at 91.5% e-file + 21,249,100 Form 4868 at 92.8% e-file). Meanwhile, U.S. Census Bureau Business Formation Statistics (BFS) logged 5,763,799 new business applications through November 2026—already surpassing 2025's full-year record of 5,696,742.",
         links: [
           {
-            label: "Read full multi-year IRS statistics & cost comparison tables",
+            label: "Read full 2026–2027 forecast & tables",
+            href: "/irs-extension-statistics",
+          },
+          {
+            label: "2027 cost comparison & IRS statistics",
             href: "/form-7004-cost-comparison#irs-extension-statistics",
           },
         ],
         sources: [
           {
-            label: "IRS SOI Projections (Pub. 6186 & Pub. 6292)",
+            label: "IRS SOI Projections (Pub. 6186 & Pub. 6187-A)",
             href: "https://www.irs.gov/statistics/soi-tax-stats-projections-of-federal-tax-return-filings",
+          },
+          {
+            label: "U.S. Census Bureau Business Formation Statistics (BFS)",
+            href: "https://www.census.gov/econ/bfs",
           },
         ],
       },
