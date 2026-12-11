@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { deriveNameControl } from "@/lib/form7004";
 
 const SAMPLE_NAMES = [
   "The Blue Oak LLC",
@@ -9,72 +10,6 @@ const SAMPLE_NAMES = [
   "O'Reilly Ventures LLC",
   "Mid-West Logistics Corp",
 ];
-
-function deriveNameControl(rawName: string): {
-  control: string;
-  rule: string;
-} {
-  const trimmed = rawName.trim().replace(/\s+/g, " ");
-  if (!trimmed) {
-    return {
-      control: "",
-      rule: "Type your exact IRS legal business name (from CP 575 or Form SS-4).",
-    };
-  }
-
-  const words = trimmed.split(" ");
-  let source = trimmed;
-  let droppedThe = false;
-  let keptSingleWordThe = false;
-
-  if (words[0].toUpperCase() === "THE") {
-    if (words.length >= 3) {
-      source = words.slice(1).join(" ");
-      droppedThe = true;
-    } else if (words.length === 2) {
-      keptSingleWordThe = true;
-    }
-  }
-
-  const upper = source.toUpperCase();
-  const hadPunctuation = /[^A-Z0-9&\-\s]/.test(upper);
-  const cleaned = upper.replace(/[^A-Z0-9&-]/g, "");
-  const control = cleaned.slice(0, 4);
-
-  if (!control) {
-    return {
-      control: "",
-      rule: "No valid IRS Name Control characters (A-Z, 0-9, &, -) found.",
-    };
-  }
-
-  const notes: string[] = [];
-  if (droppedThe) {
-    notes.push("Dropped leading 'The' (followed by 2+ words)");
-  } else if (keptSingleWordThe) {
-    notes.push("Kept leading 'The' (followed by only 1 word)");
-  }
-  if (hadPunctuation) {
-    notes.push("stripped periods/apostrophes/punctuation");
-  }
-  if (cleaned.includes("&")) {
-    notes.push("kept '&'");
-  }
-  if (cleaned.includes("-")) {
-    notes.push("kept '-'");
-  }
-  if (control.length < 4) {
-    notes.push("not padded (<4 characters)");
-  } else if (notes.length === 0) {
-    notes.push("First 4 valid characters of legal name");
-  }
-
-  const joined = notes.join("; ");
-  return {
-    control,
-    rule: joined.charAt(0).toUpperCase() + joined.slice(1),
-  };
-}
 
 export function NameControlChecker() {
   const [legalName, setLegalName] = useState("The Blue Oak LLC");

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { REFERENCE_GUIDES, SITE_CONFIG } from "@/lib/config";
+import { NAV_SECTIONS, REFERENCE_GUIDES, SITE_CONFIG } from "@/lib/config";
 
-const LAST_UPDATED = new Date("2026-12-10");
+const LAST_UPDATED = new Date("2026-12-11");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
@@ -13,18 +13,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1.0,
     },
+    ...NAV_SECTIONS.map((section) => ({
+      url: `${baseUrl}${section.href}`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly" as const,
+      priority: 0.95,
+    })),
     ...REFERENCE_GUIDES.map((guide) => ({
       url: `${baseUrl}${guide.href}`,
       lastModified: new Date(guide.lastModified),
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    {
-      url: `${baseUrl}/mef-security-and-privacy`,
-      lastModified: LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
     {
       url: `${baseUrl}/llms.txt`,
       lastModified: LAST_UPDATED,

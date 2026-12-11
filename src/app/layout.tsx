@@ -28,12 +28,13 @@ const verification: NonNullable<Metadata["verification"]> = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: `TaxHoss — ${SITE_CONFIG.priceDisplay} Form 7004 extensions from your AI chat`,
+    default: `TaxHoss — Tax Transmission Hub for AI Agents`,
     template: "%s | TaxHoss",
   },
-  description: `E-file IRS Form 7004 business tax extensions (Form 1065, 1120-S, 1120) from ChatGPT, Claude, Antigravity, or Cursor for ${SITE_CONFIG.priceDisplay} flat. No account, no API keys, 1-click Apple Pay. Pre-launch preview pending IRS MeF certification.`,
+  description: `Tax Transmission Hub for AI Agents. IRS MeF tax validation, hosted browser filing handoff, and REST/MCP transmission infrastructure starting with Form 7004. Pre-launch pending IRS MeF certification.`,
   keywords: [
     "Form 7004 e-file",
+    "IRS MeF API for AI agents",
     "cheapest Form 7004 e-file",
     "IRS business tax extension",
     "Form 1065 extension",
@@ -49,13 +50,13 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
-    title: `TaxHoss — ${SITE_CONFIG.priceDisplay} Form 7004 extensions from your AI chat`,
-    description: `${SITE_CONFIG.priceDisplay} flat for Form 1065, 1120-S, and 1120. No account. No API keys. Pre-launch preview pending IRS MeF certification.`,
+    title: `TaxHoss — Tax Transmission Hub for AI Agents`,
+    description: `Tax Transmission Hub for AI Agents. Free live Form 7004 validation & sandbox API, ${SITE_CONFIG.priceDisplay} flat hosted filings, and REST/MCP transmission specs.`,
   },
   twitter: {
     card: "summary_large_image",
-    title: `TaxHoss — ${SITE_CONFIG.priceDisplay} Form 7004 extensions from your AI chat`,
-    description: `${SITE_CONFIG.priceDisplay} flat for Form 1065, 1120-S, and 1120. No account. No API keys.`,
+    title: `TaxHoss — Tax Transmission Hub for AI Agents`,
+    description: `Tax Transmission Hub for AI Agents. Free live Form 7004 validation & sandbox API, ${SITE_CONFIG.priceDisplay} flat hosted filings, and REST/MCP specs.`,
   },
   robots: {
     index: true,
@@ -77,16 +78,16 @@ export default function RootLayout({
         name: "TaxHoss",
         url: SITE_CONFIG.url,
         description:
-          "Chatbot-native IRS Form 7004 business tax extension e-file utility (pre-launch pending IRS MeF certification).",
+          "Tax Transmission Hub for AI Agents — IRS MeF tax transmission infrastructure for AI agents, accounting platforms, and self-file businesses (pre-launch pending IRS MeF certification).",
       },
       {
         "@type": "SoftwareApplication",
         name: "TaxHoss.com",
         applicationCategory: "FinanceApplication",
-        operatingSystem: "Web, iOS, Android, MCP",
+        operatingSystem: "Web, API, MCP",
         url: SITE_CONFIG.url,
         description:
-          "Zero-account, chatbot-native IRS Form 7004 business tax extension e-file utility via public Remote MCP server (Form 1065, Form 1120-S, Form 1120). Pre-launch preview pending IRS MeF certification.",
+          "IRS MeF Form 7004 business tax extension validation, hosted browser filing handoff, and transmission API/MCP server for AI agents and platforms (Form 1065, Form 1120-S, Form 1120). Live free validator & sandbox active; production transmission pending IRS MeF certification.",
         offers: {
           "@type": "Offer",
           price: String(SITE_CONFIG.priceUsd),

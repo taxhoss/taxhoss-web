@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { REFERENCE_GUIDES, SITE_CONFIG } from "@/lib/config";
+import {
+  REFERENCE_GUIDES,
+  SITE_CONFIG,
+  getNavSection,
+} from "@/lib/config";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
@@ -23,6 +27,10 @@ export function ReferenceLayout({
   faqs,
   children,
 }: ReferenceLayoutProps) {
+  const currentGuide = REFERENCE_GUIDES.find((g) => g.href === currentPath);
+  const parentSection = currentGuide
+    ? getNavSection(currentGuide.section)
+    : null;
   const otherGuides = REFERENCE_GUIDES.filter((g) => g.href !== currentPath);
   const pageUrl = `${SITE_CONFIG.url}${currentPath}`;
 
@@ -56,12 +64,29 @@ export function ReferenceLayout({
         name: "TaxHoss",
         item: `${SITE_CONFIG.url}/`,
       },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: title,
-        item: pageUrl,
-      },
+      ...(parentSection
+        ? [
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: parentSection.label,
+              item: `${SITE_CONFIG.url}${parentSection.href}`,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: title,
+              item: pageUrl,
+            },
+          ]
+        : [
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: title,
+              item: pageUrl,
+            },
+          ]),
     ],
   };
 
@@ -82,11 +107,22 @@ export function ReferenceLayout({
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-[13px] text-muted"
+          className="flex flex-wrap items-center gap-2 text-[13px] text-muted"
         >
           <Link href="/" className="transition hover:text-ink">
             TaxHoss
           </Link>
+          {parentSection && (
+            <>
+              <span aria-hidden="true">/</span>
+              <Link
+                href={parentSection.href}
+                className="transition hover:text-ink"
+              >
+                {parentSection.label}
+              </Link>
+            </>
+          )}
           <span aria-hidden="true">/</span>
           <span className="text-ink">{eyebrow}</span>
         </nav>
@@ -115,23 +151,22 @@ export function ReferenceLayout({
           className="mt-16"
         />
 
-        {/* Quiet CTA back to TaxHoss */}
+        {/* Quiet CTA */}
         <section className="mt-16 rounded-[14px] border border-line bg-surface p-6">
           <p className="text-[15px] font-medium text-ink">
-            File Form 7004 from your AI chat for {SITE_CONFIG.priceDisplay} flat.
+            TaxHoss &mdash; Tax Transmission Hub for AI Agents.
           </p>
           <p className="mt-1.5 text-[14px] leading-[1.6] text-muted">
-            TaxHoss validates your EIN, IRS 4-character Name Control, and return
-            code (09, 25, or 12) directly from ChatGPT, Claude, or Cursor — no
-            account and no API keys. Currently in pre-launch pending IRS MeF
-            certification.
+            Validate EINs, 4-character IRS Business Name Controls, and Form 7004
+            return codes (09, 25, or 12) via live REST and MCP tools. Currently
+            in pre-launch pending IRS MeF certification.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-4 text-[14px]">
             <Link
-              href="/"
+              href="/developers#sandbox"
               className="inline-flex items-center rounded-[10px] bg-ink px-4 py-2 font-medium text-white transition hover:bg-ink/90"
             >
-              Try the interactive demo &rarr;
+              Open live sandbox &rarr;
             </Link>
             <a
               href="/mcp-spec.json"

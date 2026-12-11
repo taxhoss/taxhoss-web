@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { SITE_CONFIG } from "@/lib/config";
 
-export const alt = `TaxHoss — ${SITE_CONFIG.priceDisplay} IRS Form 7004 extensions from your AI chat`;
+export const alt = `TaxHoss — Tax Transmission Hub for AI Agents`;
 export const size = {
   width: 1200,
   height: 630,
@@ -104,7 +104,7 @@ export default function OpenGraphImage() {
               color: "#111111",
             }}
           >
-            File Form 7004 from your AI chat.
+            Tax Transmission Hub for AI Agents.
           </div>
           <div
             style={{
@@ -113,8 +113,9 @@ export default function OpenGraphImage() {
               color: "#666666",
             }}
           >
-            Form 1065, 1120-S, and 1120 business tax extensions. No account. No
-            API keys. 1-click Apple Pay.
+            Free live Form 7004 validation & sandbox API.{" "}
+            {SITE_CONFIG.priceDisplay} flat retail filings via hosted browser
+            handoff, plus self-serve API/MCP for platforms.
           </div>
         </div>
 

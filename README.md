@@ -1,17 +1,21 @@
-# TaxHoss.com — Pre-Launch Waitlist & Draft MCP Spec (Step 1)
+# TaxHoss.com — IRS MeF Tax Transmission for AI Agents & Platforms (Pre-Launch & Live Sandbox)
 
-Pre-launch waitlist landing page, AI discoverability files (`/llms.txt`, `/openapi.json`, `/mcp-spec.json`, `/robots.txt`), and waitlist API route for **TaxHoss.com**.
+Pre-launch landing page, live stateless Form 7004 validation & sandbox API (`/api/v1/7004/validate`, `/api/v1/7004/draft`, `/api/v1/7004/status/[filing_id]`), AI discoverability files (`/llms.txt`, `/openapi.json`, `/mcp-spec.json`, `/robots.txt`), and dual-track waitlist API for **TaxHoss.com**.
 
 > **IRS Pub. 3112 Compliance Notice:** TaxHoss.com is currently in **Pre-Launch / Early Access — Pending IRS MeF Certification**. Do not market as an "Authorized IRS e-file Provider" until IRS approves the e-File Application and transitions the ETIN from Test to Production.
 
 ## What's Included
 
-- **Landing Page (`src/app/page.tsx`)**: Pre-launch compliance banner, waitlist form, 20-second MCP flow preview, semantic HTML Form 7004 supported forms table, competitor pricing comparison table, MCP tool summary, and compliance FAQ.
-- **Waitlist API (`src/app/api/waitlist/route.ts`)**: Ready for **Supabase** (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) and/or **Resend** (`RESEND_API_KEY`, `RESEND_AUDIENCE_ID`), with a zero-config dev fallback.
+- **Landing Page (`src/app/page.tsx`)**: Repositioned for AI agents & accounting platforms, interactive agent-to-web handoff demo, live sandbox preview, dual-track early access waitlist (Solo Business Filer & AI Accounting/Tax Agent Builder), competitor pricing comparison, reference guides, and compliance FAQ.
+- **Live Validation & Sandbox API (`src/app/api/v1/7004/`)**:
+  - `POST /api/v1/7004/validate` — Free, stateless IRS Form 7004 validator (`validate_7004`, zero PII persisted)
+  - `POST /api/v1/7004/draft` — Zero-PII sandbox draft preparation (`prepare_filing_draft`) with IRS MeF scenario selection
+  - `GET /api/v1/7004/status/[filing_id]` — Stateless sandbox IRS MeF acknowledgement & rejection recovery (`check_status`)
+- **Waitlist API (`src/app/api/waitlist/route.ts`)**: Supports both solo business filers and AI accounting/tax agent builders (`ai_agent_builder`), backed by **Supabase** (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) and/or **Resend** (`RESEND_API_KEY`, `RESEND_AUDIENCE_ID`), with a zero-config dev fallback.
 - **GEO / AI Discoverability (`public/`)**:
   - `public/llms.txt` — LLM-readable service summary
-  - `public/mcp-spec.json` — Draft Remote MCP server tool schemas (`validate_7004`, `create_checkout_link`, `check_status`)
-  - `public/openapi.json` — Draft OpenAPI 3.1 spec for ChatGPT Actions / HTTP agents
+  - `public/mcp-spec.json` — Remote MCP server tool schemas (`validate_7004`, `prepare_filing_draft`, `check_status`)
+  - `public/openapi.json` — OpenAPI 3.1 spec pointing to the live free validator & sandbox endpoints
   - `public/robots.txt` — Explicitly allows search and AI crawlers
 
 ## Local Development

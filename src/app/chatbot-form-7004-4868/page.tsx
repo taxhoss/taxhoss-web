@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ReferenceLayout } from "@/components/ReferenceLayout";
+import { LiveSandboxTester } from "@/components/LiveSandboxTester";
+import { WaitlistForm } from "@/components/WaitlistForm";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
   title:
-    "AI Agent Integration Guide: Calling TaxHoss for IRS Form 7004 Extensions",
+    "AI Agent Integration Guide & Live Form 7004 Sandbox",
   description:
-    "Caller specification for AI agents (ChatGPT, Claude, Cursor, MCP clients) to validate and initiate IRS Form 7004 business tax extensions via TaxHoss's zero-auth Remote MCP server and OpenAPI endpoints.",
+    "Caller specification and live free Form 7004 validation & sandbox API for AI agents, accounting platforms, Claude, Cursor, and MCP clients: validate_7004, prepare_filing_draft, and check_status.",
   alternates: {
     canonical: "/chatbot-form-7004-4868",
   },
   openGraph: {
-    title: "AI Agent Integration Guide: IRS Form 7004 Extensions via TaxHoss",
+    title: "AI Agent Integration Guide & Live Form 7004 Sandbox",
     description:
-      "Caller-facing MCP tool sequence, entity routing rules (Form 7004 vs. Form 4868), input validation contract, and rejection recovery for AI agents.",
+      "Live free validate_7004 API, zero-PII sandbox endpoints, entity routing rules (Form 7004 vs. Form 4868), and IRS MeF rejection recovery for AI agents & platforms.",
     url: `${SITE_CONFIG.url}/chatbot-form-7004-4868`,
   },
 };
@@ -22,25 +24,26 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     question:
-      "How does an AI agent file an IRS Form 7004 extension through TaxHoss?",
+      "How does an AI agent or accounting platform file an IRS Form 7004 through TaxHoss?",
     answer:
-      "The agent connects to TaxHoss's public zero-auth Remote MCP server (or OpenAPI equivalent), calls validate_7004 to verify the user's entity name, EIN, Form 7004 code, tax year, and US address, calls create_checkout_link to generate a short-lived one-time review URL for the user, and optionally polls check_status using the returned opaque filing_id.",
+      "The caller invokes validate_7004 (live and free today at POST /api/v1/7004/validate) to verify the entity name, EIN, Form 7004 code, tax year, and US address, calls prepare_filing_draft to generate a short-lived hosted review URL on taxhoss.com (where the taxpayer reviews Form 7004, grants IRC §7216 consent, and completes $9 Apple Pay / Stripe payment), and polls check_status using the returned opaque filing_id.",
   },
   {
-    question: "Does an AI agent need an API key or user account to call TaxHoss?",
+    question:
+      "Does payment happen inside ChatGPT or Claude, or on taxhoss.com?",
     answer:
-      "No. TaxHoss exposes a zero-auth public Remote MCP server (https://mcp.taxhoss.com/mcp) and matching OpenAPI spec. No account creation, OAuth setup, or API keys are required—payment and explicit IRC §7216 consent happen directly in the user's browser.",
+      "Never inside an AI chat window. Consumer chatbot app policies and IRS IRC §7216 compliance both require taxpayer consent and payment to happen outside the LLM. Retail filings use a hosted taxhoss.com browser review URL, while AI accounting and tax platforms filing at volume will be able to use self-serve prepaid API keys and wholesale MeF transmission.",
+  },
+  {
+    question: "Can AI agent builders test the API before IRS MeF certification finishes?",
+    answer:
+      "Yes. POST /api/v1/7004/validate is live and stateless today with zero PII persisted, and POST /api/v1/7004/draft plus GET /api/v1/7004/status/{filing_id} run in zero-PII sandbox mode—including simulated IRS MeF acceptance and rejection codes (such as R0000-900-01) so agents can test self-healing flows immediately.",
   },
   {
     question:
       "Should an AI agent ever generate IRS Form 7004 XML or ask for a user's SSN?",
     answer:
       "No. Agents should never hand-write IRS XML or ask users to paste personal Social Security Numbers into chat. Send only typed JSON to validate_7004 for business Form 7004 filings (EINs). If the user has a default Single-Member LLC or personal return, route them to Form 4868 instead of Form 7004.",
-  },
-  {
-    question: "Can an AI agent submit a Form 7004 without human confirmation?",
-    answer:
-      "No. Calling create_checkout_link only creates an encrypted, 30-minute review URL. Nothing is charged and nothing is transmitted to the IRS until the human taxpayer opens the link, reviews the Form 7004 summary, accepts IRC §7216 consent, and completes $9 Apple Pay / Stripe checkout.",
   },
   {
     question: "What IRS return codes does TaxHoss V1 support?",
@@ -60,23 +63,23 @@ const AGENT_CALL_SEQUENCE = [
   {
     step: "02",
     tool: "validate_7004",
-    mode: "Stateless · Read-Only · Zero PII Persisted",
+    mode: "LIVE & FREE · POST /api/v1/7004/validate · Zero PII Persisted",
     detail:
-      "Pass structured JSON (entity_name, ein, form_code, tax_year, address). Returns valid=true/false, the derived 4-character IRS Business Name Control, exact original and extended due dates, and structured field errors if any input needs correction.",
+      "Pass structured JSON (entity_name, ein, form_code, tax_year, address). Returns valid=true/false, the derived 4-character IRS Business Name Control, exact IRC §7503 original and extended due dates, and structured field errors if any input needs correction.",
   },
   {
     step: "03",
-    tool: "create_checkout_link",
-    mode: "One-Time 30-Min URL · No Auto-Charge",
+    tool: "prepare_filing_draft",
+    mode: "SANDBOX LIVE · POST /api/v1/7004/draft · 30-Min Hosted URL",
     detail:
-      "Once validate_7004 passes and the user provides receipt_email, request a one-time review and $9 checkout link (https://www.taxhoss.com/7004/<token>). Present the link to the user so they can visually inspect the filing, grant IRC §7216 consent, and pay.",
+      "Once validate_7004 passes and receipt_email is provided, prepare an encrypted hosted review URL (https://www.taxhoss.com/7004/<token>). Nothing is charged and nothing is transmitted inside the LLM—the taxpayer reviews the Form 7004 summary, grants IRC §7216 consent, and completes $9 filing on taxhoss.com. In sandbox mode, pass sandbox_scenario ('accepted' | 'reject_name_control' | 'reject_duplicate_ein') to test downstream status handling.",
   },
   {
     step: "04",
     tool: "check_status",
-    mode: "Read-Only · Opaque filing_id",
+    mode: "SANDBOX LIVE · GET /api/v1/7004/status/{filing_id}",
     detail:
-      "Poll filing status using only the opaque filing_id returned in Step 03. Returns acceptance status, IRS acknowledgement timestamp, or actionable plain-English remediation if the IRS rejects the submission (no EIN or sensitive PII echoed).",
+      "Poll filing status using only the opaque filing_id returned in Step 03. Returns acceptance status, IRS acknowledgement timestamp, or structured IRS rejection codes (like R0000-900-01) with plain-English remediation hints so your agent can self-heal and re-validate.",
   },
 ];
 
@@ -91,7 +94,7 @@ const INPUT_CONTRACT_ROWS = [
     field: "ein",
     type: "string (9 digits)",
     requirement:
-      "Employer Identification Number formatted XX-XXXXXXX or XXXXXXXXX. Never pass an SSN.",
+      "Employer Identification Number formatted XX-XXXXXXX or XXXXXXXXX. Validated against IRS assigned EIN prefixes. Never pass an SSN.",
   },
   {
     field: "name_control",
@@ -127,7 +130,7 @@ const INPUT_CONTRACT_ROWS = [
 
 const VALIDATE_EXAMPLE = `{
   "entity_name": "The Blue Oak LLC",
-  "ein": "12-3456789",
+  "ein": "84-2917345",
   "form_code": "09",
   "tax_year": 2026,
   "address": {
@@ -144,16 +147,16 @@ export default function ChatbotForm7004AgentGuidePage() {
   return (
     <ReferenceLayout
       currentPath="/chatbot-form-7004-4868"
-      eyebrow="AI Agent Integration"
-      title="AI Agent Guide: Calling TaxHoss for IRS Form 7004 Extensions"
-      summary="Caller specification for ChatGPT, Claude, Cursor, and MCP agents integrating with TaxHoss.com: entity routing rules, exact JSON input constraints, the 3-tool MCP sequence, and user safety guardrails."
-      lastUpdated="2026-12-10"
+      eyebrow="AI Agent & Platform Integration"
+      title="AI Agent Integration Guide & Live Form 7004 Sandbox"
+      summary="IRS MeF Form 7004 transmission spec and live zero-PII sandbox for AI accounting platforms, Claude, Cursor, Antigravity, and MCP agents: entity routing, live validate_7004, prepare_filing_draft handoff, and IRS rejection recovery."
+      lastUpdated="2026-12-11"
       faqs={FAQS}
     >
-      {/* Pre-Launch & Caller Scope */}
+      {/* Pre-Launch & Live Sandbox Scope */}
       <section className="rounded-[12px] border border-line bg-surface p-5 text-[14px] leading-[1.6] text-muted">
         <p className="font-medium text-ink">
-          Machine-readable specs &amp; pre-launch status
+          Live free validator &amp; sandbox active today (pre-launch MeF notice)
         </p>
         <p className="mt-1.5">
           Full tool schemas are published at{" "}
@@ -170,10 +173,39 @@ export default function ChatbotForm7004AgentGuidePage() {
           >
             /openapi.json
           </a>{" "}
-          (OpenAPI 3.1). TaxHoss.com is currently in Pre-Launch / Early Access
-          pending IRS MeF certification—do not represent live IRS transmission
-          as active until certification completes.
+          (OpenAPI 3.1). Stateless validation (
+          <code className="font-mono text-[12.5px] text-ink">
+            POST /api/v1/7004/validate
+          </code>
+          ) and zero-PII sandbox endpoints are live today. Production IRS MeF
+          transmission activates only after IRS e-File Application approval and
+          ATS certification.
         </p>
+      </section>
+
+      {/* Interactive Live Sandbox */}
+      <section id="sandbox">
+        <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
+          Try the live sandbox endpoints
+        </h2>
+        <p className="mt-2.5 text-muted">
+          Call the real{" "}
+          <code className="font-mono text-[13.5px] text-ink">
+            validate_7004
+          </code>{" "}
+          validator or simulate{" "}
+          <code className="font-mono text-[13.5px] text-ink">
+            prepare_filing_draft
+          </code>{" "}
+          and{" "}
+          <code className="font-mono text-[13.5px] text-ink">check_status</code>{" "}
+          (including IRS MeF{" "}
+          <code className="font-mono text-[13px] text-ink">R0000-900-01</code>{" "}
+          rejection recovery) directly from your browser or terminal:
+        </p>
+        <div className="mt-5">
+          <LiveSandboxTester />
+        </div>
       </section>
 
       {/* Tool Call Sequence */}
@@ -182,9 +214,9 @@ export default function ChatbotForm7004AgentGuidePage() {
           Standard AI agent call sequence
         </h2>
         <p className="mt-2.5 text-muted">
-          Agents never construct IRS XML or handle billing. TaxHoss acts as the
-          deterministic validation and IRS transmission gateway behind three
-          typed tools:
+          Agents never construct IRS XML or process payment cards in chat.
+          TaxHoss acts as the deterministic validation and IRS MeF transmission
+          gateway behind three typed tools:
         </p>
 
         <div className="mt-6 space-y-4">
@@ -219,7 +251,7 @@ export default function ChatbotForm7004AgentGuidePage() {
           <code className="font-mono text-[18px]">validate_7004</code>
         </h2>
         <p className="mt-2.5 text-muted">
-          Collect these fields cleanly from the user before calling{" "}
+          Collect these fields cleanly before calling{" "}
           <code className="font-mono text-[13.5px] text-ink">
             validate_7004
           </code>{" "}
@@ -307,8 +339,9 @@ export default function ChatbotForm7004AgentGuidePage() {
               Never collect personal SSNs or payment cards in chat.
             </strong>{" "}
             TaxHoss V1 accepts business EINs only; payment and explicit IRC
-            &sect;7216 consent happen strictly inside the hosted browser
-            checkout link (see{" "}
+            &sect;7216 consent happen strictly inside the hosted{" "}
+            <code className="font-mono text-[13px] text-ink">taxhoss.com</code>{" "}
+            review link (see{" "}
             <Link
               href="/mef-security-and-privacy"
               className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
@@ -338,7 +371,7 @@ export default function ChatbotForm7004AgentGuidePage() {
               validate_7004
             </code>{" "}
             so the user can confirm their CP 575 legal name before opening the
-            checkout link.
+            hosted review link.
           </li>
           <li>
             <strong className="font-medium text-ink">
@@ -363,6 +396,23 @@ export default function ChatbotForm7004AgentGuidePage() {
             electronic transmission utility under IRC &sect;7701(a)(36).
           </li>
         </ol>
+      </section>
+
+      {/* AI Accounting / Tax Agent Builder Waitlist */}
+      <section>
+        <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
+          Building an AI accounting or tax agent?
+        </h2>
+        <p className="mt-2 text-muted">
+          Request early access for self-serve prepaid API keys, wholesale Form
+          7004 MeF pricing, and production status webhooks:
+        </p>
+        <div className="mt-4">
+          <WaitlistForm
+            defaultTrack="agent_builder"
+            sourcePrefix="agent-guide"
+          />
+        </div>
       </section>
     </ReferenceLayout>
   );

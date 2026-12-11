@@ -1,32 +1,39 @@
 import Link from "next/link";
-import { REFERENCE_GUIDES } from "@/lib/config";
+import { NAV_SECTIONS } from "@/lib/config";
 
-export function SiteFooter() {
+interface SiteFooterProps {
+  minimal?: boolean;
+}
+
+export function SiteFooter({ minimal = false }: SiteFooterProps) {
+  if (minimal) {
+    return (
+      <footer>
+        <div className="mx-auto max-w-[1080px] px-6 py-6 text-center text-[12px] text-muted">
+          Pre-launch preview pending IRS MeF certification. Not yet an
+          Authorized IRS e-file Provider.
+        </div>
+      </footer>
+    );
+  }
+
   return (
     <footer className="mt-28 border-t border-line">
       <div className="mx-auto max-w-[1080px] px-6 pb-10 pt-8 text-[13px] text-muted">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
           <div>
-            <p className="text-[12px] font-medium text-ink">Reference guides</p>
+            <p className="text-[12px] font-medium text-ink">Sections</p>
             <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2">
-              {REFERENCE_GUIDES.map((guide) => (
-                <li key={guide.href}>
+              {NAV_SECTIONS.map((section) => (
+                <li key={section.href}>
                   <Link
-                    href={guide.href}
+                    href={section.href}
                     className="transition hover:text-ink"
                   >
-                    {guide.shortTitle}
+                    {section.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/mef-security-and-privacy"
-                  className="transition hover:text-ink"
-                >
-                  Security &amp; MeF Compliance
-                </Link>
-              </li>
             </ul>
           </div>
 

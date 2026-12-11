@@ -1,10 +1,10 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "TaxHoss.com Form 7004 e-File API (Draft)",
-    "version": "0.1.0-draft",
-    "summary": "Zero-account IRS Form 7004 business tax extension validation, mobile checkout link generation, and IRS MeF status polling.",
-    "description": "Pre-Launch / Early Access specification — Pending IRS MeF Certification. TaxHoss.com is not yet an Authorized IRS e-file Provider. Endpoints mirror the public zero-auth Remote MCP tools (validate_7004, create_checkout_link, check_status).",
+    "title": "TaxHoss.com — Tax Transmission Hub for AI Agents API",
+    "version": "0.2.0-sandbox",
+    "summary": "Tax Transmission Hub for AI Agents: IRS Form 7004 validation, hosted browser filing draft handoff, and IRS MeF status polling.",
+    "description": "Live free Form 7004 validator and sandbox endpoints are active today on https://www.taxhoss.com/api. Production IRS MeF transmission opens after IRS e-Services e-File Application approval and ATS certification. Endpoints mirror the TaxHoss Remote MCP tools (validate_7004, prepare_filing_draft, check_status).",
     "contact": {
       "name": "TaxHoss.com",
       "url": "https://www.taxhoss.com"
@@ -12,16 +12,20 @@
   },
   "servers": [
     {
+      "url": "https://www.taxhoss.com/api",
+      "description": "Live Free Validator & Sandbox API (active today; zero PII persisted, no IRS transmission)"
+    },
+    {
       "url": "https://api.taxhoss.com",
-      "description": "Production API (activates after IRS MeF ATS certification)"
+      "description": "Production MeF API (activates after IRS MeF ATS certification)"
     }
   ],
   "paths": {
     "/v1/7004/validate": {
       "post": {
         "operationId": "validate_7004",
-        "summary": "Statelessly validate IRS Form 7004 fields",
-        "description": "Validates EIN format, 4-character IRS Name Control, US address/ZIP, Form Code (09, 25, 12), and tax year without persisting PII.",
+        "summary": "Statelessly validate IRS Form 7004 fields (live & free)",
+        "description": "Validates EIN format, 4-character IRS Business Name Control, US address/ZIP, Form Code (09, 25, 12), and tax year with IRC §7503 due dates without persisting PII.",
         "requestBody": {
           "required": true,
           "content": {
@@ -42,25 +46,33 @@
         }
       }
     },
-    "/v1/7004/checkout-link": {
+    "/v1/7004/draft": {
       "post": {
-        "operationId": "create_checkout_link",
-        "summary": "Generate a 1-click mobile review & Apple Pay checkout URL ($9 flat)",
-        "description": "Creates a 30-minute ephemeral checkout token. Payment, IRC §7216 consent, and IRS anti-fraud telemetry are captured in the taxpayer's browser before IRS MeF transmission.",
+        "operationId": "prepare_filing_draft",
+        "summary": "Prepare a hosted Form 7004 review & filing draft URL (sandbox live)",
+        "description": "Creates a 30-minute ephemeral review URL on taxhoss.com. Payment ($9 flat retail), IRC §7216 consent, and IRS anti-fraud telemetry are captured in the taxpayer's browser before IRS MeF transmission—never inside AI chat. In pre-launch sandbox mode, returns a simulated filing_id for testing check_status.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/CheckoutLinkRequest" }
+              "schema": { "$ref": "#/components/schemas/PrepareFilingDraftRequest" }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Checkout link created",
+            "description": "Hosted filing draft created",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/CheckoutLinkResponse" }
+                "schema": { "$ref": "#/components/schemas/PrepareFilingDraftResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Form7004ValidationResponse" }
               }
             }
           }
@@ -70,7 +82,7 @@
     "/v1/7004/status/{filing_id}": {
       "get": {
         "operationId": "check_status",
-        "summary": "Check IRS MeF filing and acknowledgement status",
+        "summary": "Check IRS MeF filing and acknowledgement status (sandbox live)",
         "parameters": [
           {
             "name": "filing_id",
@@ -128,10 +140,13 @@
       },
       "Form7004ValidationResponse": {
         "type": "object",
-        "required": ["valid", "derived_name_control", "errors", "warnings"],
+        "required": ["valid", "derived_name_control", "errors", "warnings", "mode"],
         "properties": {
           "valid": { "type": "boolean" },
+          "mode": { "type": "string", "enum": ["live_stateless"] },
+          "irs_mef_transmission_active": { "type": "boolean" },
           "derived_name_control": { "type": "string" },
+          "name_control_rule": { "type": "string" },
           "form_label": { "type": "string" },
           "original_due_date": { "type": "string", "format": "date" },
           "extended_due_date": { "type": "string", "format": "date" },
@@ -151,27 +166,34 @@
           "warnings": { "type": "array", "items": { "type": "string" } }
         }
       },
-      "CheckoutLinkRequest": {
+      "PrepareFilingDraftRequest": {
         "allOf": [
           { "$ref": "#/components/schemas/Form7004ValidationRequest" },
           {
             "type": "object",
             "required": ["receipt_email"],
             "properties": {
-              "receipt_email": { "type": "string", "format": "email" }
+              "receipt_email": { "type": "string", "format": "email" },
+              "sandbox_scenario": {
+                "type": "string",
+                "enum": ["accepted", "reject_name_control", "reject_duplicate_ein"],
+                "default": "accepted"
+              }
             }
           }
         ]
       },
-      "CheckoutLinkResponse": {
+      "PrepareFilingDraftResponse": {
         "type": "object",
-        "required": ["filing_id", "checkout_url", "expires_at", "price_usd"],
+        "required": ["filing_id", "review_url", "expires_at", "price_usd", "status", "mode"],
         "properties": {
           "filing_id": { "type": "string" },
-          "checkout_url": { "type": "string", "format": "uri" },
+          "review_url": { "type": "string", "format": "uri" },
           "expires_at": { "type": "string", "format": "date-time" },
           "price_usd": { "type": "number", "example": 9 },
-          "status": { "type": "string", "enum": ["pending_payment", "waitlist_preview"] }
+          "status": { "type": "string", "enum": ["pending_review", "sandbox_preview"] },
+          "mode": { "type": "string", "enum": ["sandbox", "production"] },
+          "sandbox_notice": { "type": "string" }
         }
       },
       "FilingStatusResponse": {
@@ -179,10 +201,12 @@
         "required": ["filing_id", "status", "updated_at"],
         "properties": {
           "filing_id": { "type": "string" },
+          "mode": { "type": "string", "enum": ["sandbox", "production"] },
           "status": {
             "type": "string",
             "enum": [
-              "pending_payment",
+              "pending_review",
+              "sandbox_preview",
               "expired",
               "paid_queued",
               "transmitted_to_irs",
@@ -201,7 +225,8 @@
               "required": ["rule_number", "message"],
               "properties": {
                 "rule_number": { "type": "string" },
-                "message": { "type": "string" }
+                "message": { "type": "string" },
+                "remediation": { "type": "string" }
               }
             }
           },

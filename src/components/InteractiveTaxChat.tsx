@@ -128,7 +128,7 @@ export function InteractiveTaxChat() {
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between border-b border-line px-5 py-3.5 text-[13px]">
-        <span className="font-medium text-ink">Chat</span>
+        <span className="font-medium text-ink">AI Agent &rarr; Hosted Review Demo</span>
         <button
           type="button"
           onClick={runSequence}
@@ -143,7 +143,7 @@ export function InteractiveTaxChat() {
         {/* 1. User Bubble */}
         {step >= 1 && (
           <div className="th-fade-msg ml-auto max-w-[80%] rounded-[18px] bg-surface px-4 py-2.5 text-[15px] text-ink">
-            Chat, file my LLC&rsquo;s extension?
+            Prep my LLC&rsquo;s Form 7004 extension?
           </div>
         )}
 
@@ -162,21 +162,30 @@ export function InteractiveTaxChat() {
         {/* 3. Bot Intro */}
         {step >= 3 && (
           <div className="th-fade-msg text-[15px] text-ink">
-            Sure &mdash; I&rsquo;ll use TaxHoss.com ({SITE_CONFIG.priceDisplay}{" "}
-            flat, no account needed).
+            Sure &mdash; I&rsquo;ll validate it with TaxHoss and prepare a
+            hosted review link on taxhoss.com ({SITE_CONFIG.priceDisplay} flat,
+            no account needed).
           </div>
         )}
 
         {/* 4. Tool Pill + Synced Validation Checklist */}
         {step >= 4 && (
           <div className="th-fade-msg flex flex-col items-start gap-3">
-            <div className="inline-flex items-center gap-2.5 rounded-[10px] border border-line bg-surface px-3 py-2 font-mono text-[12.5px] text-ink">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  toolDone ? "bg-accent" : "th-dot-pulse bg-muted"
-                }`}
-              />
-              <span>taxhoss.validate_form_7004</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2.5 rounded-[10px] border border-line bg-surface px-3 py-2 font-mono text-[12.5px] text-ink">
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    toolDone ? "bg-accent" : "th-dot-pulse bg-muted"
+                  }`}
+                />
+                <span>taxhoss.validate_7004</span>
+              </div>
+              {toolDone && (
+                <div className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-surface px-3 py-2 font-mono text-[12.5px] text-muted">
+                  <span className="h-2 w-2 rounded-full bg-accent" />
+                  <span>taxhoss.prepare_filing_draft</span>
+                </div>
+              )}
             </div>
 
             <ul className="space-y-1.5 pl-0.5 text-[13.5px] text-muted">
@@ -222,7 +231,14 @@ export function InteractiveTaxChat() {
           <div className="th-fade-msg mt-1 overflow-hidden rounded-[14px] border border-line bg-canvas">
             {/* Card Header */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-[18px] py-4">
-              <b className="text-[14px] font-semibold text-ink">Form 7004</b>
+              <div className="flex items-center gap-2">
+                <b className="text-[14px] font-semibold text-ink">
+                  Hosted Form 7004 Review
+                </b>
+                <span className="rounded-full border border-line bg-canvas px-2 py-0.5 font-mono text-[11px] text-muted">
+                  taxhoss.com/7004/draft
+                </span>
+              </div>
               <span className="text-[12.5px] text-muted">
                 Automatic extension &middot; 6 months
               </span>
@@ -319,11 +335,12 @@ export function InteractiveTaxChat() {
                 }`}
               >
                 {submittedRef
-                  ? "Paid · Submitted to IRS (demo)"
-                  : `Pay with Apple Pay · ${SITE_CONFIG.priceDisplay}`}
+                  ? "Consent logged · Transmitted to IRS (demo)"
+                  : `Review & File on taxhoss.com · ${SITE_CONFIG.priceDisplay}`}
               </button>
               <p className="text-center text-[12px] text-muted">
-                Demo only &mdash; no charge, nothing is filed.
+                Payment &amp; IRC &sect;7216 consent happen in your browser on
+                taxhoss.com &mdash; never inside AI chat. Demo only.
               </p>
             </div>
           </div>

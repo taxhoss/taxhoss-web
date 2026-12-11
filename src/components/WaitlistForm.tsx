@@ -1,23 +1,33 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { SITE_CONFIG } from "@/lib/config";
 
-const ENTITY_OPTIONS = [
+type WaitlistTrack = "filer" | "agent_builder";
+
+const FILER_OPTIONS = [
   { value: "1065", label: "Partnership / Multi-Member LLC (Form 1065)" },
   { value: "1120-S", label: "S-Corporation (Form 1120-S)" },
   { value: "1120", label: "C-Corporation (Form 1120)" },
-  { value: "developer", label: "AI Agent / MCP Developer" },
   { value: "pro", label: "CPA / Bookkeeper / Tax Pro" },
 ];
 
 interface WaitlistFormProps {
-  variant?: "dark" | "light";
+  defaultTrack?: WaitlistTrack;
+  sourcePrefix?: string;
 }
 
-export function WaitlistForm({ variant = "dark" }: WaitlistFormProps) {
+export function WaitlistForm({
+  defaultTrack = "filer",
+  sourcePrefix = "landing",
+}: WaitlistFormProps) {
+  const [track, setTrack] = useState<WaitlistTrack>(defaultTrack);
   const [email, setEmail] = useState("");
   const [entityType, setEntityType] = useState("1065");
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [platformNote, setPlatformNote] = useState("");
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
   const [message, setMessage] = useState("");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -27,18 +37,31 @@ export function WaitlistForm({ variant = "dark" }: WaitlistFormProps) {
     setStatus("submitting");
     setMessage("");
 
+    const resolvedEntityType =
+      track === "agent_builder" ? "ai_agent_builder" : entityType;
+    const resolvedSource =
+      track === "agent_builder"
+        ? `${sourcePrefix}-agent-builder`
+        : `${sourcePrefix}-filer`;
+
     try {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: email.trim(),
-          entityType,
-          source: "landing-hero",
+          entityType: resolvedEntityType,
+          source: resolvedSource,
+          platformNote:
+            track === "agent_builder" ? platformNote.trim() : undefined,
         }),
       });
 
-      const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+      const data = (await res.json()) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+      };
 
       if (!res.ok || !data.ok) {
         setStatus("error");
@@ -52,106 +75,172 @@ export function WaitlistForm({ variant = "dark" }: WaitlistFormProps) {
           "You're on the early access waitlist. We'll email you once IRS MeF certification is live."
       );
       setEmail("");
+      setPlatformNote("");
     } catch {
       setStatus("error");
       setMessage("Network error. Please try again in a moment.");
     }
   }
 
-  const isDark = variant === "dark";
-
   return (
-    <div id="waitlist" className="mx-auto w-full max-w-xl">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <div
-          className={`flex flex-col gap-2 rounded-2xl p-1.5 sm:flex-row sm:items-center sm:rounded-full ${
-            isDark
-              ? "border border-white/20 bg-white/[0.06] backdrop-blur-md"
-              : "border border-stone60 bg-white shadow-sm"
+    <div
+      id="waitlist"
+      className="rounded-[14px] border border-line bg-surface p-5 sm:p-6"
+    >
+      {/* Dual-Track Switcher */}
+      <div
+        role="tablist"
+        aria-label="Waitlist track"
+        className="flex flex-wrap gap-2"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={track === "filer"}
+          onClick={() => {
+            setTrack("filer");
+            setStatus("idle");
+            setMessage("");
+          }}
+          className={`rounded-full border px-3.5 py-1.5 text-[13px] transition ${
+            track === "filer"
+              ? "border-ink bg-ink font-medium text-white"
+              : "border-line bg-canvas text-muted hover:border-ink/40 hover:text-ink"
           }`}
         >
+          Filing for a business ({SITE_CONFIG.priceDisplay} flat)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={track === "agent_builder"}
+          onClick={() => {
+            setTrack("agent_builder");
+            setStatus("idle");
+            setMessage("");
+          }}
+          className={`rounded-full border px-3.5 py-1.5 text-[13px] transition ${
+            track === "agent_builder"
+              ? "border-ink bg-ink font-medium text-white"
+              : "border-line bg-canvas text-muted hover:border-ink/40 hover:text-ink"
+          }`}
+        >
+          Building an AI accounting / tax agent?
+        </button>
+      </div>
+
+      <p className="mt-3.5 text-[14px] leading-[1.6] text-muted">
+        {track === "agent_builder" ? (
+          <>
+            Get early access to{" "}
+            <strong className="font-medium text-ink">
+              self-serve prepaid API keys, Remote MCP, wholesale MeF pricing
+            </strong>
+            , and production webhooks once IRS MeF certification completes.
+          </>
+        ) : (
+          <>
+            Get one email when live IRS MeF e-filing opens ahead of the March 15
+            deadline &mdash;{" "}
+            <strong className="font-medium text-ink">
+              {SITE_CONFIG.priceDisplay} flat
+            </strong>
+            , zero account required.
+          </>
+        )}
+      </p>
+
+      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+        <div className="flex flex-col gap-2.5 sm:flex-row">
           <label htmlFor="waitlist-email" className="sr-only">
-            Work or personal email
+            Email address
           </label>
           <input
             id="waitlist-email"
             type="email"
             required
             autoComplete="email"
-            placeholder="Enter your email for early access"
+            placeholder={
+              track === "agent_builder"
+                ? "founder@your-agent.com"
+                : "you@company.com"
+            }
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={status === "submitting"}
-            className={`min-h-[44px] flex-1 bg-transparent px-4 text-sm focus:outline-none disabled:opacity-60 ${
-              isDark
-                ? "text-white placeholder:text-white/45"
-                : "text-night placeholder:text-inkMuted"
-            }`}
+            className="h-11 flex-1 rounded-[10px] border border-line bg-canvas px-3.5 text-[14px] text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={status === "submitting"}
-            className={`inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-full px-6 text-sm font-medium transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
-              isDark
-                ? "bg-white text-night hover:bg-volt"
-                : "bg-night text-white hover:bg-midnight"
-            }`}
+            className="inline-flex h-11 shrink-0 items-center justify-center rounded-[10px] bg-ink px-5 text-[14px] font-medium text-white transition hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {status === "submitting" ? "Joining..." : "Join Early Access"}
+            {status === "submitting"
+              ? "Joining..."
+              : track === "agent_builder"
+                ? "Request API Access"
+                : "Join Early Access"}
           </button>
         </div>
 
-        <div className="flex flex-col items-center justify-center gap-2 sm:flex-row">
-          <label
-            htmlFor="waitlist-entity"
-            className={`text-xs ${isDark ? "text-white/55" : "text-inkMuted"}`}
-          >
-            Primary filing type:
-          </label>
-          <select
-            id="waitlist-entity"
-            value={entityType}
-            onChange={(e) => setEntityType(e.target.value)}
-            disabled={status === "submitting"}
-            className={`rounded-full px-3.5 py-1.5 text-xs transition focus:outline-none ${
-              isDark
-                ? "border border-white/15 bg-midnight text-white/85 focus:border-volt/60"
-                : "border border-borderGrey bg-stone20 text-night focus:border-night"
-            }`}
-          >
-            {ENTITY_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value} className="bg-night text-white">
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        {track === "filer" ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <label
+              htmlFor="waitlist-entity"
+              className="text-[12.5px] text-muted"
+            >
+              Entity type:
+            </label>
+            <select
+              id="waitlist-entity"
+              value={entityType}
+              onChange={(e) => setEntityType(e.target.value)}
+              disabled={status === "submitting"}
+              className="rounded-[8px] border border-line bg-canvas px-3 py-1.5 text-[12.5px] text-ink focus:border-ink focus:outline-none"
+            >
+              {FILER_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : (
+          <div>
+            <label
+              htmlFor="waitlist-platform-note"
+              className="block text-[12.5px] text-muted"
+            >
+              Platform or agent name (optional)
+            </label>
+            <input
+              id="waitlist-platform-note"
+              type="text"
+              maxLength={36}
+              placeholder="e.g., AI bookkeeper, CPA copilot, ~500 filings/yr"
+              value={platformNote}
+              onChange={(e) => setPlatformNote(e.target.value)}
+              disabled={status === "submitting"}
+              className="mt-1.5 h-10 w-full rounded-[10px] border border-line bg-canvas px-3.5 text-[13.5px] text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none disabled:opacity-60"
+            />
+          </div>
+        )}
       </form>
 
       {status === "success" && (
-        <p
-          className={`mt-3 rounded-xl px-4 py-2.5 text-center text-sm ${
-            isDark
-              ? "border border-volt/30 bg-volt/10 text-volt"
-              : "border border-forest/20 bg-mint text-night"
-          }`}
-        >
+        <p className="mt-3 rounded-[10px] border border-accent/25 bg-accent/10 px-3.5 py-2.5 text-[13.5px] text-accent">
           {message}
         </p>
       )}
 
       {status === "error" && (
-        <p className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-center text-sm text-rose-300">
+        <p className="mt-3 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13.5px] text-red-700">
           {message}
         </p>
       )}
 
-      <p
-        className={`mt-2.5 text-center text-xs ${
-          isDark ? "text-white/65" : "text-inkMuted"
-        }`}
-      >
-        One launch notification ahead of the March 15 deadline. No spam. Never sold.
+      <p className="mt-3 text-[12px] text-muted">
+        Pre-launch pending IRS MeF certification. No spam, never sold.
       </p>
     </div>
   );

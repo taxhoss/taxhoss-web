@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: "TaxHoss.com",
   domain: "www.taxhoss.com",
   url: "https://www.taxhoss.com",
-  tagline: "Chatbot-Native IRS Form 7004 Business Tax Extension e-File",
+  tagline: "Tax Transmission Hub for AI Agents",
   /**
    * Single source of truth for display pricing across the site.
    * Update this value (e.g., 9 or 10) before launch; also mirror in public/llms.txt and public/mcp-spec.json.
@@ -10,14 +10,61 @@ export const SITE_CONFIG = {
   priceUsd: 9,
   priceDisplay: "$9",
   preLaunchBanner:
-    "Early Access Waitlist — Pending IRS MeF Certification. Not yet an Authorized IRS e-file Provider.",
+    "Early Access Waitlist — Pending IRS MeF Certification. Free Form 7004 validation & sandbox API are live; not yet an Authorized IRS e-file Provider.",
   mcpEndpoint: "https://mcp.taxhoss.com/mcp",
+  validateEndpoint: "https://www.taxhoss.com/api/v1/7004/validate",
+  sandboxDraftEndpoint: "https://www.taxhoss.com/api/v1/7004/draft",
   githubRepo: "https://github.com/taxhoss/form-7004-mcp",
   indexNowKey: "d480acc613a04e438dd40b4512756e75",
 } as const;
 
+export type NavSectionSlug =
+  | "forms"
+  | "developers"
+  | "transmission-guides"
+  | "ai";
+
+export interface NavSection {
+  slug: NavSectionSlug;
+  href: string;
+  label: string;
+  description: string;
+}
+
+export const NAV_SECTIONS: NavSection[] = [
+  {
+    slug: "forms",
+    href: "/forms",
+    label: "Forms",
+    description:
+      "Supported IRS forms, return codes, and business vs. individual extension rules.",
+  },
+  {
+    slug: "developers",
+    href: "/developers",
+    label: "Developers",
+    description:
+      "REST and MCP specifications, live Form 7004 validation endpoints, and IRS MeF security architecture.",
+  },
+  {
+    slug: "transmission-guides",
+    href: "/transmission-guides",
+    label: "Transmission Guides",
+    description:
+      "IRS MeF filing calendars, 4-character Business Name Control rules, and rejection prevention.",
+  },
+  {
+    slug: "ai",
+    href: "/ai",
+    label: "AI",
+    description:
+      "AI agent caller guides, live Form 7004 sandbox, and machine-readable discovery specs.",
+  },
+];
+
 export interface ReferenceGuide {
   href: string;
+  section: NavSectionSlug;
   shortTitle: string;
   title: string;
   description: string;
@@ -27,6 +74,7 @@ export interface ReferenceGuide {
 export const REFERENCE_GUIDES: ReferenceGuide[] = [
   {
     href: "/form-7004-codes",
+    section: "forms",
     shortTitle: "Form 7004 Codes",
     title: "IRS Form 7004 Return Codes (09, 12, 25)",
     description:
@@ -34,7 +82,26 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
     lastModified: "2026-12-10",
   },
   {
+    href: "/form-7004-vs-4868",
+    section: "forms",
+    shortTitle: "Form 7004 vs. 4868",
+    title: "LLC Tax Extension: Form 7004 vs. Form 4868",
+    description:
+      "Which IRS extension form your LLC or business needs—Single-Member LLC (Form 4868) vs. Multi-Member LLC, S-Corp, and C-Corp (Form 7004).",
+    lastModified: "2026-12-10",
+  },
+  {
+    href: "/mef-security-and-privacy",
+    section: "developers",
+    shortTitle: "Security & MeF Compliance",
+    title: "TaxHoss Security, Data Boundary & IRS MeF Compliance Architecture",
+    description:
+      "Caller-facing data boundaries, 30-minute draft TTLs, IRS Pub. 4557 encryption, IRC §7216 consent, and IRS Pub. 3112 pre-launch certification status.",
+    lastModified: "2026-12-11",
+  },
+  {
     href: "/form-7004-deadlines",
+    section: "transmission-guides",
     shortTitle: "Form 7004 Deadlines",
     title: "Form 7004 Deadlines & 2027 Extension Calendar",
     description:
@@ -43,6 +110,7 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
   },
   {
     href: "/irs-name-control",
+    section: "transmission-guides",
     shortTitle: "IRS Name Control Lookup",
     title: "IRS 4-Character Business Name Control Lookup & Rules",
     description:
@@ -50,22 +118,27 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
     lastModified: "2026-12-10",
   },
   {
-    href: "/form-7004-vs-4868",
-    shortTitle: "Form 7004 vs. 4868",
-    title: "LLC Tax Extension: Form 7004 vs. Form 4868",
-    description:
-      "Which IRS extension form your LLC or business needs—Single-Member LLC (Form 4868) vs. Multi-Member LLC, S-Corp, and C-Corp (Form 7004).",
-    lastModified: "2026-12-10",
-  },
-  {
     href: "/chatbot-form-7004-4868",
-    shortTitle: "AI Agent Guide",
-    title: "AI Agent Guide: Calling TaxHoss for IRS Form 7004 Extensions",
+    section: "ai",
+    shortTitle: "AI Agent Guide & Sandbox",
+    title: "AI Agent Integration Guide & Live Form 7004 Sandbox",
     description:
-      "Caller specification for ChatGPT, Claude, Cursor, and MCP agents: entity routing, validate_7004 JSON inputs, 3-tool MCP sequence, and safety guardrails.",
-    lastModified: "2026-12-10",
+      "Caller specification and live sandbox API for AI agents, accounting platforms, Claude, Cursor, and MCP clients: validate_7004, prepare_filing_draft, check_status, and IRS MeF rejection recovery.",
+    lastModified: "2026-12-11",
   },
 ];
+
+export function getGuidesBySection(section: NavSectionSlug): ReferenceGuide[] {
+  return REFERENCE_GUIDES.filter((guide) => guide.section === section);
+}
+
+export function getNavSection(slug: NavSectionSlug): NavSection {
+  const match = NAV_SECTIONS.find((section) => section.slug === slug);
+  if (!match) {
+    throw new Error(`Unknown nav section: ${slug}`);
+  }
+  return match;
+}
 
 export interface SupportedForm {
   formNumber: string;
@@ -117,9 +190,9 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   {
     provider: "TaxHoss.com",
     price: `${SITE_CONFIG.priceDisplay} flat`,
-    accountRequired: "No account",
-    chatbotMcp: "Zero-auth Remote MCP",
-    checkout: "1-click Apple Pay / Stripe",
+    accountRequired: "No account (or API key for platforms)",
+    chatbotMcp: "Free validate_7004 + Remote MCP & REST",
+    checkout: "Hosted web review + Apple Pay / Stripe",
     transmission: "Direct IRS MeF A2A",
     highlight: true,
   },
@@ -176,8 +249,13 @@ export const FAQ_ITEMS = [
       "A default Single-Member LLC is a disregarded entity reported on Schedule C of your personal Form 1040, so it uses Form 4868 (due April 15), not Form 7004. Multi-Member LLCs (Form 1065, code 09), S-Corps (Form 1120-S, code 25), and C-Corps (Form 1120, code 12) use Form 7004. TaxHoss launches with Form 7004 first, with Form 4868 planned next.",
   },
   {
+    question: "How do AI agents and platforms pay for filings?",
+    answer:
+      "TaxHoss never collects payment cards inside a chatbot conversation. For solo business filers, an AI agent validates inputs via validate_7004 and calls prepare_filing_draft to generate a hosted taxhoss.com review URL where the taxpayer reviews Form 7004, grants IRC §7216 consent, and completes $9 Apple Pay / Stripe checkout in their browser. For AI accounting, bookkeeping, and tax platforms filing at volume, TaxHoss is adding self-serve prepaid API keys and wholesale MeF transmission.",
+  },
+  {
     question: "How is my EIN and business data protected?",
     answer:
-      "The validate_7004 MCP tool is stateless and does not persist your tax data. Draft checkout links expire automatically, all stored filing PII is encrypted at rest and in transit in accordance with IRS Pub. 4557, IRC §7216 consent is captured explicitly before transmission, and your tax data is never used to train third-party AI models.",
+      "The live validate_7004 endpoint is stateless and persists zero PII. Hosted filing draft links expire automatically in 30 minutes, all stored filing PII is encrypted at rest and in transit in accordance with IRS Pub. 4557, IRC §7216 consent is captured explicitly before transmission, and your tax data is never used to train third-party AI models.",
   },
 ];

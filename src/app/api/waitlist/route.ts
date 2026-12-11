@@ -1,12 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const ALLOWED_ENTITY_TYPES = new Set(["1065", "1120-S", "1120", "developer", "pro"]);
+const ALLOWED_ENTITY_TYPES = new Set([
+  "1065",
+  "1120-S",
+  "1120",
+  "ai_agent_builder",
+  "developer",
+  "pro",
+]);
 
 interface WaitlistPayload {
   email?: string;
   entityType?: string;
   source?: string;
+  platformNote?: string;
 }
 
 export async function POST(request: NextRequest) {
@@ -24,7 +32,14 @@ export async function POST(request: NextRequest) {
   const entityType = ALLOWED_ENTITY_TYPES.has(body.entityType ?? "")
     ? body.entityType!
     : "1065";
-  const source = (body.source ?? "web").slice(0, 64);
+  const rawSource = (body.source ?? "web").trim().replace(/[^\w.:-]/g, "");
+  const cleanPlatformNote = (body.platformNote ?? "")
+    .trim()
+    .replace(/\s+/g, " ")
+    .slice(0, 36);
+  const source = (
+    cleanPlatformNote ? `${rawSource}:${cleanPlatformNote}` : rawSource || "web"
+  ).slice(0, 64);
 
   if (!EMAIL_REGEX.test(email) || email.length > 254) {
     return NextResponse.json(
@@ -102,9 +117,13 @@ export async function POST(request: NextRequest) {
     });
   }
 
+  const isAgentBuilder =
+    entityType === "ai_agent_builder" || entityType === "developer";
+
   return NextResponse.json({
     ok: true,
-    message:
-      "You're on the TaxHoss.com waitlist! We'll notify you as soon as IRS MeF certification is live.",
+    message: isAgentBuilder
+      ? "You're on the TaxHoss AI Agent & Platform early access list. We'll reach out with self-serve API keys, prepaid credits, and MeF launch updates."
+      : "You're on the TaxHoss.com waitlist! We'll notify you as soon as IRS MeF certification is live.",
   });
 }

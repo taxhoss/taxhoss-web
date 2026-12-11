@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "TaxHoss Security, Data Boundary & IRS MeF Compliance Architecture",
     description:
-      "Exact caller-facing data boundaries, retention TTLs, encryption, and statutory compliance (IRS Pub. 4557, IRC §7216, IRC §7701(a)(36), IRS Pub. 3112) for chatbot-initiated Form 7004 filings.",
+      "Exact caller-facing data boundaries, retention TTLs, encryption, and statutory compliance (IRS Pub. 4557, IRC §7216, IRC §7701(a)(36), IRS Pub. 3112) for AI-agent-initiated Form 7004 filings.",
     url: `${SITE_CONFIG.url}/mef-security-and-privacy`,
   },
 };
@@ -59,7 +59,7 @@ const RETENTION_ROWS = [
     controls: "No database write; rate-limited per IP; raw EINs excluded from logs",
   },
   {
-    artifact: "Unpaid checkout draft links (/7004/<token>)",
+    artifact: "Unpaid hosted filing draft links (/7004/<token>)",
     persistence: "30-minute automatic TTL",
     controls: "High-entropy one-time token; encrypted at rest; purged on expiration",
   },
@@ -92,9 +92,9 @@ const FAQS = [
       "No. Taxpayer return information is never used to train third-party or internal AI models and is never sold or disclosed for marketing. Use and disclosure of filing data is governed strictly by explicit IRC §7216 taxpayer consent captured on the hosted checkout page prior to IRS transmission.",
   },
   {
-    question: "Can ChatGPT or Claude submit a filing or charge my card without my approval?",
+    question: "Can an AI agent submit a filing or charge my card without my approval?",
     answer:
-      "No. The MCP server has no billing authority and cannot transmit to the IRS. Calling create_checkout_link only creates an encrypted, 30-minute preview URL. Nothing is charged and nothing is transmitted until the human taxpayer opens the URL in their browser, reviews the Form 7004 preview, grants explicit IRC §7216 consent, and completes checkout.",
+      "No. The MCP server has no in-chat billing authority and cannot transmit unauthorized filings to the IRS. Calling prepare_filing_draft only creates an encrypted, 30-minute hosted review URL on taxhoss.com. Nothing is charged and nothing is transmitted until the human taxpayer opens the URL in their browser, reviews the Form 7004 preview, grants explicit IRC §7216 consent, and completes filing.",
   },
   {
     question: "Should I ever paste my personal SSN into an AI chatbot for a tax extension?",
@@ -134,7 +134,7 @@ export default function MefSecurityAndPrivacyPage() {
       {/* Core Architectural Guarantee */}
       <section>
         <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
-          Core security principle: The chatbot never transmits to the IRS
+          Core security principle: The AI chat never bills or transmits to the IRS
         </h2>
         <p className="mt-3 text-muted">
           An AI assistant (ChatGPT, Claude, Cursor, or any MCP client) is
