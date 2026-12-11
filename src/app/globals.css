@@ -141,14 +141,48 @@
   }
 }
 
-@keyframes th-track-draw {
+@keyframes th-box-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes th-box-orbit {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes th-box-trail-outer {
+  from {
+    stroke-dashoffset: 11;
+  }
+  to {
+    stroke-dashoffset: -89;
+  }
+}
+
+@keyframes th-box-trail-inner {
+  from {
+    stroke-dashoffset: 4;
+  }
+  to {
+    stroke-dashoffset: -96;
+  }
+}
+
+@keyframes th-trail-fade-in {
   from {
     opacity: 0;
-    transform: scaleX(0);
   }
   to {
     opacity: 1;
-    transform: scaleX(1);
   }
 }
 
@@ -172,37 +206,12 @@
     opacity: 0;
     transform: scale(0.6);
   }
-  5% {
+  12% {
     opacity: 0.55;
   }
-  24% {
-    opacity: 0;
-    transform: scale(4.2);
-  }
   100% {
     opacity: 0;
     transform: scale(4.2);
-  }
-}
-
-@keyframes th-packet-glide {
-  0% {
-    opacity: 0;
-    transform: translateX(-110px);
-  }
-  4% {
-    opacity: 1;
-  }
-  16% {
-    opacity: 1;
-  }
-  20% {
-    opacity: 0;
-    transform: translateX(110px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(110px);
   }
 }
 
@@ -210,7 +219,7 @@
   0% {
     background-position: 100% 0;
   }
-  18% {
+  14% {
     background-position: 0% 0;
   }
   100% {
@@ -257,35 +266,43 @@
   );
   animation:
     th-aura-arrive 850ms cubic-bezier(0.16, 1, 0.3, 1) both,
-    th-aura-pulse 6s ease-in-out 850ms infinite;
+    th-aura-pulse 8s ease-in-out 850ms infinite;
 }
 
-.th-signal-track {
-  transform-origin: center;
-  animation: th-track-draw 680ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+.th-box-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: th-box-draw 800ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
+}
+
+.th-orbit-runner {
+  offset-distance: 0%;
+  offset-rotate: 0deg;
+  animation: th-box-orbit 8s linear 880ms infinite;
+}
+
+.th-box-trail-outer {
+  opacity: 0;
+  stroke-dashoffset: 11;
+  animation:
+    th-trail-fade-in 500ms ease-out 880ms forwards,
+    th-box-trail-outer 8s linear 880ms infinite;
+}
+
+.th-box-trail-inner {
+  opacity: 0;
+  stroke-dashoffset: 4;
+  animation:
+    th-trail-fade-in 420ms ease-out 880ms forwards,
+    th-box-trail-inner 8s linear 880ms infinite;
 }
 
 .th-hub-node {
-  animation: th-hub-node-arrive 520ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
-}
-
-.th-hub-ring {
-  animation: th-hub-ring-pulse 6s cubic-bezier(0.16, 1, 0.3, 1) 920ms infinite;
+  animation: th-hub-node-arrive 480ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
 }
 
 .th-hub-ring-initial {
-  animation: th-hub-ring-pulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) 340ms 1 both;
-}
-
-.th-signal-packet {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(31, 107, 78, 0.85) 55%,
-    #34a478 85%,
-    transparent 100%
-  );
-  animation: th-packet-glide 6s cubic-bezier(0.37, 0, 0.63, 1) 520ms infinite;
+  animation: th-hub-ring-pulse 900ms cubic-bezier(0.16, 1, 0.3, 1) 200ms 1 both;
 }
 
 .th-hero-word-ink {
@@ -310,7 +327,7 @@
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    animation: th-word-shimmer 6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    animation: th-word-shimmer 8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   }
 
   .th-hero-word-ink::selection {
@@ -331,20 +348,27 @@
   .th-hero-word,
   .th-hero-backdrop,
   .th-hero-aura,
-  .th-signal-track,
-  .th-hub-node,
-  .th-hub-ring,
-  .th-hub-ring-initial,
-  .th-signal-packet {
+  .th-box-draw,
+  .th-orbit-runner,
+  .th-hub-node {
     animation: none;
     opacity: 1;
     transform: none;
     filter: none;
   }
 
-  .th-hub-ring,
-  .th-hub-ring-initial,
-  .th-signal-packet {
+  .th-box-draw {
+    stroke-dashoffset: 0;
+  }
+
+  .th-orbit-runner {
+    offset-distance: 0%;
+  }
+
+  .th-box-trail-outer,
+  .th-box-trail-inner,
+  .th-hub-ring-initial {
+    animation: none;
     opacity: 0;
   }
 
