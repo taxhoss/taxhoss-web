@@ -36,10 +36,10 @@ const verification: NonNullable<Metadata["verification"]> = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: `TaxHoss — Tax Transmission Hub for AI Agents`,
+    default: `TaxHoss — Tax Transmission Hub for Humans & AI Agents`,
     template: "%s | TaxHoss",
   },
-  description: `Tax Transmission Hub for AI Agents. IRS MeF tax validation, hosted browser filing handoff, and REST/MCP transmission infrastructure starting with Form 7004. Pre-launch pending IRS MeF certification.`,
+  description: `IRS tax transmission hub for humans and AI agents. Built for Form 7004 (${SITE_CONFIG.priceDisplay} flat) with no accounts or upsells. Pre-launch pending IRS MeF certification.`,
   keywords: [
     "Form 7004 e-file",
     "IRS MeF API for AI agents",
@@ -57,14 +57,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_CONFIG.url,
-    siteName: SITE_CONFIG.name,
-    title: `TaxHoss — Tax Transmission Hub for AI Agents`,
-    description: `Tax Transmission Hub for AI Agents. Free live Form 7004 validation & sandbox API, ${SITE_CONFIG.priceDisplay} flat hosted filings, and REST/MCP transmission specs.`,
+    siteName: "TaxHoss",
+    title: `TaxHoss — Tax Transmission Hub for Humans & AI Agents`,
+    description: `IRS tax transmission hub for humans and AI agents. Built for Form 7004 (${SITE_CONFIG.priceDisplay} flat) with no accounts or upsells. Pre-launch pending IRS MeF certification.`,
   },
   twitter: {
     card: "summary_large_image",
-    title: `TaxHoss — Tax Transmission Hub for AI Agents`,
-    description: `Tax Transmission Hub for AI Agents. Free live Form 7004 validation & sandbox API, ${SITE_CONFIG.priceDisplay} flat hosted filings, and REST/MCP specs.`,
+    title: `TaxHoss — Tax Transmission Hub for Humans & AI Agents`,
+    description: `IRS tax transmission hub for humans and AI agents. Built for Form 7004 (${SITE_CONFIG.priceDisplay} flat) with no accounts or upsells. Pre-launch pending IRS MeF certification.`,
   },
   robots: {
     index: true,
@@ -87,8 +87,14 @@ export default function RootLayout({
         name: "TaxHoss",
         alternateName: "TaxHoss.com",
         url: SITE_CONFIG.url,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_CONFIG.url}/apple-icon`,
+          width: 180,
+          height: 180,
+        },
         description:
-          "Tax Transmission Hub for AI Agents — IRS MeF tax validation and transmission infrastructure for AI agents, accounting platforms, and self-file businesses (pre-launch pending IRS MeF certification).",
+          "Tax Transmission Hub for Humans & AI Agents — IRS MeF tax validation and transmission infrastructure for AI agents, accounting platforms, and self-file businesses (pre-launch pending IRS MeF certification).",
         sameAs: [
           SITE_CONFIG.githubOrgUrl,
           SITE_CONFIG.validatorRepo,
@@ -99,7 +105,8 @@ export default function RootLayout({
       {
         "@type": "WebSite",
         "@id": `${SITE_CONFIG.url}/#website`,
-        name: SITE_CONFIG.name,
+        name: "TaxHoss",
+        alternateName: ["TaxHoss.com", "www.taxhoss.com"],
         url: SITE_CONFIG.url,
         publisher: { "@id": `${SITE_CONFIG.url}/#organization` },
       },
