@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: "TaxHoss.com",
   domain: "www.taxhoss.com",
   url: "https://www.taxhoss.com",
-  tagline: "Chatbot-Native IRS Form 7004 Business Tax Extension e-File",
+  tagline: "Tax Transmission Services for AI Agents",
   /**
    * Single source of truth for display pricing across the site.
    * Update this value (e.g., 9 or 10) before launch; also mirror in public/llms.txt and public/mcp-spec.json.

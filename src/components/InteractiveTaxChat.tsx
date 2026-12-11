@@ -124,7 +124,7 @@ export function InteractiveTaxChat() {
     <div
       role="region"
       aria-label="Interactive demo conversation"
-      className="mx-auto mt-11 max-w-[680px] overflow-hidden rounded-[16px] border border-line bg-canvas text-left shadow-[0_1px_2px_rgba(17,17,17,0.03),0_24px_48px_-24px_rgba(17,17,17,0.10)] sm:mt-16 sm:rounded-[20px]"
+      className="mx-auto mt-11 max-w-[680px] overflow-hidden rounded-[16px] border border-line bg-surface text-left shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_40px_80px_-40px_rgba(0,0,0,0.9)] sm:mt-16 sm:rounded-[20px]"
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between border-b border-line px-5 py-3.5 text-[13px]">
@@ -153,9 +153,9 @@ export function InteractiveTaxChat() {
             aria-label="Assistant is typing"
             className="flex items-center gap-1.5 py-2"
           >
-            <span className="th-typing-1 h-1.5 w-1.5 rounded-full bg-[#c9c9c4]" />
-            <span className="th-typing-2 h-1.5 w-1.5 rounded-full bg-[#c9c9c4]" />
-            <span className="th-typing-3 h-1.5 w-1.5 rounded-full bg-[#c9c9c4]" />
+            <span className="th-typing-1 h-1.5 w-1.5 rounded-full bg-muted" />
+            <span className="th-typing-2 h-1.5 w-1.5 rounded-full bg-muted" />
+            <span className="th-typing-3 h-1.5 w-1.5 rounded-full bg-muted" />
           </div>
         )}
 
@@ -312,7 +312,7 @@ export function InteractiveTaxChat() {
                 type="button"
                 disabled={!!submittedRef}
                 onClick={handlePayDemo}
-                className={`flex h-12 w-full items-center justify-center rounded-[10px] text-[15px] font-medium text-white transition ${
+                className={`flex h-12 w-full items-center justify-center rounded-[10px] text-[15px] font-medium text-canvas transition ${
                   submittedRef
                     ? "cursor-default bg-accent"
                     : "bg-ink hover:bg-ink/90"

@@ -129,7 +129,7 @@ export function ReferenceLayout({
           <div className="mt-4 flex flex-wrap items-center gap-4 text-[14px]">
             <Link
               href="/"
-              className="inline-flex items-center rounded-[10px] bg-ink px-4 py-2 font-medium text-white transition hover:bg-ink/90"
+              className="inline-flex items-center rounded-[10px] bg-ink px-4 py-2 font-medium text-canvas transition hover:bg-ink/90"
             >
               Try the interactive demo &rarr;
             </Link>

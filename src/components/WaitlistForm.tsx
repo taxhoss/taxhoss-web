@@ -3,20 +3,16 @@
 import { FormEvent, useState } from "react";
 
 const ENTITY_OPTIONS = [
+  { value: "developer", label: "AI agent / MCP developer" },
   { value: "1065", label: "Partnership / Multi-Member LLC (Form 1065)" },
   { value: "1120-S", label: "S-Corporation (Form 1120-S)" },
   { value: "1120", label: "C-Corporation (Form 1120)" },
-  { value: "developer", label: "AI Agent / MCP Developer" },
   { value: "pro", label: "CPA / Bookkeeper / Tax Pro" },
 ];
 
-interface WaitlistFormProps {
-  variant?: "dark" | "light";
-}
-
-export function WaitlistForm({ variant = "dark" }: WaitlistFormProps) {
+export function WaitlistForm() {
   const [email, setEmail] = useState("");
-  const [entityType, setEntityType] = useState("1065");
+  const [entityType, setEntityType] = useState("developer");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
 
@@ -34,7 +30,7 @@ export function WaitlistForm({ variant = "dark" }: WaitlistFormProps) {
         body: JSON.stringify({
           email: email.trim(),
           entityType,
-          source: "landing-hero",
+          source: "landing-cta",
         }),
       });
 
@@ -49,7 +45,7 @@ export function WaitlistForm({ variant = "dark" }: WaitlistFormProps) {
       setStatus("success");
       setMessage(
         data.message ??
-          "You're on the early access waitlist. We'll email you once IRS MeF certification is live."
+          "You're on the early access list. We'll email you once IRS MeF certification is live."
       );
       setEmail("");
     } catch {
@@ -58,69 +54,48 @@ export function WaitlistForm({ variant = "dark" }: WaitlistFormProps) {
     }
   }
 
-  const isDark = variant === "dark";
+  const submitting = status === "submitting";
 
   return (
-    <div id="waitlist" className="mx-auto w-full max-w-xl">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <div
-          className={`flex flex-col gap-2 rounded-2xl p-1.5 sm:flex-row sm:items-center sm:rounded-full ${
-            isDark
-              ? "border border-white/20 bg-white/[0.06] backdrop-blur-md"
-              : "border border-stone60 bg-white shadow-sm"
-          }`}
-        >
+    <div id="waitlist" className="mx-auto w-full max-w-[520px] scroll-mt-28">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2 rounded-2xl border border-line bg-canvas p-1.5 sm:flex-row sm:items-center sm:rounded-full">
           <label htmlFor="waitlist-email" className="sr-only">
-            Work or personal email
+            Email address
           </label>
           <input
             id="waitlist-email"
             type="email"
             required
             autoComplete="email"
-            placeholder="Enter your email for early access"
+            placeholder="you@company.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            disabled={status === "submitting"}
-            className={`min-h-[44px] flex-1 bg-transparent px-4 text-sm focus:outline-none disabled:opacity-60 ${
-              isDark
-                ? "text-white placeholder:text-white/45"
-                : "text-night placeholder:text-inkMuted"
-            }`}
+            disabled={submitting}
+            className="min-h-11 flex-1 bg-transparent px-4 text-[15px] text-ink placeholder:text-muted/60 focus:outline-none disabled:opacity-60"
           />
           <button
             type="submit"
-            disabled={status === "submitting"}
-            className={`inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-full px-6 text-sm font-medium transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
-              isDark
-                ? "bg-white text-night hover:bg-volt"
-                : "bg-night text-white hover:bg-midnight"
-            }`}
+            disabled={submitting}
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-ink px-6 text-[14px] font-medium text-canvas transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {status === "submitting" ? "Joining..." : "Join Early Access"}
+            {submitting ? "Joining..." : "Get early access"}
           </button>
         </div>
 
         <div className="flex flex-col items-center justify-center gap-2 sm:flex-row">
-          <label
-            htmlFor="waitlist-entity"
-            className={`text-xs ${isDark ? "text-white/55" : "text-inkMuted"}`}
-          >
-            Primary filing type:
+          <label htmlFor="waitlist-entity" className="text-[13px] text-muted">
+            I&apos;m a
           </label>
           <select
             id="waitlist-entity"
             value={entityType}
             onChange={(e) => setEntityType(e.target.value)}
-            disabled={status === "submitting"}
-            className={`rounded-full px-3.5 py-1.5 text-xs transition focus:outline-none ${
-              isDark
-                ? "border border-white/15 bg-midnight text-white/85 focus:border-volt/60"
-                : "border border-borderGrey bg-stone20 text-night focus:border-night"
-            }`}
+            disabled={submitting}
+            className="rounded-full border border-line bg-canvas px-3.5 py-1.5 text-[13px] text-ink transition-colors focus:border-muted focus:outline-none"
           >
             {ENTITY_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value} className="bg-night text-white">
+              <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
             ))}
@@ -128,30 +103,9 @@ export function WaitlistForm({ variant = "dark" }: WaitlistFormProps) {
         </div>
       </form>
 
-      {status === "success" && (
-        <p
-          className={`mt-3 rounded-xl px-4 py-2.5 text-center text-sm ${
-            isDark
-              ? "border border-volt/30 bg-volt/10 text-volt"
-              : "border border-forest/20 bg-mint text-night"
-          }`}
-        >
-          {message}
-        </p>
-      )}
-
-      {status === "error" && (
-        <p className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-center text-sm text-rose-300">
-          {message}
-        </p>
-      )}
-
-      <p
-        className={`mt-2.5 text-center text-xs ${
-          isDark ? "text-white/65" : "text-inkMuted"
-        }`}
-      >
-        One launch notification ahead of the March 15 deadline. No spam. Never sold.
+      <p aria-live="polite" className="mt-4 min-h-5 text-center text-[13px]">
+        {status === "success" && <span className="text-accent">{message}</span>}
+        {status === "error" && <span className="text-ink">{message}</span>}
       </p>
     </div>
   );
