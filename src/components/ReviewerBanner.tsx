@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/config";
 
@@ -8,20 +9,20 @@ interface ReviewerBannerProps {
 
 export function ReviewerBanner({
   lastReviewed = SITE_CONFIG.reviewer.lastReviewed,
-  className = "mt-8",
+  className = "mt-7",
 }: ReviewerBannerProps) {
   return (
     <aside
       aria-label="CPA technical review"
       className={`flex items-center justify-center gap-3.5 rounded-[10px] border border-line bg-surface/75 px-4 py-3 text-left ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-semibold tracking-[-0.04em] text-canvas"
-      >
-        JS
-        <span className="absolute right-[4px] top-[4px] h-[6px] w-[6px] rounded-full bg-accent" />
-      </span>
+      <Image
+        src="/images/james-speroni.jpg"
+        alt={SITE_CONFIG.reviewer.displayTitle}
+        width={44}
+        height={44}
+        className="h-11 w-11 shrink-0 rounded-full object-cover object-top ring-1 ring-line"
+      />
       <div className="text-[13.5px] leading-[1.45] sm:text-[14.5px]">
         <p className="text-ink">
           Reviewed for accuracy by{" "}

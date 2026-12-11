@@ -274,55 +274,23 @@ export default function AiHubExtensionsPage() {
 
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-[760px] flex-1 px-6 py-14 sm:py-20">
-        {/* Centered Header (GrantExtension-style) */}
+      <main className="mx-auto w-full max-w-[740px] flex-1 px-6 py-14 sm:py-20">
+        {/* Clean Centered Header */}
         <header className="mb-10 text-center sm:mb-12">
-          <p className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-accent">
-            Information Hub &mdash; Extensions
-          </p>
-          <h1 className="mt-3 text-balance text-[clamp(30px,4.6vw,46px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+          <h1 className="text-balance text-[clamp(30px,4.6vw,46px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
             IRS Tax Extension Preparation &amp; Filing Reference
           </h1>
-          <p className="mx-auto mt-4 max-w-[600px] text-[16.5px] leading-[1.6] text-ink/75 sm:mt-5 sm:text-[18px]">
-            20 authoritative IRS Form 7004 and Form 4868 topics designed for
-            business owners filing an extension and AI agents preparing
-            IRS-approvable payloads.
-          </p>
 
           <ReviewerBanner />
-
-          {/* Quick Jump Links */}
-          <nav
-            aria-label="Topic sections"
-            className="mt-6 flex flex-wrap items-center justify-center gap-2 text-[13px]"
-          >
-            {EXTENSION_CLUSTERS.map((cluster) => (
-              <a
-                key={cluster.id}
-                href={`#${cluster.id}`}
-                className="rounded-full border border-line bg-canvas px-3 py-1 text-muted transition hover:border-ink/25 hover:text-ink"
-              >
-                <span className="font-mono text-[11.5px] text-accent">
-                  {cluster.label}
-                </span>{" "}
-                {cluster.title.split("&")[0].trim()}
-              </a>
-            ))}
-          </nav>
         </header>
 
         {/* 4 Grouped Single-Card Accordions (20 Total Sections) */}
         <div className="space-y-12">
           {EXTENSION_CLUSTERS.map((cluster) => (
             <div key={cluster.id} id={cluster.id} className="scroll-mt-8">
-              <div className="mb-3 flex items-baseline justify-between gap-4 px-1">
-                <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-ink sm:text-[16px]">
-                  {cluster.title}
-                </h2>
-                <span className="shrink-0 font-mono text-[12px] text-muted">
-                  Topics {cluster.label}
-                </span>
-              </div>
+              <h2 className="mb-3 px-1 text-[16px] font-semibold tracking-[-0.015em] text-ink">
+                {cluster.title}
+              </h2>
               <FaqSection
                 id={`${cluster.id}-faq`}
                 heading=""
