@@ -6,7 +6,7 @@ import { TransmissionFlowDiagram } from "@/components/TransmissionFlowDiagram";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "How it Works — AI Prepares, Human Reviews, TaxHoss Transmits",
+  title: "How it Works — AI Prepares, You Review, TaxHoss Transmits",
   description:
     "How TaxHoss validates AI-prepared IRS Form 7004 business tax extensions, collects IRC §7216 taxpayer authorization in a hosted browser review, and transmits to IRS MeF.",
   alternates: {
@@ -50,7 +50,7 @@ export default function HowItWorksPage() {
       <main className="mx-auto w-full max-w-[920px] flex-1 px-6 py-14 sm:py-20">
         <header className="mb-10 text-center">
           <h1 className="font-serif text-balance text-[clamp(34px,4.8vw,50px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
-            AI prepares. Human reviews. TaxHoss transmits.
+            AI prepares. You review. TaxHoss transmits.
           </h1>
         </header>
 

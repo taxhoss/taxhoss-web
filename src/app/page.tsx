@@ -38,12 +38,12 @@ const TRUST_GUARANTEES = [
   },
 ];
 
-const INTEROP_METHODS = [
-  "PDF Upload",
-  "Standardized JSON",
-  "REST API",
-  "MCP",
-  "Manual Entry",
+const TOP_SELLING_POINTS = [
+  "$9 Flat Per Filing",
+  "No Subscriptions",
+  "No Account Required",
+  "Works With Any AI",
+  "Zero-PII Pre-Flight Validator",
 ];
 
 export default function HomePage() {
@@ -137,9 +137,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-[920px] space-y-24 border-t border-line px-6 pt-16 sm:pt-20">
           {/* 2. The Frictionless Flow — AI Prepares. TaxHoss Transmits. */}
           <section>
-            <div className="mx-auto max-w-[680px] text-center">
+            <div className="mx-auto max-w-[760px] text-center">
               <h2 className="font-serif text-[clamp(28px,4vw,40px)] font-medium leading-[1.12] tracking-[-0.025em] text-ink">
-                AI prepares. Human reviews. TaxHoss transmits.
+                AI prepares. You review. TaxHoss transmits.
               </h2>
               <p className="mt-3 text-[15.5px] leading-[1.65] text-muted">
                 Platform-neutral IRS transmission infrastructure built to work
@@ -151,21 +151,30 @@ export default function HomePage() {
 
             <TransmissionFlowDiagram className="mt-8" />
 
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-[12.5px] text-muted">
-              <span className="font-medium text-ink">
-                Interoperability roadmap:
-              </span>
-              {INTEROP_METHODS.map((method) => (
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-[13px] text-ink/85">
+              {TOP_SELLING_POINTS.map((point) => (
                 <span
-                  key={method}
-                  className="rounded-full border border-line bg-card px-3 py-1"
+                  key={point}
+                  className="inline-flex items-center gap-1.5 font-medium"
                 >
-                  {method}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M3.5 8.5L6.5 11.5L12.5 4.5" />
+                  </svg>
+                  <span>{point}</span>
                 </span>
               ))}
               <Link
                 href="/how-it-works"
-                className="ml-1 font-medium text-accent underline-offset-4 hover:underline"
+                className="font-medium text-accent underline-offset-4 hover:underline"
               >
                 How it works &rarr;
               </Link>

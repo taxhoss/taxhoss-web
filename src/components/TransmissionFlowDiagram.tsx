@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export function TransmissionFlowDiagram({
   className = "",
 }: {
@@ -50,32 +52,22 @@ export function TransmissionFlowDiagram({
           <span className="th-flow-packet absolute left-0 top-0 block h-[1.5px] w-5" />
         </div>
 
-        {/* Stage 2: Human Reviews */}
+        {/* Stage 2: You Review */}
         <div className="flex flex-col rounded-[12px] border border-line bg-surface/65 p-5 sm:p-6">
           <div className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-line bg-card text-ink"
-            >
-              <svg
-                viewBox="0 0 20 20"
-                className="h-[18px] w-[18px]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="10" cy="6.5" r="3" />
-                <path d="M4.25 16.25C4.75 13.5 7 12 10 12C13 12 15.25 13.5 15.75 16.25" />
-              </svg>
-            </span>
+            <Image
+              src="/images/reviewer-you.jpg"
+              alt="Business owner reviewing filing"
+              width={36}
+              height={36}
+              className="h-9 w-9 shrink-0 rounded-full object-cover object-top ring-1 ring-line"
+            />
             <div>
               <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-muted">
                 Step 02
               </span>
               <span className="block text-[16.5px] font-semibold tracking-[-0.015em] text-ink">
-                Human Reviews
+                You Review
               </span>
             </div>
           </div>
