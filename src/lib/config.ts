@@ -23,7 +23,8 @@ export type NavSectionSlug =
   | "forms"
   | "developers"
   | "transmission-guides"
-  | "ai";
+  | "ai"
+  | "articles";
 
 export interface NavSection {
   slug: NavSectionSlug;
@@ -52,7 +53,7 @@ export const NAV_SECTIONS: NavSection[] = [
     href: "/transmission-guides",
     label: "Transmission Guides",
     description:
-      "IRS Form 7004 return codes, filing calendars, LLC extension rules, and 4-character Business Name Control tools.",
+      "Pre-flight IRS MeF validation tools and transmission readiness guides.",
   },
   {
     slug: "ai",
@@ -60,6 +61,13 @@ export const NAV_SECTIONS: NavSection[] = [
     label: "AI",
     description:
       "AI agent caller guides, live Form 7004 sandbox, and machine-readable discovery specs.",
+  },
+  {
+    slug: "articles",
+    href: "/articles",
+    label: "Articles",
+    description:
+      "Frequently asked questions and IRS Form 7004 & LLC extension reference articles.",
   },
 ];
 
@@ -75,7 +83,7 @@ export interface ReferenceGuide {
 export const REFERENCE_GUIDES: ReferenceGuide[] = [
   {
     href: "/form-7004-codes",
-    section: "transmission-guides",
+    section: "articles",
     shortTitle: "Form 7004 Codes",
     title: "IRS Form 7004 Return Codes (09, 12, 25)",
     description:
@@ -84,7 +92,7 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
   },
   {
     href: "/form-7004-vs-4868",
-    section: "transmission-guides",
+    section: "articles",
     shortTitle: "Form 7004 vs. 4868",
     title: "LLC Tax Extension: Form 7004 vs. Form 4868",
     description:
@@ -111,7 +119,7 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
   },
   {
     href: "/form-7004-deadlines",
-    section: "transmission-guides",
+    section: "articles",
     shortTitle: "Form 7004 Deadlines",
     title: "Form 7004 Deadlines & 2027 Extension Calendar",
     description:
@@ -120,7 +128,7 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
   },
   {
     href: "/irs-name-control",
-    section: "transmission-guides",
+    section: "articles",
     shortTitle: "IRS Name Control Lookup",
     title: "IRS 4-Character Business Name Control Lookup & Rules",
     description:

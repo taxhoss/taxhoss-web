@@ -61,8 +61,43 @@ const DROPDOWN_MENUS: Record<NavSectionSlug, DropdownItem[]> = {
   "transmission-guides": [
     {
       label: "All Transmission Guides",
-      description: "IRS MeF guides & tools",
+      description: "Pre-flight IRS MeF validation tools",
       href: "/transmission-guides",
+    },
+    {
+      label: "Form 7004 Pre-Flight Checker",
+      description: "Free client-side MeF schema validator",
+      href: "/form-7004-checker",
+    },
+  ],
+  ai: [
+    {
+      label: "AI Hub",
+      description: "Agent discovery & specs",
+      href: "/ai",
+    },
+    {
+      label: "AI Agent Integration Guide",
+      description: "Caller spec & live sandbox",
+      href: "/chatbot-form-7004-4868",
+    },
+    {
+      label: "llms.txt",
+      description: "LLM-readable overview",
+      href: "/llms.txt",
+      external: true,
+    },
+  ],
+  articles: [
+    {
+      label: "All Articles",
+      description: "FAQ & IRS reference articles",
+      href: "/articles",
+    },
+    {
+      label: "FAQ",
+      description: "Common questions on TaxHoss & IRS MeF",
+      href: "/faq",
     },
     {
       label: "Form 7004 Return Codes",
@@ -83,24 +118,6 @@ const DROPDOWN_MENUS: Record<NavSectionSlug, DropdownItem[]> = {
       label: "Form 7004 vs. Form 4868",
       description: "LLC extension comparison",
       href: "/form-7004-vs-4868",
-    },
-  ],
-  ai: [
-    {
-      label: "AI Hub",
-      description: "Agent discovery & specs",
-      href: "/ai",
-    },
-    {
-      label: "AI Agent Integration Guide",
-      description: "Caller spec & live sandbox",
-      href: "/chatbot-form-7004-4868",
-    },
-    {
-      label: "llms.txt",
-      description: "LLM-readable overview",
-      href: "/llms.txt",
-      external: true,
     },
   ],
 };
@@ -154,7 +171,8 @@ export function SiteHeader() {
           {NAV_SECTIONS.map((section) => {
             const isActive =
               pathname === section.href ||
-              activeGuide?.section === section.slug;
+              activeGuide?.section === section.slug ||
+              (section.slug === "articles" && pathname === "/faq");
             const isOpen = openMenu === section.slug;
             const items = DROPDOWN_MENUS[section.slug];
 

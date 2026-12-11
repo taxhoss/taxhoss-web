@@ -73,10 +73,10 @@ export default function FormsPage() {
             (Individual / Single-Member LLC Schedule C extensions). Looking for
             return codes, deadlines, or LLC extension comparisons? See{" "}
             <Link
-              href="/transmission-guides"
+              href="/articles"
               className="text-ink underline decoration-line underline-offset-4 transition hover:decoration-ink"
             >
-              Transmission Guides
+              Articles
             </Link>
             .
           </p>

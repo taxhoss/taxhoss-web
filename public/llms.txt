@@ -35,8 +35,9 @@ TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents
 ## Site Sections
 - [Forms](https://www.taxhoss.com/forms): Supported IRS business forms (Form 1065, Form 1120-S, Form 1120).
 - [Developers](https://www.taxhoss.com/developers): Live Form 7004 REST/MCP endpoints, OpenAPI spec, interactive sandbox tester, and IRS MeF security architecture.
-- [Transmission Guides](https://www.taxhoss.com/transmission-guides): IRS Form 7004 return codes, filing calendars, LLC Form 7004 vs. Form 4868 rules, and 4-character Business Name Control lookup tool.
+- [Transmission Guides](https://www.taxhoss.com/transmission-guides): Free IRS Form 7004 Pre-Flight Checker & MeF schema validator.
 - [AI](https://www.taxhoss.com/ai): Caller-facing AI agent integration guide, Remote MCP server spec, and LLM discovery files.
+- [Articles](https://www.taxhoss.com/articles): [FAQ](https://www.taxhoss.com/faq) and federal IRS Form 7004 & LLC extension reference articles.
 
 ## IRS Form 7004 & 4868 Reference Guides
 - [Free IRS Form 7004 Pre-Flight Checker](https://www.taxhoss.com/form-7004-checker): 100% client-side Form 7004 MeF schema validator checking EIN prefixes, 4-character Name Control, street/city character limits, Single-Member LLC traps, and IRC §7503 due dates.

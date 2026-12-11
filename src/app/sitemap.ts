@@ -19,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.95,
     })),
+    {
+      url: `${baseUrl}/faq`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     ...REFERENCE_GUIDES.map((guide) => ({
       url: `${baseUrl}${guide.href}`,
       lastModified: new Date(guide.lastModified),
