@@ -82,7 +82,7 @@ export default function OpenGraphImage() {
               color: "#1F6B4E",
             }}
           >
-            <span>{SITE_CONFIG.priceDisplay} flat per Form 7004</span>
+            <span>{`${SITE_CONFIG.priceDisplay} flat per Form 7004`}</span>
           </div>
         </div>
 
@@ -108,14 +108,13 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
+              display: "flex",
               fontSize: 30,
               lineHeight: 1.4,
               color: "#666666",
             }}
           >
-            Free live Form 7004 validation & sandbox API.{" "}
-            {SITE_CONFIG.priceDisplay} flat retail filings via hosted browser
-            handoff, plus self-serve API/MCP for platforms.
+            {`Free live Form 7004 validation & sandbox API. ${SITE_CONFIG.priceDisplay} flat retail filings via hosted browser handoff, plus self-serve API/MCP for platforms.`}
           </div>
         </div>
 
