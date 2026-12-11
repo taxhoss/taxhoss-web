@@ -54,8 +54,9 @@ export default function HowItWorksPage() {
             AI prepares. TaxHoss transmits.
           </h1>
           <p className="mx-auto mt-4 max-w-[540px] text-[16.5px] leading-[1.6] text-ink/75 sm:text-[18px]">
-            No &ldquo;Upgrade to Deluxe&rdquo; popups. No subscriptions. Just
-            deterministic IRS validation and clean electronic transmission.
+            Your AI Assistant can accurately populate tax forms in 10
+            seconds&mdash;TaxHoss handles validation and transmission to the
+            IRS.
           </p>
           <ReviewerBanner />
         </header>

@@ -24,10 +24,6 @@ export default function InformationHubPage() {
           <h1 className="font-serif text-balance text-[clamp(36px,5vw,52px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
             Information Hub
           </h1>
-          <p className="mx-auto mt-3.5 max-w-[500px] text-[16px] leading-[1.6] text-muted">
-            No &ldquo;Upgrade to Deluxe&rdquo; fluff. Straight IRS rules and
-            transmission specs built for business owners and AI agents.
-          </p>
           <ReviewerBanner />
         </header>
 
@@ -79,7 +75,114 @@ export default function InformationHubPage() {
               </svg>
             </Link>
           </li>
+        </ul>
 
+        <section className="mt-8" aria-labelledby="research-heading">
+          <h2
+            id="research-heading"
+            className="mb-3 px-1 text-[13px] font-medium uppercase tracking-[0.04em] text-muted"
+          >
+            Research
+          </h2>
+          <ul className="divide-y divide-line rounded-[14px] border border-line bg-card px-5 py-2 shadow-[0_1px_3px_rgba(20,20,19,0.04)] sm:px-6">
+            <li>
+              <Link
+                href="/irs-extension-statistics"
+                className="group flex items-center justify-between gap-4 py-5 transition"
+              >
+                <div className="flex items-center gap-4">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-accent/25 bg-accent/10 text-accent transition-transform duration-150 group-hover:scale-[1.03]"
+                  >
+                    <svg
+                      viewBox="0 0 20 20"
+                      className="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M3.5 16.5H16.5" />
+                      <path d="M5.5 13V9.5M10 13V6M14.5 13V4" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span className="block text-[17px] font-medium text-ink group-hover:text-accent">
+                      2026–2027 U.S. Tax Extension Forecast &amp; IRS Statistics
+                    </span>
+                    <span className="mt-0.5 block text-[14.5px] text-muted">
+                      Primary-source IRS Pub. 6186/6187, SOI, and Census BFS
+                      forecast + downloadable CSV/JSON dataset
+                    </span>
+                  </div>
+                </div>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  className="h-4 w-4 shrink-0 text-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" />
+                </svg>
+              </Link>
+            </li>
+
+            <li>
+              <Link
+                href="/form-7004-cost-comparison"
+                className="group flex items-center justify-between gap-4 py-5 transition"
+              >
+                <div className="flex items-center gap-4">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-line bg-surface text-ink transition-transform duration-150 group-hover:scale-[1.03]"
+                  >
+                    <svg
+                      viewBox="0 0 20 20"
+                      className="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M4 6.5H16M4 10H16M4 13.5H11" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span className="block text-[17px] font-medium text-ink group-hover:text-accent">
+                      2027 Form 7004 &amp; 4868 E-File Cost Comparison
+                    </span>
+                    <span className="mt-0.5 block text-[14.5px] text-muted">
+                      Transparent pricing and capability benchmark across
+                      independent transmitters, tax software, and CPAs
+                    </span>
+                  </div>
+                </div>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  className="h-4 w-4 shrink-0 text-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" />
+                </svg>
+              </Link>
+            </li>
+          </ul>
+        </section>
+
+        <ul className="mt-8 divide-y divide-line rounded-[14px] border border-line bg-card px-5 py-2 shadow-[0_1px_3px_rgba(20,20,19,0.04)] sm:px-6">
           <li className="flex items-center justify-between gap-4 py-5">
             <div className="flex items-center gap-4">
               <span

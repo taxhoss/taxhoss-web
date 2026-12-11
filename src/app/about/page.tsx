@@ -123,28 +123,26 @@ export default function AboutPage() {
 
           <div className="mt-7 space-y-4 border-t border-line pt-6 text-[15.5px] leading-[1.7] text-ink/85">
             <p>
-              Your AI assistant can already figure out whether your LLC needs
-              Form 7004 or Form 4868 in ten seconds. It just can&apos;t talk to
-              the IRS.
+              Your AI Assistant can figure out how to accurately populate some
+              tax forms in 10 seconds. It just can&apos;t transmit to the IRS.
+              TaxHoss is here to fix that.
             </p>
             <p>
-              I built TaxHoss because business owners and AI tools shouldn&apos;t
-              have to wrestle with &ldquo;Upgrade to Deluxe&rdquo; popups, forced
-              subscriptions, or $150 CPA invoices just to transmit a clean,
-              one-page IRS Form 7004 extension.
+              No one wants to do taxes (except for me). They should be easy,
+              cheap, and quick. I want to offer everyone&apos;s AI Agent the
+              fastest and cheapest service to file certain tax forms &mdash;
+              without overselling additional nonsense.
             </p>
             <p>
-              Every reference guide, rejection-code remediation table, and
-              50-state conformity entry in the{" "}
+              This{" "}
               <Link
                 href="/information-hub/extensions"
                 className="font-medium text-accent underline-offset-4 hover:underline"
               >
-                TaxHoss Information Hub
+                reference guide
               </Link>{" "}
-              is reviewed against primary IRS instructions, publications, and
-              revenue procedures so both humans and AI agents get straight,
-              verifiable answers—not guesswork.
+              is meant so that humans and AI Agents will have zero guesswork
+              when preparing and transmitting an extension.
             </p>
           </div>
         </section>
