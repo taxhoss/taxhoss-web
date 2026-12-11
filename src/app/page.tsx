@@ -3,10 +3,10 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeroTransmissionBox } from "@/components/HeroTransmissionBox";
-import { WaitlistForm } from "@/components/WaitlistForm";
+import { TransmissionFlowDiagram } from "@/components/TransmissionFlowDiagram";
+import { ReviewerBanner } from "@/components/ReviewerBanner";
 import {
   COMPARISON_ROWS,
-  REFERENCE_GUIDES,
   SITE_CONFIG,
   SUPPORTED_FORMS,
 } from "@/lib/config";
@@ -22,28 +22,31 @@ const HERO_LINES = [
   ["Hub", "for", "AI", "Agents"],
 ];
 
-const CAPABILITY_CARDS = [
+const TRUST_GUARANTEES = [
   {
-    eyebrow: "Live Today · Free · Zero PII",
-    title: "Stateless Form 7004 Pre-Flight Validator",
-    body: "Validate 9-digit EIN prefixes, derive 4-character IRS Business Name Controls, enforce MeF address character limits (35/22), and compute IRC §7503 due dates via REST, Streamable HTTP MCP, or browser.",
-    href: "/form-7004-checker",
-    cta: "Open Pre-Flight Checker",
+    title: "IRS Pub. 3112 Pre-Launch Status",
+    body: "Currently in Pre-Launch / Early Access while completing IRS e-Services registration and MeF Assurance Testing (ATS). TaxHoss.com is not yet an Authorized IRS e-file Provider and transmits zero live returns until Production approval.",
   },
   {
-    eyebrow: `${SITE_CONFIG.priceDisplay} Flat Retail · No Account`,
-    title: "Hosted Browser Review & Consent Handoff",
-    body: "AI agents prepare an ephemeral 30-minute taxhoss.com review link. Taxpayers visually confirm Form 7004, grant IRC §7216 consent, and pay with Apple Pay or Stripe safely outside AI chat.",
-    href: "/mef-security-and-privacy",
-    cta: "Read Security Architecture",
+    title: "Zero-PII Stateless Validation",
+    body: "Our live Form 7004 validator and browser Pre-Flight Checker persist zero personally identifiable information, and taxpayer data is never used to train third-party AI models.",
   },
   {
-    eyebrow: "REST · Streamable HTTP MCP · MIT TS",
-    title: "Built for AI Accounting & Tax Platforms",
-    body: "Call POST /api/mcp or POST /api/v1/7004/validate with zero signup, simulate IRS MeF R0000-900-01 rejections in sandbox, or install @taxhoss/form-7004-validator locally. Prepaid API keys open at launch.",
-    href: "/form-7004-api",
-    cta: "Explore API & Sandbox",
+    title: "Hosted IRC §7216 Consent & Payment Boundary",
+    body: "Payment cards and formal taxpayer authorizations never enter an AI chat transcript. Final review, explicit IRC §7216 consent, and Apple Pay / Stripe checkout happen inside an ephemeral 30-minute hosted browser session.",
   },
+  {
+    title: "IRS Pub. 4557 Safeguards & Self-File Scope",
+    body: "Filing records are encrypted in transit and at rest per IRS Publication 4557. TaxHoss operates strictly as a self-file mechanical transmission utility under IRC §7701(a)(36), distinct from CPA-reviewed educational guides.",
+  },
+];
+
+const INTEROP_METHODS = [
+  "PDF Upload",
+  "Standardized JSON",
+  "REST API",
+  "MCP",
+  "Manual Entry",
 ];
 
 export default function HomePage() {
@@ -54,7 +57,7 @@ export default function HomePage() {
       <SiteHeader animateEntrance />
 
       <main className="flex-1">
-        {/* Above-the-Fold Minimal Hero */}
+        {/* 1. Above-the-Fold Hero: Positioning & Immediate Path */}
         <section className="relative flex min-h-[calc(100svh-72px)] flex-col items-center justify-center overflow-hidden px-6 py-10">
           <div
             aria-hidden="true"
@@ -66,9 +69,8 @@ export default function HomePage() {
           />
 
           <div className="relative z-10 flex flex-col items-center">
-            {/* Hero Box with Orbiting Signal Node */}
             <HeroTransmissionBox>
-              <h1 className="text-center text-[clamp(32px,5.4vw,60px)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
+              <h1 className="font-serif text-center text-[clamp(36px,5.8vw,66px)] font-medium leading-[1.06] tracking-[-0.025em] text-ink">
                 {HERO_LINES.map((line, lineIdx) => (
                   <span key={lineIdx} className="block">
                     {line.map((word, idx) => {
@@ -99,16 +101,23 @@ export default function HomePage() {
               </h1>
             </HeroTransmissionBox>
 
-            {/* Primary & Secondary CTAs */}
+            <p
+              className="th-arrive-up mt-6 max-w-[500px] text-center text-[15.5px] leading-[1.6] text-muted sm:text-[16.5px]"
+              style={{ animationDelay: "480ms" }}
+            >
+              Your AI Assistant can accurately populate tax forms in 10
+              seconds&mdash;TaxHoss transmits them to the IRS.
+            </p>
+
             <div
-              className="th-arrive-up mt-8 flex flex-wrap items-center justify-center gap-3"
-              style={{ animationDelay: "540ms" }}
+              className="th-arrive-up mt-6 flex flex-wrap items-center justify-center gap-3"
+              style={{ animationDelay: "560ms" }}
             >
               <Link
-                href="/form-7004-api"
-                className="group inline-flex items-center gap-2 rounded-[10px] bg-ink px-5 py-2.5 text-[14px] font-medium text-canvas shadow-[0_1px_2px_rgba(17,17,17,0.1)] transition hover:bg-ink/90"
+                href="/form-7004-checker"
+                className="group inline-flex items-center gap-2 rounded-[10px] bg-ink px-5 py-2.5 text-[14px] font-medium text-card shadow-[0_1px_2px_rgba(20,20,19,0.12)] transition hover:bg-ink/90"
               >
-                <span>Explore API</span>
+                <span>Free Pre-Flight Checker</span>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
@@ -124,256 +133,295 @@ export default function HomePage() {
               </Link>
 
               <Link
-                href="/ai"
-                className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-canvas px-5 py-2.5 text-[14px] font-medium text-ink transition hover:border-ink/25 hover:bg-surface"
+                href="/information-hub/extensions"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-card px-5 py-2.5 text-[14px] font-medium text-ink transition hover:border-ink/25 hover:bg-surface"
               >
-                <span>AI Agent Guide</span>
+                <span>Information Hub</span>
               </Link>
             </div>
           </div>
         </section>
 
-        {/* Below-the-Fold Structured Overview for Filers, Developers & Crawlers */}
-        <div className="mx-auto max-w-[960px] space-y-20 border-t border-line px-6 pt-16 sm:pt-20">
-          {/* Entity Summary & 3 Core Capabilities */}
+        {/* Below-the-Fold Strategy Sections (Items 2, 3, 4) */}
+        <div className="mx-auto max-w-[920px] space-y-24 border-t border-line px-6 pt-16 sm:pt-20">
+          {/* 2. The Frictionless Flow — AI Prepares. TaxHoss Transmits. */}
           <section>
-            <div className="max-w-[680px]">
-              <p className="font-mono text-[12px] text-accent">
-                IRS Modernized e-File (MeF) Infrastructure
-              </p>
-              <h2 className="mt-2 text-[clamp(24px,3.2vw,32px)] font-semibold leading-[1.15] tracking-[-0.03em] text-ink">
-                IRS Form 7004 validation today. {SITE_CONFIG.priceDisplay} flat
-                business tax extension transmission at launch.
+            <div className="mx-auto max-w-[640px] text-center">
+              <h2 className="font-serif text-[clamp(28px,4vw,40px)] font-medium leading-[1.12] tracking-[-0.025em] text-ink">
+                AI prepares. TaxHoss transmits.
               </h2>
               <p className="mt-3 text-[15.5px] leading-[1.65] text-muted">
-                TaxHoss.com is a deterministic IRS Form 7004 pre-flight
-                validation and MeF transmission gateway for AI agents,
-                accounting platforms, and self-file business owners (Form 1065
-                partnerships, Form 1120-S S-Corporations, and Form 1120
-                C-Corporations). Currently in Pre-Launch / Early Access pending
-                IRS MeF certification—live validation, Name Control derivation,
-                and zero-PII sandbox endpoints are active now.
+                Platform-neutral IRS transmission infrastructure built to work
+                with ChatGPT, Claude, Gemini, Cursor, or any accounting
+                workflow&mdash;without repeating preparation inside bloated tax
+                software.
               </p>
             </div>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {CAPABILITY_CARDS.map((card) => (
-                <div
-                  key={card.title}
-                  className="flex flex-col justify-between rounded-[14px] border border-line bg-surface p-5"
+            <TransmissionFlowDiagram className="mt-8" />
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-[12.5px] text-muted">
+              <span className="font-medium text-ink">
+                Interoperability roadmap:
+              </span>
+              {INTEROP_METHODS.map((method) => (
+                <span
+                  key={method}
+                  className="rounded-full border border-line bg-card px-3 py-1"
                 >
-                  <div>
-                    <p className="font-mono text-[11.5px] text-accent">
-                      {card.eyebrow}
-                    </p>
-                    <h3 className="mt-2 text-[16px] font-semibold tracking-[-0.02em] text-ink">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2 text-[13.5px] leading-[1.6] text-muted">
-                      {card.body}
-                    </p>
-                  </div>
-                  <div className="mt-5">
+                  {method}
+                </span>
+              ))}
+              <Link
+                href="/how-it-works"
+                className="ml-1 font-medium text-accent underline-offset-4 hover:underline"
+              >
+                How it works &rarr;
+              </Link>
+            </div>
+          </section>
+
+          {/* 3. Zero-Ambiguity Scope, Flat Pricing & Competitor Matrix */}
+          <section className="space-y-12">
+            <div className="mx-auto max-w-[640px] text-center">
+              <h2 className="font-serif text-[clamp(28px,4vw,40px)] font-medium leading-[1.12] tracking-[-0.025em] text-ink">
+                Compliant, timely, and affordable.
+              </h2>
+              <p className="mt-3 text-[15.5px] leading-[1.65] text-muted">
+                Flat per-filing pricing with no subscriptions, no account
+                required for solo filers, and no upsells.
+              </p>
+            </div>
+
+            {/* Pricing Cards */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-[14px] border border-accent/30 bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] ring-1 ring-accent/10">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-[18px] font-semibold text-ink">
+                    IRS Form 7004
+                  </h3>
+                  <span className="font-serif text-[28px] font-medium text-accent">
+                    {SITE_CONFIG.priceDisplay}{" "}
+                    <span className="font-sans text-[13px] font-normal text-muted">
+                      flat
+                    </span>
+                  </span>
+                </div>
+                <p className="mt-1 text-[13px] font-medium text-accent">
+                  Priority Launch &middot; Free live validation today
+                </p>
+                <p className="mt-3 text-[14.5px] leading-[1.6] text-muted">
+                  6-month automatic federal business tax extensions for
+                  Partnerships &amp; Multi-Member LLCs (Form 1065, Code 09),
+                  S-Corporations (Form 1120-S, Code 25), and C-Corporations
+                  (Form 1120, Code 12).
+                </p>
+              </div>
+
+              <div className="rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)]">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-[18px] font-semibold text-ink">
+                    IRS Form 4868
+                  </h3>
+                  <span className="font-serif text-[28px] font-medium text-ink">
+                    $5{" "}
+                    <span className="font-sans text-[13px] font-normal text-muted">
+                      flat
+                    </span>
+                  </span>
+                </div>
+                <p className="mt-1 text-[13px] font-medium text-muted">
+                  Planned Next &middot; No subscription
+                </p>
+                <p className="mt-3 text-[14.5px] leading-[1.6] text-muted">
+                  6-month automatic federal individual extensions for Form 1040,
+                  Schedule C sole proprietors, and default domestic
+                  Single-Member LLCs.{" "}
+                  <Link
+                    href="/form-4868"
+                    className="font-medium text-accent underline-offset-4 hover:underline"
+                  >
+                    Read Form 4868 guide &rarr;
+                  </Link>
+                </p>
+              </div>
+            </div>
+
+            {/* Supported Forms & 2027 Deadlines Table */}
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <div>
+                  <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-ink">
+                    Supported Form 7004 returns &amp; 2027 deadlines
+                  </h3>
+                  <p className="mt-1 text-[14px] text-muted">
+                    Federal $0 balance-due 6-month extensions. Default domestic
+                    Single-Member LLCs use{" "}
                     <Link
-                      href={card.href}
-                      className="text-[13.5px] font-medium text-ink underline decoration-line underline-offset-4 transition hover:decoration-ink"
+                      href="/form-7004-vs-4868"
+                      className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
                     >
-                      {card.cta} &rarr;
+                      Form 4868 instead of Form 7004
                     </Link>
-                  </div>
+                    .
+                  </p>
+                </div>
+                <Link
+                  href="/form-7004-deadlines"
+                  className="text-[13.5px] font-medium text-accent underline-offset-4 hover:underline"
+                >
+                  Full 2027 calendar &rarr;
+                </Link>
+              </div>
+
+              <div className="mt-4 overflow-x-auto rounded-[12px] border border-line bg-card shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+                <table className="w-full border-collapse text-left text-[14px]">
+                  <thead>
+                    <tr className="border-b border-line bg-surface/75 text-[12px] font-medium text-muted">
+                      <th className="px-4 py-3">IRS Return</th>
+                      <th className="px-4 py-3">Entity Type</th>
+                      <th className="px-4 py-3">Part I Code</th>
+                      <th className="px-4 py-3">2027 Due Date</th>
+                      <th className="px-4 py-3">Extended Due Date</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {SUPPORTED_FORMS.map((form) => (
+                      <tr key={form.formNumber}>
+                        <td className="px-4 py-3.5 font-medium text-ink">
+                          {form.formNumber}
+                        </td>
+                        <td className="px-4 py-3.5 text-muted">
+                          {form.entityType}
+                        </td>
+                        <td className="px-4 py-3.5 font-mono text-[13px] font-medium text-accent">
+                          Code {form.irsFormCode}
+                        </td>
+                        <td className="px-4 py-3.5 font-mono text-[13px] text-ink">
+                          {form.standardDeadline}, 2027
+                        </td>
+                        <td className="px-4 py-3.5 font-mono text-[13px] text-muted">
+                          {form.extendedDeadline}, 2027
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Competitor Comparison Table */}
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <div>
+                  <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-ink">
+                    2027 Form 7004 e-file cost &amp; AI readiness comparison
+                  </h3>
+                  <p className="mt-1 text-[14px] text-muted">
+                    Published standalone federal Form 7004 filing fees and AI
+                    agent interoperability across providers.
+                  </p>
+                </div>
+                <Link
+                  href="/form-7004-cost-comparison"
+                  className="text-[13.5px] font-medium text-accent underline-offset-4 hover:underline"
+                >
+                  Full cost study &rarr;
+                </Link>
+              </div>
+
+              <div className="mt-4 overflow-x-auto rounded-[12px] border border-line bg-card shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+                <table className="w-full min-w-[680px] border-collapse text-left text-[13.5px]">
+                  <thead>
+                    <tr className="border-b border-line bg-surface/75 text-[12px] font-medium text-muted">
+                      <th className="px-4 py-3">Provider</th>
+                      <th className="px-4 py-3">Flat Fee</th>
+                      <th className="px-4 py-3">Account Required</th>
+                      <th className="px-4 py-3">AI Agent / MCP / API</th>
+                      <th className="px-4 py-3">Transmission</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {COMPARISON_ROWS.map((row) => (
+                      <tr
+                        key={row.provider}
+                        className={row.highlight ? "bg-surface/70" : undefined}
+                      >
+                        <td
+                          className={`px-4 py-3.5 font-medium ${
+                            row.highlight ? "text-accent" : "text-ink"
+                          }`}
+                        >
+                          {row.provider}
+                        </td>
+                        <td
+                          className={`px-4 py-3.5 font-mono text-[13px] ${
+                            row.highlight
+                              ? "font-semibold text-ink"
+                              : "text-muted"
+                          }`}
+                        >
+                          {row.price}
+                        </td>
+                        <td className="px-4 py-3.5 text-muted">
+                          {row.accountRequired}
+                        </td>
+                        <td className="px-4 py-3.5 text-muted">
+                          {row.chatbotMcp}
+                        </td>
+                        <td className="px-4 py-3.5 text-muted">
+                          {row.transmission}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          {/* 4. CPA Ownership, Security & Regulatory Status */}
+          <section>
+            <div className="mx-auto max-w-[640px] text-center">
+              <h2 className="font-serif text-[clamp(28px,4vw,40px)] font-medium leading-[1.12] tracking-[-0.025em] text-ink">
+                CPA-reviewed accuracy. Strict IRS security boundaries.
+              </h2>
+              <p className="mt-3 text-[15.5px] leading-[1.65] text-muted">
+                Independently verifiable credentials, transparent pre-launch
+                certification status, and clear taxpayer data boundaries.
+              </p>
+              <ReviewerBanner className="mt-6" />
+            </div>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {TRUST_GUARANTEES.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-[12px] border border-line bg-card p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)]"
+                >
+                  <h3 className="text-[15.5px] font-semibold text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-[1.6] text-muted">
+                    {item.body}
+                  </p>
                 </div>
               ))}
             </div>
-          </section>
 
-          {/* Supported Business Tax Extensions & 2027 Deadlines */}
-          <section>
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <div>
-                <h2 className="text-[22px] font-semibold tracking-[-0.025em] text-ink">
-                  Supported IRS Form 7004 returns (Tax Year 2026 / 2027 deadlines)
-                </h2>
-                <p className="mt-1.5 text-[14.5px] text-muted">
-                  Federal $0 balance-due 6-month automatic extensions. Default
-                  Single-Member LLCs (Schedule C) use{" "}
-                  <Link
-                    href="/form-7004-vs-4868"
-                    className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
-                  >
-                    Form 4868 instead of Form 7004
-                  </Link>
-                  .
-                </p>
-              </div>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px]">
               <Link
-                href="/form-7004-deadlines"
-                className="font-mono text-[12.5px] text-muted transition hover:text-ink"
+                href="/about"
+                className="font-medium text-accent underline-offset-4 hover:underline"
               >
-                Full 2027 calendar &rarr;
+                Meet James Speroni, CPA (VA #51700) &rarr;
               </Link>
-            </div>
-
-            <div className="mt-5 overflow-x-auto">
-              <table className="w-full border-collapse text-[14px]">
-                <thead>
-                  <tr className="border-b border-line text-[12px] font-medium text-muted">
-                    <th className="py-3 pr-4 text-left">IRS Return</th>
-                    <th className="py-3 pr-4 text-left">Entity Type</th>
-                    <th className="py-3 pr-4 text-left">Form 7004 Code</th>
-                    <th className="py-3 pr-4 text-left">2027 Due Date</th>
-                    <th className="py-3 text-left">Extended Due Date</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-line">
-                  {SUPPORTED_FORMS.map((form) => (
-                    <tr key={form.formNumber}>
-                      <td className="py-3.5 pr-4 font-medium text-ink">
-                        {form.formNumber}
-                      </td>
-                      <td className="py-3.5 pr-4 text-muted">
-                        {form.entityType}
-                      </td>
-                      <td className="py-3.5 pr-4 font-mono text-[13px] font-medium text-accent">
-                        Code {form.irsFormCode}
-                      </td>
-                      <td className="py-3.5 pr-4 font-mono text-[13px] text-ink">
-                        {form.standardDeadline}, 2027
-                      </td>
-                      <td className="py-3.5 font-mono text-[13px] text-muted">
-                        {form.extendedDeadline}, 2027
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          {/* 2027 Provider Pricing & Agent Readiness Comparison */}
-          <section>
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <div>
-                <h2 className="text-[22px] font-semibold tracking-[-0.025em] text-ink">
-                  Form 7004 e-file pricing &amp; AI agent comparison
-                </h2>
-                <p className="mt-1.5 text-[14.5px] text-muted">
-                  Published flat federal Form 7004 filing fees and native AI
-                  agent / MCP support across IRS e-file providers.
-                </p>
-              </div>
               <Link
-                href="/form-7004-api"
-                className="font-mono text-[12.5px] text-muted transition hover:text-ink"
+                href="/mef-security-and-privacy"
+                className="font-medium text-accent underline-offset-4 hover:underline"
               >
-                API comparison &rarr;
+                Read Security &amp; MeF Compliance Architecture &rarr;
               </Link>
-            </div>
-
-            <div className="mt-5 overflow-x-auto">
-              <table className="w-full border-collapse text-[13.5px]">
-                <thead>
-                  <tr className="border-b border-line text-[12px] font-medium text-muted">
-                    <th className="py-3 pr-4 text-left">Provider</th>
-                    <th className="py-3 pr-4 text-left">Flat Fee</th>
-                    <th className="py-3 pr-4 text-left">Account Required</th>
-                    <th className="py-3 pr-4 text-left">AI Agent / MCP / API</th>
-                    <th className="py-3 text-left">Transmission</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-line">
-                  {COMPARISON_ROWS.map((row) => (
-                    <tr
-                      key={row.provider}
-                      className={row.highlight ? "bg-surface/80" : undefined}
-                    >
-                      <td
-                        className={`py-3.5 pr-4 font-medium ${
-                          row.highlight ? "pl-3 text-accent" : "text-ink"
-                        }`}
-                      >
-                        {row.provider}
-                      </td>
-                      <td
-                        className={`py-3.5 pr-4 font-mono text-[13px] ${
-                          row.highlight
-                            ? "font-semibold text-ink"
-                            : "text-muted"
-                        }`}
-                      >
-                        {row.price}
-                      </td>
-                      <td className="py-3.5 pr-4 text-muted">
-                        {row.accountRequired}
-                      </td>
-                      <td className="py-3.5 pr-4 text-muted">
-                        {row.chatbotMcp}
-                      </td>
-                      <td
-                        className={`py-3.5 text-muted ${
-                          row.highlight ? "pr-3" : ""
-                        }`}
-                      >
-                        {row.transmission}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          {/* Reference Guides & Free Tools */}
-          <section>
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h2 className="text-[22px] font-semibold tracking-[-0.025em] text-ink">
-                IRS Form 7004 reference guides &amp; free tools
-              </h2>
-              <Link
-                href="/faq"
-                className="font-mono text-[12.5px] text-muted transition hover:text-ink"
-              >
-                Read FAQ &rarr;
-              </Link>
-            </div>
-
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              {REFERENCE_GUIDES.map((guide) => (
-                <li key={guide.href}>
-                  <Link
-                    href={guide.href}
-                    className="group block h-full rounded-[12px] border border-line bg-canvas p-4 transition hover:border-ink/25 hover:bg-surface/60"
-                  >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span className="text-[14.5px] font-medium text-ink group-hover:text-accent">
-                        {guide.title}
-                      </span>
-                      <span className="shrink-0 font-mono text-[12px] text-muted group-hover:text-ink">
-                        &rarr;
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-[13px] leading-[1.55] text-muted">
-                      {guide.description}
-                    </p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Dual-Track Early Access Waitlist */}
-          <section>
-            <div className="max-w-[640px]">
-              <h2 className="text-[22px] font-semibold tracking-[-0.025em] text-ink">
-                Reserve early access before the March 15, 2027 deadline
-              </h2>
-              <p className="mt-1.5 text-[14.5px] text-muted">
-                Join as a solo business filer ({SITE_CONFIG.priceDisplay} flat,
-                no account) or request prepaid API keys and wholesale MeF access
-                for your AI accounting or tax agent.
-              </p>
-            </div>
-            <div className="mt-5 max-w-[680px]">
-              <WaitlistForm defaultTrack="filer" sourcePrefix="homepage" />
             </div>
           </section>
         </div>
