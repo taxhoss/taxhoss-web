@@ -33,12 +33,13 @@ TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents
 5. TaxHoss.com generates IRS XSD-validated Form 7004 XML, transmits directly via IRS MeF A2A, emails the official IRS Accepted PDF confirmation, and exposes `check_status` (`GET https://www.taxhoss.com/api/v1/7004/status/{filing_id}` in sandbox) with actionable rejection hints.
 
 ## Site Sections
-- [Forms](https://www.taxhoss.com/forms): Supported IRS forms, Form 7004 return codes, and LLC Form 7004 vs. Form 4868 rules.
+- [Forms](https://www.taxhoss.com/forms): Supported IRS business forms (Form 1065, Form 1120-S, Form 1120).
 - [Developers](https://www.taxhoss.com/developers): Live Form 7004 REST/MCP endpoints, OpenAPI spec, interactive sandbox tester, and IRS MeF security architecture.
-- [Transmission Guides](https://www.taxhoss.com/transmission-guides): IRS Form 7004 filing calendars and 4-character Business Name Control rules & lookup tool.
+- [Transmission Guides](https://www.taxhoss.com/transmission-guides): IRS Form 7004 return codes, filing calendars, LLC Form 7004 vs. Form 4868 rules, and 4-character Business Name Control lookup tool.
 - [AI](https://www.taxhoss.com/ai): Caller-facing AI agent integration guide, Remote MCP server spec, and LLM discovery files.
 
 ## IRS Form 7004 & 4868 Reference Guides
+- [Free IRS Form 7004 Pre-Flight Checker](https://www.taxhoss.com/form-7004-checker): 100% client-side Form 7004 MeF schema validator checking EIN prefixes, 4-character Name Control, street/city character limits, Single-Member LLC traps, and IRC §7503 due dates.
 - [IRS Form 7004 Return Codes (09, 12, 25)](https://www.taxhoss.com/form-7004-codes): Lookup table for Form 7004 Part I codes and common LLC entity-type mistakes.
 - [Form 7004 Deadlines & 2027 Extension Calendar](https://www.taxhoss.com/form-7004-deadlines): Exact Tax Year 2026 due dates, fiscal-year rules, and IRC §7503 rollover guidance.
 - [IRS 4-Character Business Name Control Lookup & Rules](https://www.taxhoss.com/irs-name-control): Free client-side 4-character Name Control lookup and derivation rules ('The', '&', '-', punctuation, CP 575 lookup) to prevent R0000-900-01 rejections.
@@ -56,3 +57,4 @@ TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents
 - [Developers & Live Sandbox](https://www.taxhoss.com/developers): REST endpoints, live Form 7004 sandbox tester, and machine specs.
 - [Remote MCP Server Tool Spec](https://www.taxhoss.com/mcp-spec.json): JSON Schema definitions for `validate_7004`, `prepare_filing_draft`, and `check_status`.
 - [OpenAPI 3.1 Specification](https://www.taxhoss.com/openapi.json): REST endpoints for live validation, sandbox testing, and HTTP agents.
+- [Open-Source TypeScript Validator (`taxhoss/form-7004-validator`)](https://github.com/taxhoss/form-7004-validator): Zero-dependency MIT-licensed IRS Form 7004 MeF pre-flight validator and JSON Schema for developers & coding agents.

@@ -15,6 +15,7 @@ export const SITE_CONFIG = {
   validateEndpoint: "https://www.taxhoss.com/api/v1/7004/validate",
   sandboxDraftEndpoint: "https://www.taxhoss.com/api/v1/7004/draft",
   githubRepo: "https://github.com/taxhoss/form-7004-mcp",
+  validatorRepo: "https://github.com/taxhoss/form-7004-validator",
   indexNowKey: "d480acc613a04e438dd40b4512756e75",
 } as const;
 
@@ -37,7 +38,7 @@ export const NAV_SECTIONS: NavSection[] = [
     href: "/forms",
     label: "Forms",
     description:
-      "Supported IRS forms, return codes, and business vs. individual extension rules.",
+      "Supported IRS business tax extension forms: Form 1065, Form 1120-S, and Form 1120.",
   },
   {
     slug: "developers",
@@ -51,7 +52,7 @@ export const NAV_SECTIONS: NavSection[] = [
     href: "/transmission-guides",
     label: "Transmission Guides",
     description:
-      "IRS MeF filing calendars, 4-character Business Name Control rules, and rejection prevention.",
+      "IRS Form 7004 return codes, filing calendars, LLC extension rules, and 4-character Business Name Control tools.",
   },
   {
     slug: "ai",
@@ -74,7 +75,7 @@ export interface ReferenceGuide {
 export const REFERENCE_GUIDES: ReferenceGuide[] = [
   {
     href: "/form-7004-codes",
-    section: "forms",
+    section: "transmission-guides",
     shortTitle: "Form 7004 Codes",
     title: "IRS Form 7004 Return Codes (09, 12, 25)",
     description:
@@ -83,7 +84,7 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
   },
   {
     href: "/form-7004-vs-4868",
-    section: "forms",
+    section: "transmission-guides",
     shortTitle: "Form 7004 vs. 4868",
     title: "LLC Tax Extension: Form 7004 vs. Form 4868",
     description:
@@ -97,6 +98,15 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
     title: "TaxHoss Security, Data Boundary & IRS MeF Compliance Architecture",
     description:
       "Caller-facing data boundaries, 30-minute draft TTLs, IRS Pub. 4557 encryption, IRC §7216 consent, and IRS Pub. 3112 pre-launch certification status.",
+    lastModified: "2026-12-11",
+  },
+  {
+    href: "/form-7004-checker",
+    section: "transmission-guides",
+    shortTitle: "Form 7004 Pre-Flight Checker",
+    title: "Free IRS Form 7004 Pre-Flight Checker & MeF Schema Validator",
+    description:
+      "Free client-side Form 7004 pre-flight validator checking EIN prefixes, 4-character Business Name Control, MeF street/city length limits, Single-Member LLC traps, and IRC §7503 due dates.",
     lastModified: "2026-12-11",
   },
   {

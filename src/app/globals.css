@@ -46,9 +46,32 @@
   transition: opacity 0.3s ease;
 }
 
+.th-dropdown {
+  transform-origin: top right;
+  transition:
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 180ms;
+}
+
+.th-dropdown[data-open="false"] {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.th-dropdown[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .th-fade-msg,
-  .th-fade-check {
+  .th-fade-check,
+  .th-dropdown {
     transition: none;
   }
 }
