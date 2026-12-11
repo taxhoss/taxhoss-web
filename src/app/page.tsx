@@ -105,10 +105,10 @@ export default function HomePage() {
               style={{ animationDelay: "560ms" }}
             >
               <Link
-                href="/form-7004-checker"
+                href="/how-it-works"
                 className="group inline-flex items-center gap-2 rounded-[10px] bg-ink px-5 py-2.5 text-[14px] font-medium text-card shadow-[0_1px_2px_rgba(20,20,19,0.12)] transition hover:bg-ink/90"
               >
-                <span>Free Pre-Flight Checker</span>
+                <span>How it Works</span>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
