@@ -122,7 +122,11 @@ const DROPDOWN_MENUS: Record<NavSectionSlug, DropdownItem[]> = {
   ],
 };
 
-export function SiteHeader() {
+interface SiteHeaderProps {
+  animateEntrance?: boolean;
+}
+
+export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
   const pathname = usePathname();
   const activeGuide = REFERENCE_GUIDES.find((g) => g.href === pathname);
   const [openMenu, setOpenMenu] = useState<NavSectionSlug | null>(null);
@@ -158,7 +162,9 @@ export function SiteHeader() {
       <div className="mx-auto flex h-[72px] max-w-[1080px] items-center justify-between gap-4 px-6">
         <Link
           href="/"
-          className="shrink-0 text-[17px] font-semibold tracking-[-0.02em] text-ink"
+          className={`shrink-0 text-[17px] font-semibold tracking-[-0.02em] text-ink ${
+            animateEntrance ? "th-arrive-down" : ""
+          }`}
         >
           TaxHoss
         </Link>
@@ -168,7 +174,7 @@ export function SiteHeader() {
           aria-label="Primary"
           className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-[13.5px] text-muted sm:gap-x-7 sm:text-[14px]"
         >
-          {NAV_SECTIONS.map((section) => {
+          {NAV_SECTIONS.map((section, index) => {
             const isActive =
               pathname === section.href ||
               activeGuide?.section === section.slug ||
@@ -177,7 +183,15 @@ export function SiteHeader() {
             const items = DROPDOWN_MENUS[section.slug];
 
             return (
-              <div key={section.slug} className="relative">
+              <div
+                key={section.slug}
+                className={`relative ${animateEntrance ? "th-arrive-down" : ""}`}
+                style={
+                  animateEntrance
+                    ? { animationDelay: `${70 + index * 55}ms` }
+                    : undefined
+                }
+              >
                 <button
                   type="button"
                   aria-expanded={isOpen}

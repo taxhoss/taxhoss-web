@@ -3,13 +3,22 @@ import { NAV_SECTIONS } from "@/lib/config";
 
 interface SiteFooterProps {
   minimal?: boolean;
+  animateEntrance?: boolean;
 }
 
-export function SiteFooter({ minimal = false }: SiteFooterProps) {
+export function SiteFooter({
+  minimal = false,
+  animateEntrance = false,
+}: SiteFooterProps) {
   if (minimal) {
     return (
       <footer>
-        <div className="mx-auto max-w-[1080px] px-6 py-6 text-center text-[12px] text-muted">
+        <div
+          className={`mx-auto max-w-[1080px] px-6 py-6 text-center text-[12px] text-muted ${
+            animateEntrance ? "th-arrive-up" : ""
+          }`}
+          style={animateEntrance ? { animationDelay: "740ms" } : undefined}
+        >
           Pre-launch preview pending IRS MeF certification. Not yet an
           Authorized IRS e-file Provider.
         </div>

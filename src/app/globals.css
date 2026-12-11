@@ -68,12 +68,149 @@
   pointer-events: auto;
 }
 
-@keyframes th-transmission-shimmer {
+@keyframes th-arrive-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes th-arrive-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes th-hero-word-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes th-backdrop-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes th-aura-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes th-aura-pulse {
   0%,
-  12% {
+  100% {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  48% {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes th-track-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes th-hub-node-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes th-hub-ring-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  5% {
+    opacity: 0.55;
+  }
+  24% {
+    opacity: 0;
+    transform: scale(4.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.2);
+  }
+}
+
+@keyframes th-packet-glide {
+  0% {
+    opacity: 0;
+    transform: translateX(-110px);
+  }
+  4% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0;
+    transform: translateX(110px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(110px);
+  }
+}
+
+@keyframes th-word-shimmer {
+  0% {
     background-position: 100% 0;
   }
-  50% {
+  18% {
     background-position: 0% 0;
   }
   100% {
@@ -81,32 +218,102 @@
   }
 }
 
-.th-hero-shimmer {
+.th-arrive-down {
+  animation: th-arrive-down 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.th-arrive-up {
+  animation: th-arrive-up 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.th-hero-word {
+  animation: th-hero-word-arrive 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.th-hero-backdrop {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 58% 52% at 50% 50%,
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    ellipse 58% 52% at 50% 50%,
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 76%
+  );
+  animation: th-backdrop-arrive 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.th-hero-aura {
+  background: radial-gradient(
+    ellipse 50% 45% at 50% 50%,
+    rgba(31, 107, 78, 0.065) 0%,
+    rgba(31, 107, 78, 0.02) 45%,
+    transparent 72%
+  );
+  animation:
+    th-aura-arrive 850ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    th-aura-pulse 6s ease-in-out 850ms infinite;
+}
+
+.th-signal-track {
+  transform-origin: center;
+  animation: th-track-draw 680ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+
+.th-hub-node {
+  animation: th-hub-node-arrive 520ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.th-hub-ring {
+  animation: th-hub-ring-pulse 6s cubic-bezier(0.16, 1, 0.3, 1) 920ms infinite;
+}
+
+.th-hub-ring-initial {
+  animation: th-hub-ring-pulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) 340ms 1 both;
+}
+
+.th-signal-packet {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(31, 107, 78, 0.85) 55%,
+    #34a478 85%,
+    transparent 100%
+  );
+  animation: th-packet-glide 6s cubic-bezier(0.37, 0, 0.63, 1) 520ms infinite;
+}
+
+.th-hero-word-ink {
   color: #111111;
 }
 
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .th-hero-shimmer {
+  .th-hero-word-ink {
     background-image: linear-gradient(
       105deg,
       #111111 0%,
-      #111111 40%,
-      #1f6b4e 46%,
+      #111111 36%,
+      #1f6b4e 45%,
       #34a478 50%,
-      #1f6b4e 54%,
-      #111111 60%,
+      #1f6b4e 55%,
+      #111111 64%,
       #111111 100%
     );
-    background-size: 300% 100%;
+    background-size: 320% 100%;
     background-position: 100% 0;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    animation: th-transmission-shimmer 6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    animation: th-word-shimmer 6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   }
 
-  .th-hero-shimmer::selection {
+  .th-hero-word-ink::selection {
     background-color: rgba(31, 107, 78, 0.16);
     -webkit-text-fill-color: #111111;
   }
@@ -119,7 +326,29 @@
     transition: none;
   }
 
-  .th-hero-shimmer {
+  .th-arrive-down,
+  .th-arrive-up,
+  .th-hero-word,
+  .th-hero-backdrop,
+  .th-hero-aura,
+  .th-signal-track,
+  .th-hub-node,
+  .th-hub-ring,
+  .th-hub-ring-initial,
+  .th-signal-packet {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .th-hub-ring,
+  .th-hub-ring-initial,
+  .th-signal-packet {
+    opacity: 0;
+  }
+
+  .th-hero-word-ink {
     animation: none;
     background-image: none;
     color: #111111;
