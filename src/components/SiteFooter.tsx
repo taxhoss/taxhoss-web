@@ -19,6 +19,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/mef-security-and-privacy"
+                  className="transition hover:text-ink"
+                >
+                  Security &amp; MeF Compliance
+                </Link>
+              </li>
             </ul>
           </div>
 

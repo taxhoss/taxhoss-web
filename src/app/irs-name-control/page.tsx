@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import { ReferenceLayout } from "@/components/ReferenceLayout";
+import { NameControlChecker } from "@/components/NameControlChecker";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "IRS 4-Character Business Name Control Rules (Form 7004 MeF)",
+  title:
+    "IRS Business Name Control Lookup & 4-Character Rules (Form 7004 MeF)",
   description:
-    "How to derive your IRS 4-character Business Name Control for Form 7004 e-filing: rules for 'The', ampersands (&), hyphens (-), punctuation, LLC suffixes, and CP 575 lookups.",
+    "Free client-side IRS 4-character Business Name Control lookup tool and exact Form 7004 derivation rules for 'The', ampersands (&), hyphens (-), punctuation, LLC suffixes, and CP 575 verification.",
   alternates: {
     canonical: "/irs-name-control",
   },
   openGraph: {
-    title: "IRS 4-Character Business Name Control Rules",
+    title: "IRS Business Name Control Lookup & 4-Character Rules",
     description:
-      "Exact IRS MeF Name Control derivation rules and examples to prevent R0000-900-01 rejections when e-filing Form 7004.",
+      "Instant 4-character IRS Name Control lookup and derivation rules to prevent R0000-900-01 rejections when e-filing Form 7004.",
     url: `${SITE_CONFIG.url}/irs-name-control`,
   },
 };
@@ -89,15 +91,39 @@ const FAQS = [
 ];
 
 export default function IrsNameControlPage() {
+  const webAppJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "TaxHoss IRS Business Name Control Lookup",
+    url: `${SITE_CONFIG.url}/irs-name-control`,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    description:
+      "Free client-side 4-character IRS Business Name Control lookup and Form 7004 MeF derivation tool.",
+  };
+
   return (
     <ReferenceLayout
       currentPath="/irs-name-control"
       eyebrow="IRS Name Control"
-      title="IRS 4-Character Business Name Control Rules"
-      summary="Every electronic IRS Form 7004 transmission must include a 1-to-4-character Business Name Control in the MeF XML header that matches the IRS database for your EIN. Getting this wrong is the #1 cause of Form 7004 e-file rejections."
+      title="IRS 4-Character Business Name Control Lookup & Rules"
+      summary="Every electronic IRS Form 7004 transmission must include a 1-to-4-character Business Name Control matching the IRS database for your EIN. Use the client-side lookup below to verify your Name Control and prevent R0000-900-01 rejections."
       lastUpdated="2026-12-10"
       faqs={FAQS}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
+      />
+
+      {/* Interactive Name Control Lookup */}
+      <NameControlChecker />
+
       {/* Core Rules */}
       <section>
         <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">

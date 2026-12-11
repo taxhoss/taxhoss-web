@@ -18,7 +18,8 @@
     },
     "homepage": "https://www.taxhoss.com",
     "llmsTxt": "https://www.taxhoss.com/llms.txt",
-    "openApi": "https://www.taxhoss.com/openapi.json"
+    "openApi": "https://www.taxhoss.com/openapi.json",
+    "securityAndCompliance": "https://www.taxhoss.com/mef-security-and-privacy"
   },
   "tools": [
     {

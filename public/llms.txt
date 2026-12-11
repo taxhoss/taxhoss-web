@@ -31,10 +31,12 @@ TaxHoss.com lets business owners, LLCs, partnerships, S-Corps, and C-Corps file 
 ## IRS Form 7004 & 4868 Reference Guides
 - [IRS Form 7004 Return Codes (09, 12, 25)](https://www.taxhoss.com/form-7004-codes): Lookup table for Form 7004 Part I codes and common LLC entity-type mistakes.
 - [Form 7004 Deadlines & 2027 Extension Calendar](https://www.taxhoss.com/form-7004-deadlines): Exact Tax Year 2026 due dates, fiscal-year rules, and IRC §7503 rollover guidance.
-- [IRS 4-Character Business Name Control Rules](https://www.taxhoss.com/irs-name-control): Exact IRS MeF Name Control derivation rules ('The', '&', '-', punctuation, CP 575 lookup) to prevent R0000-900-01 rejections.
+- [IRS 4-Character Business Name Control Lookup & Rules](https://www.taxhoss.com/irs-name-control): Free client-side 4-character Name Control lookup and derivation rules ('The', '&', '-', punctuation, CP 575 lookup) to prevent R0000-900-01 rejections.
 - [LLC Tax Extension: Form 7004 vs. Form 4868](https://www.taxhoss.com/form-7004-vs-4868): Single-Member LLC (Form 4868) vs. Multi-Member LLC, S-Corp, and C-Corp (Form 7004).
+- [AI Agent Guide: Calling TaxHoss for IRS Form 7004 Extensions](https://www.taxhoss.com/chatbot-form-7004-4868): Caller-facing MCP integration guide covering entity routing, validate_7004 JSON input constraints, checkout handoff, and safety guardrails.
 
 ## Legal & Privacy Guardrails
+- **Security & Compliance Spec**: [TaxHoss Security, Data Boundary & IRS MeF Compliance](https://www.taxhoss.com/mef-security-and-privacy) — exact AI chat vs. hosted checkout data boundaries, 30-min TTLs, IRS Pub. 4557 encryption, IRC §7216 consent, and IRS Pub. 3112 pre-launch status.
 - **Not a Paid Preparer**: Operates strictly as a self-file mechanical validation and transmission tool under IRC §7701(a)(36). Does not provide individualized tax or legal advice.
 - **No Taxpayer Signature Needed**: IRS Form 7004 does not require a taxpayer signature or Form 8879-PE.
 - **Data Privacy**: `validate_7004` is stateless and persists no PII. Filing data is encrypted in accordance with IRS Pub. 4557, IRC §7216 consent is captured before transmission, and taxpayer data is never used to train third-party LLMs.

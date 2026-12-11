@@ -43,10 +43,10 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
   },
   {
     href: "/irs-name-control",
-    shortTitle: "IRS Name Control Rules",
-    title: "IRS 4-Character Business Name Control Rules",
+    shortTitle: "IRS Name Control Lookup",
+    title: "IRS 4-Character Business Name Control Lookup & Rules",
     description:
-      "Exact IRS MeF derivation rules for the 4-character Business Name Control—handling 'The', '&', hyphens, punctuation, and CP 575 lookups.",
+      "Free client-side 4-character IRS Business Name Control lookup tool and derivation rules for 'The', '&', hyphens, punctuation, and CP 575 verification.",
     lastModified: "2026-12-10",
   },
   {
@@ -55,6 +55,14 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
     title: "LLC Tax Extension: Form 7004 vs. Form 4868",
     description:
       "Which IRS extension form your LLC or business needs—Single-Member LLC (Form 4868) vs. Multi-Member LLC, S-Corp, and C-Corp (Form 7004).",
+    lastModified: "2026-12-10",
+  },
+  {
+    href: "/chatbot-form-7004-4868",
+    shortTitle: "AI Agent Guide",
+    title: "AI Agent Guide: Calling TaxHoss for IRS Form 7004 Extensions",
+    description:
+      "Caller specification for ChatGPT, Claude, Cursor, and MCP agents: entity routing, validate_7004 JSON inputs, 3-tool MCP sequence, and safety guardrails.",
     lastModified: "2026-12-10",
   },
 ];
