@@ -144,8 +144,8 @@ export default function HomePage() {
               <figure className="mx-auto mt-3.5 flex max-w-[660px] flex-col items-center text-center">
                 <blockquote className="font-serif text-[17.5px] italic leading-[1.55] text-ink/85 sm:text-[18.5px]">
                   &ldquo;If your AI already helped you pull the numbers
-                  together, don&apos;t re-type them into bloated tax software
-                  just to hit send. Send it with TaxHoss.&rdquo;
+                  together, don&apos;t re-type them into bloated, overpriced tax
+                  software. Send it with TaxHoss instead.&rdquo;
                 </blockquote>
                 <figcaption className="mt-3 flex items-center gap-2.5 text-[13.5px]">
                   <Image
