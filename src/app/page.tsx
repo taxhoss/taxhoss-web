@@ -141,19 +141,31 @@ export default function HomePage() {
               <h2 className="font-serif text-[clamp(26px,3.6vw,40px)] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:whitespace-nowrap">
                 AI prepares. You review. TaxHoss transmits.
               </h2>
-              <figure className="mx-auto mt-3.5 max-w-[660px] text-center">
+              <figure className="mx-auto mt-3.5 flex max-w-[660px] flex-col items-center text-center">
                 <blockquote className="font-serif text-[17.5px] italic leading-[1.55] text-ink/85 sm:text-[18.5px]">
                   &ldquo;If your AI already helped you pull the numbers
                   together, don&apos;t re-type them into bloated tax software
                   just to hit send. Send it with TaxHoss.&rdquo;
                 </blockquote>
-                <figcaption className="mt-2 text-[13px] text-muted">
-                  &mdash;{" "}
+                <figcaption className="mt-3 flex items-center gap-2.5 text-[13.5px]">
+                  <Image
+                    src="/images/james-speroni.jpg"
+                    alt={SITE_CONFIG.reviewer.displayTitle}
+                    width={32}
+                    height={32}
+                    className="h-8 w-8 shrink-0 rounded-full object-cover object-top ring-1 ring-line"
+                  />
                   <Link
                     href="/about"
-                    className="font-medium text-ink/80 transition hover:text-accent"
+                    className="group inline-flex items-center gap-1.5 transition"
                   >
-                    {SITE_CONFIG.reviewer.displayTitle}
+                    <span className="font-medium text-ink group-hover:text-accent">
+                      {SITE_CONFIG.reviewer.displayTitle}
+                    </span>
+                    <span aria-hidden="true" className="text-line">
+                      &middot;
+                    </span>
+                    <span className="text-muted">Founder</span>
                   </Link>
                 </figcaption>
               </figure>
