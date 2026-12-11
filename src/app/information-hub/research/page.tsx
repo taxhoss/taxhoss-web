@@ -6,79 +6,61 @@ import { ReviewerBanner } from "@/components/ReviewerBanner";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Tax Research & IRS Extension Studies",
+  title: "IRS Tax Extension Research, Statistics & Guides",
   description:
-    "CPA-reviewed IRS tax extension research: multi-year IRS SOI Pub. 6186 statistics, 50-state Form 7004 conformity study, MeF rejection analysis, and 2027 cost benchmarks.",
+    "CPA-reviewed IRS tax extension research: Form 7004 & 4868 filing statistics, 2027 e-file cost comparison, 50-state conformity rules, and MeF rejection fixes.",
   alternates: {
     canonical: "/information-hub/research",
   },
   openGraph: {
-    title: "Tax Research & IRS Extension Studies | TaxHoss",
+    title: "IRS Tax Extension Research, Statistics & Guides | TaxHoss",
     description:
-      "Primary-source IRS extension filing statistics, 50-state business conformity research, MeF rejection studies, and 2027 provider pricing benchmarks.",
+      "Primary-source IRS Form 7004 & Form 4868 statistics, 2027 e-file cost comparisons, 50-state business extension conformity, and IRS rejection code studies.",
     url: `${SITE_CONFIG.url}/information-hub/research`,
   },
 };
 
-const RESEARCH_HIGHLIGHTS = [
-  {
-    metric: "30.36M",
-    label: "Combined Form 7004 & 4868 filings in CY 2024",
-    source: "IRS SOI Pub. 6186",
-  },
-  {
-    metric: "10.27M",
-    label: "Form 7004 business extensions in CY 2024 (88.5% e-filed)",
-    source: "IRS SOI Pub. 6186",
-  },
-  {
-    metric: "51",
-    label: "Jurisdictions mapped in our 50-State + DC Conformity Study",
-    source: "State DOR Rules",
-  },
-];
-
 const RESEARCH_STUDIES = [
   {
-    category: "Flagship Forecast & Dataset",
-    title: "2026–2027 U.S. Tax Extension Forecast & IRS Filing Statistics",
+    title:
+      "How Many People File IRS Tax Extensions? (2026–2027 Forecast & Statistics)",
     summary:
-      "32.29M projected extensions (11.04M Form 7004 + 21.25M Form 4868), IRS Pub. 6186 & 6187-A actuals, U.S. Census Bureau BFS business formations, and downloadable CSV/JSON dataset.",
+      "Official IRS Form 7004 and Form 4868 filing statistics, e-file adoption rates, and 2026–2027 volume forecasts using IRS Pub. 6186, Pub. 6187-A, and U.S. Census business formation data.",
     href: "/irs-extension-statistics",
   },
   {
-    category: "Pricing & Market Benchmarks",
-    title: "2027 Form 7004 & 4868 Cost Comparison + IRS Filing Statistics",
+    title:
+      "Cheapest Way to E-File Form 7004 & Form 4868 (2027 Cost Comparison)",
     summary:
-      "Multi-year IRS Publication 6186 filing volume tables (CY 2022–2025) paired with a transparent 8-provider standalone extension cost matrix.",
+      "Side-by-side 2027 pricing comparison of Form 7004 and Form 4868 e-file providers—comparing flat-fee transmitters, tax software suites, and CPA fees with no subscriptions.",
     href: "/form-7004-cost-comparison",
   },
   {
-    category: "50-State Conformity Study",
-    title: "50-State Business Tax Extension Conformity Guide (Form 7004)",
+    title:
+      "Does Federal Form 7004 Extend State Business Taxes? (50-State Guide)",
     summary:
-      "Searchable 50-state + DC conformity matrix mapping automatic federal Form 7004 acceptance, separate state forms, and CA, NY, TX, NJ, FL, and DE franchise tax traps.",
+      "Searchable 50-state and DC business tax extension guide showing which states automatically honor federal Form 7004 and which require separate forms or franchise tax payments (CA, NY, TX, NJ, FL, DE).",
     href: "/state-business-tax-extensions",
   },
   {
-    category: "IRS MeF Error Analysis",
-    title: "IRS Form 7004 MeF Rejection Codes & 5-Day Perfection Period",
+    title:
+      "How to Fix Rejected IRS Form 7004 E-Files (Rejection Codes & 5-Day Rule)",
     summary:
-      "Deterministic lookup table of top MeF rejection codes (R0000-900-01, R0000-194, F7004-905-01, R0000-500-01), JSON recovery payloads, and IRS Pub. 4163 perfection rules.",
+      "Complete lookup of IRS Form 7004 MeF rejection codes (R0000-900-01, R0000-194, F7004-905-01), CP 575 Name Control fixes, and the IRS 5-calendar-day perfection window.",
     href: "/form-7004-rejection-codes",
   },
   {
-    category: "International Compliance Study",
-    title: "Foreign-Owned Single-Member LLC Extensions (Form 5472 + 1120)",
+    title:
+      "Foreign-Owned Single-Member LLC Tax Extension (Form 7004 & Form 5472)",
     summary:
-      "Treas. Reg. §1.6038A-1 & §301.7701-2(c)(2)(vi) analysis explaining why Form 7004 Code 12 is mandatory by April 15 to avoid the $25,000 Form 5472 penalty.",
+      "Why foreign-owned U.S. LLCs must file Form 7004 Code 12 by April 15—never Form 4868—to extend Form 5472 and pro forma Form 1120 and avoid the $25,000 IRS penalty.",
     href: "/foreign-owned-llc-form-7004-5472",
   },
   {
-    category: "Penalty & Individual Extension Study",
-    title: "IRS Form 4868 Guide & IRC §6651 / §6698 / §6699 Penalty Math",
+    title:
+      "IRS Form 4868 Filing Guide & Late-Filing Penalty Math (IRC §6651)",
     summary:
-      "Schedule C & domestic SMLLC extension rules, IRS Direct Pay auto-extension payment mechanics, and inflation-adjusted per-owner monthly penalties ($235–$260).",
+      "How individuals, Schedule C sole proprietors, and domestic Single-Member LLCs file Form 4868 by April 15, pay via IRS Direct Pay, and avoid 5% monthly failure-to-file penalties.",
     href: "/form-4868",
   },
 ];
@@ -109,11 +91,38 @@ export default function ResearchHubPage() {
     ],
   };
 
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "IRS Tax Extension Research & Filing Data",
+    description:
+      "CPA-reviewed IRS tax extension statistics, 2027 e-file cost comparisons, 50-state conformity rules, and MeF rejection code studies.",
+    url: `${SITE_CONFIG.url}/information-hub/research`,
+    reviewedBy: {
+      "@type": "Person",
+      name: SITE_CONFIG.reviewer.name,
+      jobTitle: `${SITE_CONFIG.reviewer.credential} (${SITE_CONFIG.reviewer.displayCredential})`,
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: RESEARCH_STUDIES.map((study, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: study.title,
+        url: `${SITE_CONFIG.url}${study.href}`,
+      })),
+    },
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
       <SiteHeader />
@@ -121,30 +130,10 @@ export default function ResearchHubPage() {
       <main className="mx-auto w-full max-w-[760px] flex-1 px-6 py-14 sm:py-20">
         <header className="mb-10 text-center sm:mb-12">
           <h1 className="font-serif text-balance text-[clamp(34px,4.8vw,50px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
-            Tax Research &amp; IRS Filing Studies
+            IRS Tax Extension Research &amp; Filing Data
           </h1>
           <ReviewerBanner />
         </header>
-
-        {/* Key Primary-Source Metrics */}
-        <section className="mb-10 grid gap-3.5 sm:grid-cols-3">
-          {RESEARCH_HIGHLIGHTS.map((item) => (
-            <div
-              key={item.label}
-              className="rounded-[12px] border border-line bg-card p-4 shadow-[0_1px_2px_rgba(20,20,19,0.03)]"
-            >
-              <p className="font-serif text-[28px] font-medium leading-none tracking-[-0.02em] text-ink">
-                {item.metric}
-              </p>
-              <p className="mt-2 text-[13px] leading-[1.45] text-muted">
-                {item.label}
-              </p>
-              <p className="mt-2 font-mono text-[11px] text-accent">
-                {item.source}
-              </p>
-            </div>
-          ))}
-        </section>
 
         {/* Published Research Studies */}
         <ul className="divide-y divide-line rounded-[14px] border border-line bg-card px-5 py-2 shadow-[0_1px_3px_rgba(20,20,19,0.04)] sm:px-6">
@@ -155,14 +144,9 @@ export default function ResearchHubPage() {
                 className="group block py-5 transition"
               >
                 <div className="flex items-baseline justify-between gap-4">
-                  <div>
-                    <span className="block text-[12px] font-medium text-accent">
-                      {study.category}
-                    </span>
-                    <span className="mt-1 block text-[17px] font-medium text-ink group-hover:text-accent">
-                      {study.title}
-                    </span>
-                  </div>
+                  <h2 className="text-[17px] font-medium leading-[1.4] text-ink group-hover:text-accent">
+                    {study.title}
+                  </h2>
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 16 16"
