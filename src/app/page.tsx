@@ -238,8 +238,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Stacked Editorial Product Pillars (Sphere Hairline Architecture) */}
-        <section id="how-it-works" className="border-t border-borderGrey bg-white py-20 lg:py-28">
+        {/* Clean 3-Step Editorial Overview (No redundant static mockups) */}
+        <section id="how-it-works" className="border-t border-borderGrey bg-white py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <div className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-inkMuted">
@@ -250,129 +250,49 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="mt-14 divide-y divide-borderGrey border-t border-borderGrey">
-              {/* Pillar 01 */}
-              <div className="grid gap-8 py-12 lg:grid-cols-12 lg:items-center">
-                <div className="lg:col-span-5">
-                  <p className="font-mono text-xs uppercase tracking-wider text-inkMuted">
-                    01 · Real-Time Validation
-                  </p>
-                  <h3 className="mt-3 font-serif text-3xl font-light text-night">
-                    Ask your AI assistant to file
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-inkMuted">
-                    ChatGPT, Claude, Antigravity, or Cursor calls our public zero-auth
-                    Remote MCP tool <code className="font-mono text-xs text-night">validate_7004</code>{" "}
-                    to verify your EIN, 4-character IRS Name Control, mailing address, and
-                    IRS Form Code—without persisting any PII.
-                  </p>
-                </div>
-                <div className="lg:col-span-7">
-                  <div className="rounded-md bg-forest p-6 text-white sm:p-8">
-                    <div className="rounded-md border border-white/15 bg-black/35 p-5 font-mono text-xs leading-relaxed">
-                      <p className="text-volt">POST https://mcp.taxhoss.com/mcp → validate_7004</p>
-                      <p className="mt-3 text-white/80">
-                        &#123; &quot;entity_name&quot;: &quot;Acme Ventures LLC&quot;, &quot;ein&quot;: &quot;12-3456789&quot;, &quot;form_code&quot;: &quot;09&quot; &#125;
-                      </p>
-                      <p className="mt-3 border-t border-white/10 pt-3 text-volt">
-                        ✓ Validated · Name Control: ACME · Calendar Year 2026 · Zero PII persisted
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Pillar 02 */}
-              <div className="grid gap-8 py-12 lg:grid-cols-12 lg:items-center">
-                <div className="lg:col-span-5">
-                  <p className="font-mono text-xs uppercase tracking-wider text-inkMuted">
-                    02 · Mobile Review &amp; Consent
-                  </p>
-                  <h3 className="mt-3 font-serif text-3xl font-light text-night">
-                    Review filled Form 7004 &amp; tap Apple Pay
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-inkMuted">
-                    Open the ephemeral one-time URL on your phone, inspect the filled IRS
-                    Form 7004 PDF preview, confirm IRC §7216 self-file consent, and check
-                    out for {SITE_CONFIG.priceDisplay} flat via Apple Pay or Stripe.
-                  </p>
-                </div>
-                <div className="lg:col-span-7">
-                  <div className="rounded-md border border-borderGrey bg-stone20 p-6 sm:p-8">
-                    <div className="rounded-md border border-borderGrey bg-white p-5 shadow-sm">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-borderGrey pb-4">
-                        <div>
-                          <p className="font-mono text-[11px] uppercase tracking-wider text-inkMuted">
-                            Form 7004 Draft · Expires in 29m
-                          </p>
-                          <p className="mt-1 font-medium text-night">
-                            Acme Ventures LLC · Form 1065 (Code 09)
-                          </p>
-                        </div>
-                        <span className="rounded-full bg-night px-4 py-2 text-xs font-medium text-white">
-                          Pay {SITE_CONFIG.priceDisplay}.00 · Apple Pay
-                        </span>
-                      </div>
-                      <div className="mt-4 grid gap-3 text-xs text-inkMuted sm:grid-cols-3">
-                        <div>
-                          <span className="block font-mono text-[10px] uppercase">EIN</span>
-                          <span className="font-mono text-night">12-3456789</span>
-                        </div>
-                        <div>
-                          <span className="block font-mono text-[10px] uppercase">Balance Due</span>
-                          <span className="font-mono text-night">$0.00 (V1)</span>
-                        </div>
-                        <div>
-                          <span className="block font-mono text-[10px] uppercase">Consent</span>
-                          <span className="text-night">IRC §7216 Self-File</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Pillar 03 */}
-              <div className="grid gap-8 py-12 lg:grid-cols-12 lg:items-center">
-                <div className="lg:col-span-5">
-                  <p className="font-mono text-xs uppercase tracking-wider text-inkMuted">
-                    03 · Direct IRS Transmission
-                  </p>
-                  <h3 className="mt-3 font-serif text-3xl font-light text-night">
-                    Direct IRS MeF A2A acceptance
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-inkMuted">
-                    We generate XSD-validated Form 7004 XML, transmit directly to IRS
-                    Modernized e-File (MeF) A2A with no reseller middleman, email your
-                    official IRS Accepted PDF receipt, and expose{" "}
-                    <code className="font-mono text-xs text-night">check_status</code> back
-                    to your assistant.
-                  </p>
-                </div>
-                <div className="lg:col-span-7">
-                  <div className="rounded-md bg-midnight p-6 text-white sm:p-8">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
-                      <span className="font-mono text-xs text-white/70">
-                        IRS MeF A2A · Submission Status
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {[
+                {
+                  step: "01",
+                  eyebrow: "Real-Time MCP Validation",
+                  title: "Ask your AI assistant",
+                  body: "Say “file my LLC’s extension” in ChatGPT, Claude, Cursor, or Antigravity. Your assistant calls our zero-auth validate_7004 tool to verify EIN, IRS Name Control, address, and Form Code without storing PII.",
+                },
+                {
+                  step: "02",
+                  eyebrow: "Mobile Review & §7216 Consent",
+                  title: "Preview & tap Apple Pay",
+                  body: `Open the one-time mobile checkout link, review the filled IRS Form 7004 preview, confirm IRC §7216 self-file consent, and pay ${SITE_CONFIG.priceDisplay} flat via Apple Pay or Stripe—no account or signature needed.`,
+                },
+                {
+                  step: "03",
+                  eyebrow: "Direct IRS MeF A2A",
+                  title: "Get your IRS Accepted PDF",
+                  body: "We generate XSD-validated Form 7004 XML, transmit directly to IRS MeF with no third-party reseller markup, email your official IRS Accepted PDF confirmation, and expose check_status back to your assistant.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className="flex flex-col justify-between rounded-md border border-borderGrey bg-stone20 p-6 sm:p-7"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-medium text-forest">
+                        STEP {item.step}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-volt/15 px-3 py-1 font-mono text-xs text-volt">
-                        <span className="h-1.5 w-1.5 rounded-full bg-volt" />
-                        IRS ACCEPTED
+                      <span className="font-mono text-[11px] text-inkMuted">
+                        {item.eyebrow}
                       </span>
                     </div>
-                    <div className="mt-4 grid gap-4 font-mono text-xs sm:grid-cols-2">
-                      <div>
-                        <p className="text-white/45">SUBMISSION ID</p>
-                        <p className="mt-1 text-white/90">12345620260740000001</p>
-                      </div>
-                      <div>
-                        <p className="text-white/45">NEW FILING DEADLINE</p>
-                        <p className="mt-1 text-white/90">September 15, 2026</p>
-                      </div>
-                    </div>
+                    <h3 className="mt-4 font-serif text-2xl font-normal text-night">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-inkMuted">
+                      {item.body}
+                    </p>
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
