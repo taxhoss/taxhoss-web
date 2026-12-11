@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeroTransmissionBox } from "@/components/HeroTransmissionBox";
+import { HeroRotatingHeadline } from "@/components/HeroRotatingHeadline";
 import { TransmissionFlowDiagram } from "@/components/TransmissionFlowDiagram";
 import { ReviewerBanner } from "@/components/ReviewerBanner";
 import {
@@ -17,11 +18,6 @@ export const metadata: Metadata = {
     canonical: "/",
   },
 };
-
-const HERO_LINES = [
-  ["Tax", "Transmission"],
-  ["Hub", "for", "AI", "Agents"],
-];
 
 const TRUST_GUARANTEES = [
   {
@@ -51,8 +47,6 @@ const INTEROP_METHODS = [
 ];
 
 export default function HomePage() {
-  let wordIndex = 0;
-
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
       <SiteHeader animateEntrance />
@@ -71,35 +65,7 @@ export default function HomePage() {
 
           <div className="relative z-10 flex flex-col items-center">
             <HeroTransmissionBox>
-              <h1 className="font-serif text-center text-[clamp(36px,5.8vw,66px)] font-medium leading-[1.06] tracking-[-0.025em] text-ink">
-                {HERO_LINES.map((line, lineIdx) => (
-                  <span key={lineIdx} className="block">
-                    {line.map((word, idx) => {
-                      const currentIndex = wordIndex++;
-                      return (
-                        <span key={`${word}-${currentIndex}`}>
-                          <span
-                            className="th-hero-word inline-block"
-                            style={{
-                              animationDelay: `${160 + currentIndex * 85}ms`,
-                            }}
-                          >
-                            <span
-                              className="th-hero-word-ink inline-block"
-                              style={{
-                                animationDelay: `${900 + currentIndex * 110}ms`,
-                              }}
-                            >
-                              {word}
-                            </span>
-                          </span>
-                          {idx < line.length - 1 ? " " : null}
-                        </span>
-                      );
-                    })}
-                  </span>
-                ))}
-              </h1>
+              <HeroRotatingHeadline />
             </HeroTransmissionBox>
 
             <figure
