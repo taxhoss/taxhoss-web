@@ -128,10 +128,10 @@ export default function AboutPage() {
               TaxHoss is here to fix that.
             </p>
             <p>
-              No one wants to do taxes (except for me). They should be easy,
-              cheap, and quick. I want to offer everyone&apos;s AI Agent the
-              fastest and cheapest service to file certain tax forms &mdash;
-              without overselling additional nonsense.
+              No one wants to do taxes (except for me). Filing should be
+              compliant, timely, and affordable. I want to offer you and your AI
+              Agent the best service to file certain tax forms &mdash; without
+              overselling additional nonsense.
             </p>
             <p>
               This{" "}

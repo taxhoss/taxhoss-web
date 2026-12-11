@@ -36,13 +36,13 @@ const DROPDOWN_MENUS: Record<PrimaryNavSectionSlug, DropdownItem[]> = {
       description: "Coming soon",
       placeholder: true,
     },
+    {
+      label: "Research",
+      description: "IRS statistics, forecasts & 50-state studies",
+      href: "/information-hub/research",
+    },
   ],
   other: [
-    {
-      label: "Upload Form 7004 (PDF / JSON)",
-      description: "Ingest AI-prepared filing & preview IRC §7216 review",
-      href: "/7004",
-    },
     {
       label: "All Tools, Guides & Specs",
       description: "Complete directory of TaxHoss pages",
@@ -156,6 +156,7 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
               (slug === "information-hub" &&
                 (pathname === "/information-hub" ||
                   pathname.startsWith("/information-hub/") ||
+                  pathname === "/irs-extension-statistics" ||
                   activeGuide?.section === "information-hub")) ||
               (slug === "other" &&
                 (pathname === "/other" ||
@@ -171,6 +172,8 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
 
             const isOpen = openMenu === slug;
 
+            const isMenuOnly = slug === "information-hub";
+
             return (
               <div
                 key={section.slug}
@@ -182,28 +185,21 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
                 }
               >
                 <div className="inline-flex items-center">
-                  <Link
-                    href={section.href}
-                    onClick={() => setOpenMenu(null)}
-                    className={`py-1.5 transition ${
-                      isActive || isOpen
-                        ? "font-medium text-ink"
-                        : "text-muted hover:text-ink"
-                    }`}
-                  >
-                    {section.label}
-                  </Link>
-                  {hasDropdown ? (
+                  {isMenuOnly ? (
                     <button
                       type="button"
-                      aria-label={`Toggle ${section.label} menu`}
                       aria-expanded={isOpen}
                       aria-haspopup="menu"
                       onClick={() =>
                         setOpenMenu((prev) => (prev === slug ? null : slug))
                       }
-                      className="inline-flex items-center p-1 text-muted transition hover:text-ink"
+                      className={`inline-flex items-center gap-1 py-1.5 transition ${
+                        isActive || isOpen
+                          ? "font-medium text-ink"
+                          : "text-muted hover:text-ink"
+                      }`}
                     >
+                      <span>{section.label}</span>
                       <svg
                         aria-hidden="true"
                         viewBox="0 0 12 12"
@@ -219,7 +215,48 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
                         <path d="M3 4.5L6 7.5L9 4.5" />
                       </svg>
                     </button>
-                  ) : null}
+                  ) : (
+                    <>
+                      <Link
+                        href={section.href}
+                        onClick={() => setOpenMenu(null)}
+                        className={`py-1.5 transition ${
+                          isActive || isOpen
+                            ? "font-medium text-ink"
+                            : "text-muted hover:text-ink"
+                        }`}
+                      >
+                        {section.label}
+                      </Link>
+                      {hasDropdown ? (
+                        <button
+                          type="button"
+                          aria-label={`Toggle ${section.label} menu`}
+                          aria-expanded={isOpen}
+                          aria-haspopup="menu"
+                          onClick={() =>
+                            setOpenMenu((prev) => (prev === slug ? null : slug))
+                          }
+                          className="inline-flex items-center p-1 text-muted transition hover:text-ink"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 12 12"
+                            className={`h-3 w-3 transition-transform duration-200 ${
+                              isOpen ? "rotate-180 text-ink" : "text-muted"
+                            }`}
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M3 4.5L6 7.5L9 4.5" />
+                          </svg>
+                        </button>
+                      ) : null}
+                    </>
+                  )}
                 </div>
 
                 {hasDropdown ? (

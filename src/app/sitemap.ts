@@ -32,6 +32,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/information-hub/research`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/irs-extension-statistics`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/ai`,
       lastModified: LAST_UPDATED,
       changeFrequency: "weekly",
@@ -76,8 +88,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...REFERENCE_GUIDES.map((guide) => ({
       url: `${baseUrl}${guide.href}`,
       lastModified: new Date(guide.lastModified),
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
+      changeFrequency:
+        guide.href === "/irs-extension-statistics"
+          ? ("weekly" as const)
+          : ("monthly" as const),
+      priority: guide.href === "/irs-extension-statistics" ? 0.95 : 0.9,
     })),
   ];
 }

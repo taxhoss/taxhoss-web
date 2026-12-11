@@ -41,7 +41,7 @@ TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents
 ## Site Sections
 - [Forms](https://www.taxhoss.com/forms): Supported IRS business forms (Form 1065, Form 1120-S, Form 1120).
 - [How it Works](https://www.taxhoss.com/how-it-works): 5-step *"AI prepares. TaxHoss transmits."* workflow.
-- [Information Hub](https://www.taxhoss.com/information-hub): CPA-reviewed IRS filing references (reviewed by James Speroni, CPA, VA License #51700), starting with [Information Hub — Extensions](https://www.taxhoss.com/information-hub/extensions) (20 topics).
+- [Information Hub](https://www.taxhoss.com/information-hub): CPA-reviewed IRS filing references (reviewed by James Speroni, CPA, VA License #51700), starting with [Extensions](https://www.taxhoss.com/information-hub/extensions) (20 topics) and [Research](https://www.taxhoss.com/information-hub/research) (IRS statistics & 50-state studies).
 - [Other](https://www.taxhoss.com/other): Directory of tools, [FAQ](https://www.taxhoss.com/faq), [Developers](https://www.taxhoss.com/developers), and [AI discovery](https://www.taxhoss.com/ai).
 
 ## IRS Form 7004 & 4868 Reference Guides
@@ -50,6 +50,7 @@ TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents
 - [50-State Business Tax Extension Conformity Guide](https://www.taxhoss.com/state-business-tax-extensions): Searchable 50-state + DC Form 7004 conformity table highlighting CA, NY, TX Franchise Tax Form 05-164, NJ, FL, and DE traps.
 - [Foreign-Owned Single-Member LLC Extension Guide (Form 5472 + 1120)](https://www.taxhoss.com/foreign-owned-llc-form-7004-5472): Why Form 7004 Code 12 is mandatory by April 15 under Treas. Reg. §1.6038A-1 to avoid the $25,000 penalty (Not Supported in TaxHoss V1).
 - [IRS Form 4868 Complete Guide](https://www.taxhoss.com/form-4868): Individuals, Schedule C, domestic SMLLCs, IRS Direct Pay auto-extension payment rule, IRC §6651 & §6698/§6699 penalty math, and planned $5 flat filing.
+- [2026–2027 U.S. Tax Extension Forecast & IRS Filing Statistics](https://www.taxhoss.com/irs-extension-statistics): Original CPA-reviewed federal research dataset (IRS Pub. 6186 & 6187-A projections: 32.29M CY 2027 extensions = 11.04M Form 7004 + 21.25M Form 4868; Census BFS 5.76M Jan–Nov 2026 business applications) with downloadable CSV and raw JSON (`/data/irs-extension-forecast.json`).
 - [2027 Form 7004 & 4868 Cost Comparison + IRS Filing Statistics](https://www.taxhoss.com/form-7004-cost-comparison): Provider pricing matrix ($9 / $5 TaxHoss vs. incumbents) and multi-year IRS Pub. 6186 filing data (30.36M combined CY 2024 extensions).
 - [Free IRS Form 7004 Pre-Flight Checker](https://www.taxhoss.com/form-7004-checker): 100% client-side Form 7004 MeF schema validator checking EIN prefixes, 4-character Name Control, street/city character limits, Single-Member LLC traps, and IRC §7503 due dates.
 - [IRS Form 7004 Return Codes (09, 12, 25)](https://www.taxhoss.com/form-7004-codes): Lookup table for Form 7004 Part I codes and common LLC entity-type mistakes.

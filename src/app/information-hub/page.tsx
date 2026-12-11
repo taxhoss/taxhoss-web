@@ -242,6 +242,53 @@ export default function InformationHubPage() {
               </div>
             </div>
           </li>
+
+          <li>
+            <Link
+              href="/information-hub/research"
+              className="group flex items-center justify-between gap-4 py-5 transition"
+            >
+              <div className="flex items-center gap-4">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-accent/25 bg-accent/10 text-accent transition-transform duration-150 group-hover:scale-[1.03]"
+                >
+                  <svg
+                    viewBox="0 0 20 20"
+                    className="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M4 15.5V9.5M10 15.5V4.5M16 15.5V7.5" />
+                  </svg>
+                </span>
+                <div>
+                  <span className="block text-[17px] font-medium text-ink group-hover:text-accent">
+                    Research
+                  </span>
+                  <span className="mt-0.5 block text-[14.5px] text-muted">
+                    IRS Pub. 6186 statistics, 50-state conformity &amp; deep-dive
+                    studies
+                  </span>
+                </div>
+              </div>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                className="h-4 w-4 shrink-0 text-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" />
+              </svg>
+            </Link>
+          </li>
         </ul>
 
         <section className="mt-10">

@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "2026–2027 U.S. Tax Extension Forecast & IRS Filing Statistics",
+  "publisher": "TaxHoss.com",
+  "canonicalUrl": "https://www.taxhoss.com/irs-extension-statistics",
+  "datasetUrl": "https://www.taxhoss.com/data/irs-extension-forecast.json",
+  "reviewedBy": {
+    "name": "James Speroni",
+    "credential": "CPA",
+    "license": "Virginia CPA License #51700"
+  },
+  "lastUpdated": "2026-12-11",
+  "nextScheduledUpdate": "2027-01-15",
+  "updateCadence": "Monthly (Census BFS) · Weekly Feb–Apr (IRS Filing Season Stats)",
+  "complianceNotice": "Pre-launch research publication by TaxHoss.com (pending IRS MeF certification; not yet an Authorized IRS e-file Provider). Official IRS and U.S. Census Bureau figures are explicitly separated from TaxHoss CPA-modeled estimates.",
+  "headlineMetrics": {
+    "cy2027TotalExtensionsBase": 32285100,
+    "cy2026TotalExtensionsBase": 31402700,
+    "cy2027Form7004Low": 10363700,
+    "cy2027Form7004Base": 11036000,
+    "cy2027Form7004High": 11701200,
+    "cy2027Form7004EfileSharePct": 91.5,
+    "cy2027Form4868Base": 21249100,
+    "cy2027Form4868EfileSharePct": 92.8,
+    "censusBfs2026YtdApplications": 5763799,
+    "censusBfs2026YtdPeriod": "Jan–Nov 2026 (11 months, NSA)",
+    "censusBfs2025AnnualApplications": 5696742
+  },
+  "forecastByFormCy2027": [
+    {
+      "id": "form-1065",
+      "form": "Form 1065 (Code 09)",
+      "entity": "Partnerships & Multi-Member LLCs",
+      "projectedReturnsCy2026": 5203300,
+      "projectedReturnsCy2027": 5287600,
+      "returnsSourceType": "Official IRS Projection (Pub. 6186)",
+      "modeledExtensionRatePct": 74.0,
+      "extensionRateRange": "70.0% – 78.0%",
+      "lowForecast": 3701300,
+      "baseForecast": 3912800,
+      "highForecast": 4124300,
+      "forecastSourceType": "CPA-Modeled Sub-Breakdown",
+      "primaryDeadlineTy2026": "Mon, Mar 15, 2027"
+    },
+    {
+      "id": "form-1120-s",
+      "form": "Form 1120-S (Code 25)",
+      "entity": "S Corporations & LLCs Electing S-Corp",
+      "projectedReturnsCy2026": 6065600,
+      "projectedReturnsCy2027": 6121600,
+      "returnsSourceType": "Official IRS Projection (Pub. 6186)",
+      "modeledExtensionRatePct": 66.0,
+      "extensionRateRange": "62.0% – 70.0%",
+      "lowForecast": 3795400,
+      "baseForecast": 4040300,
+      "highForecast": 4285100,
+      "forecastSourceType": "CPA-Modeled Sub-Breakdown",
+      "primaryDeadlineTy2026": "Mon, Mar 15, 2027"
+    },
+    {
+      "id": "form-1120",
+      "form": "Form 1120 (Code 12)",
+      "entity": "C Corporations & Foreign-Owned SMLLCs (5472)",
+      "projectedReturnsCy2026": 1778200,
+      "projectedReturnsCy2027": 1763000,
+      "returnsSourceType": "Official IRS Projection (Pub. 6186)",
+      "modeledExtensionRatePct": 64.0,
+      "extensionRateRange": "60.0% – 68.0%",
+      "lowForecast": 1057800,
+      "baseForecast": 1128300,
+      "highForecast": 1198800,
+      "forecastSourceType": "CPA-Modeled Sub-Breakdown",
+      "primaryDeadlineTy2026": "Thu, Apr 15, 2027"
+    },
+    {
+      "id": "other-7004",
+      "form": "Other Form 7004 Returns",
+      "entity": "Form 1041 Trusts/Estates (Code 05), 1120-F/H/RIC/C",
+      "projectedReturnsCy2026": 3555000,
+      "projectedReturnsCy2027": 3547400,
+      "returnsSourceType": "Official IRS Projection (Pub. 6186)",
+      "modeledExtensionRatePct": 55.1,
+      "extensionRateRange": "51.0% – 59.0%",
+      "lowForecast": 1809200,
+      "baseForecast": 1954600,
+      "highForecast": 2093000,
+      "forecastSourceType": "CPA-Modeled Sub-Breakdown",
+      "primaryDeadlineTy2026": "Thu, Apr 15, 2027"
+    },
+    {
+      "id": "total-7004",
+      "form": "Total Business Form 7004",
+      "entity": "All Form 7004-Eligible Business & Fiduciary Entities",
+      "projectedReturnsCy2026": 16602100,
+      "projectedReturnsCy2027": 16719600,
+      "returnsSourceType": "Official IRS Projection (Pub. 6186)",
+      "modeledExtensionRatePct": 66.0,
+      "extensionRateRange": "62.0% – 70.0%",
+      "lowForecast": 10363700,
+      "baseForecast": 11036000,
+      "highForecast": 11701200,
+      "forecastSourceType": "Base = Official IRS Pub. 6186; Low/High = Modeled",
+      "primaryDeadlineTy2026": "Mar 15 / Apr 15, 2027",
+      "isSubtotal": true
+    },
+    {
+      "id": "form-4868",
+      "form": "Form 4868 (Individuals)",
+      "entity": "Form 1040 Series, Schedule C & Domestic SMLLCs",
+      "projectedReturnsCy2026": 163665000,
+      "projectedReturnsCy2027": 164526000,
+      "returnsSourceType": "Official IRS Projection (Pub. 6186 & 6187-A)",
+      "modeledExtensionRatePct": 12.9,
+      "extensionRateRange": "12.3% – 13.6%",
+      "lowForecast": 20236700,
+      "baseForecast": 21249100,
+      "highForecast": 22375500,
+      "forecastSourceType": "Base = Official IRS Pub. 6186; Low/High = Modeled",
+      "primaryDeadlineTy2026": "Thu, Apr 15, 2027"
+    },
+    {
+      "id": "combined-total",
+      "form": "Combined Federal Extensions",
+      "entity": "Form 7004 + Form 4868 (Excl. Form 8868 Nonprofits)",
+      "projectedReturnsCy2026": 180267100,
+      "projectedReturnsCy2027": 181245600,
+      "returnsSourceType": "Official IRS Projection (Pub. 6186)",
+      "modeledExtensionRatePct": 17.8,
+      "extensionRateRange": "16.9% – 18.8%",
+      "lowForecast": 30600400,
+      "baseForecast": 32285100,
+      "highForecast": 34076700,
+      "forecastSourceType": "Base = Official IRS Pub. 6186; Low/High = Modeled",
+      "primaryDeadlineTy2026": "Mar 15 & Apr 15, 2027",
+      "isTotal": true
+    }
+  ],
+  "historicalTrends": [
+    {
+      "calendarYear": 2022,
+      "status": "Official Actual",
+      "individualReturns": 164241000,
+      "partnershipReturns": 4886000,
+      "corporationReturns": 7912000,
+      "form7004Total": 9759864,
+      "form7004EfilePct": 86.2,
+      "form4868Total": 19371584,
+      "form4868EfilePct": 86.7,
+      "combinedExtensions": 29131448
+    },
+    {
+      "calendarYear": 2023,
+      "status": "Official Actual",
+      "individualReturns": 160237000,
+      "partnershipReturns": 4948000,
+      "corporationReturns": 8347000,
+      "form7004Total": 9800257,
+      "form7004EfilePct": 87.6,
+      "form4868Total": 20030000,
+      "form4868EfilePct": 90.2,
+      "combinedExtensions": 29830257,
+      "note": "CY 2023 Form 4868 reflects IRS SOI provisional rounded figure from prior Pub. 6186 cycle."
+    },
+    {
+      "calendarYear": 2024,
+      "status": "Official Actual",
+      "individualReturns": 160469845,
+      "partnershipReturns": 5040774,
+      "corporationReturns": 8155255,
+      "form7004Total": 10265626,
+      "form7004EfilePct": 88.5,
+      "form4868Total": 20095357,
+      "form4868EfilePct": 89.0,
+      "combinedExtensions": 30360983
+    },
+    {
+      "calendarYear": 2025,
+      "status": "Official IRS Projection",
+      "individualReturns": 162746500,
+      "partnershipReturns": 5120700,
+      "corporationReturns": 8211500,
+      "form7004Total": 10288400,
+      "form7004EfilePct": 90.3,
+      "form4868Total": 20035100,
+      "form4868EfilePct": 90.2,
+      "combinedExtensions": 30323500
+    },
+    {
+      "calendarYear": 2026,
+      "status": "Official IRS Projection",
+      "individualReturns": 163665000,
+      "partnershipReturns": 5203300,
+      "corporationReturns": 8259300,
+      "form7004Total": 10662200,
+      "form7004EfilePct": 90.9,
+      "form4868Total": 20740500,
+      "form4868EfilePct": 91.6,
+      "combinedExtensions": 31402700
+    },
+    {
+      "calendarYear": 2027,
+      "status": "Official IRS Projection",
+      "individualReturns": 164526000,
+      "partnershipReturns": 5287600,
+      "corporationReturns": 8304800,
+      "form7004Total": 11036000,
+      "form7004EfilePct": 91.5,
+      "form4868Total": 21249100,
+      "form4868EfilePct": 92.8,
+      "combinedExtensions": 32285100
+    }
+  ],
+  "censusBfsAnnual": [
+    {
+      "year": "2020",
+      "period": "Full Year (NSA)",
+      "businessApplications": 4356498,
+      "highPropensityApplications": 1518956,
+      "corporateApplications": 532635,
+      "plannedWagesApplications": 524651
+    },
+    {
+      "year": "2021",
+      "period": "Full Year (NSA)",
+      "businessApplications": 5390816,
+      "highPropensityApplications": 1841954,
+      "corporateApplications": 594441,
+      "plannedWagesApplications": 638140
+    },
+    {
+      "year": "2022",
+      "period": "Full Year (NSA)",
+      "businessApplications": 5064093,
+      "highPropensityApplications": 1710003,
+      "corporateApplications": 559271,
+      "plannedWagesApplications": 578823
+    },
+    {
+      "year": "2023",
+      "period": "Full Year (NSA)",
+      "businessApplications": 5471404,
+      "highPropensityApplications": 1833994,
+      "corporateApplications": 561220,
+      "plannedWagesApplications": 613962
+    },
+    {
+      "year": "2024",
+      "period": "Full Year (NSA)",
+      "businessApplications": 5228063,
+      "highPropensityApplications": 1704402,
+      "corporateApplications": 541860,
+      "plannedWagesApplications": 550790
+    },
+    {
+      "year": "2025",
+      "period": "Full Year (NSA)",
+      "businessApplications": 5696742,
+      "highPropensityApplications": 1689119,
+      "corporateApplications": 528284,
+      "plannedWagesApplications": 503207
+    },
+    {
+      "year": "2026 YTD",
+      "period": "Jan–Nov 2026 (11 mos., NSA)",
+      "businessApplications": 5763799,
+      "highPropensityApplications": 1621504,
+      "corporateApplications": 461209,
+      "plannedWagesApplications": 393145
+    }
+  ],
+  "censusBfsLatestMonthlySa": [
+    {
+      "month": "September 2026 (SA)",
+      "businessApplications": 532413,
+      "highPropensityApplications": 147135,
+      "corporateApplications": 40930
+    },
+    {
+      "month": "October 2026 (SA)",
+      "businessApplications": 500859,
+      "highPropensityApplications": 144212,
+      "corporateApplications": 41081
+    },
+    {
+      "month": "November 2026 (SA)",
+      "businessApplications": 513508,
+      "highPropensityApplications": 143993,
+      "corporateApplications": 40340
+    }
+  ],
+  "modelParameters": {
+    "formula": "Forecast(form, scenario) = IRS_Pub6186_Returns(form, CY2027) × Modeled_Extension_Rate(form, scenario)",
+    "baseCalibrationNote": "Base modeled extension rates across Form 1065 (74.0%), Form 1120-S (66.0%), Form 1120 (64.0%), and Other Form 7004-eligible returns (55.1%) are calibrated so their exact sum equals the official IRS Publication 6186 (Rev. 12-2025) CY 2027 Form 7004 projection of 11,036,000 filings.",
+    "sensitivityBands": {
+      "low": "-4.0 percentage points on business extension rates (~-6.1% vs. IRS Base); -0.6 percentage points on Form 4868 (~-4.8% vs. IRS Base).",
+      "base": "Anchored directly to official IRS Publication 6186 (Rev. 12-2025) CY 2027 U.S. projections (11,036,000 Form 7004 + 21,249,100 Form 4868 = 32,285,100).",
+      "high": "+4.0 percentage points on business extension rates (~+6.0% vs. IRS Base), reflecting upside from the 2025–2026 Census BFS business formation surge (5.76M Jan–Nov 2026 applications already exceeding full-year 2025); +0.7 percentage points on Form 4868 (~+5.3% vs. IRS Base)."
+    },
+    "irsAccuracyReference": "Per IRS Pub. 6186 Table 11 (CY 2021–2024 evaluation), IRS 1-year-ahead Mean Absolute Percentage Error (MAPE) is 3.78% for Partnerships, 3.87% for Corporations, and 2.37% for Individual returns."
+  },
+  "filingSeasonPulseSchedule": [
+    {
+      "window": "Mid-February 2027",
+      "releaseDate": "Fri, Feb 19, 2027 (Scheduled)",
+      "focus": "Early Form 1040 & e-file baseline; pre-deadline Form 7004 readiness",
+      "status": "Scheduled"
+    },
+    {
+      "window": "Pass-Through Deadline Week",
+      "releaseDate": "Fri, Mar 19, 2027 (Scheduled)",
+      "focus": "Post-March 15 Form 1065 & Form 1120-S extension surge check",
+      "status": "Scheduled"
+    },
+    {
+      "window": "Pre-April 15 Peak",
+      "releaseDate": "Fri, Apr 9, 2027 (Scheduled)",
+      "focus": "Cumulative individual e-file pace vs. Pub. 6187-A trajectory",
+      "status": "Scheduled"
+    },
+    {
+      "window": "Post-April 15 Reconciliation",
+      "releaseDate": "Fri, Apr 23, 2027 (Scheduled)",
+      "focus": "Form 4868 & Form 1120 (Code 12) peak volume logged vs. Base forecast",
+      "status": "Scheduled"
+    }
+  ],
+  "sources": [
+    {
+      "id": "irs-pub-6186",
+      "title": "IRS Publication 6186 (Rev. 12-2025): Calendar Year Return Projections for the United States and IRS Campuses",
+      "agency": "Internal Revenue Service — Statistics of Income (SOI) Division",
+      "url": "https://www.irs.gov/pub/irs-pdf/p6186.pdf",
+      "landingPageUrl": "https://www.irs.gov/statistics/soi-tax-stats-calendar-year-projections-publication-6186",
+      "coverage": "CY 1989–2024 actuals and CY 2025–2032 projections for Forms 1040, 1065, 1120-S, 1120, 1041, 7004, 4868, and 8868."
+    },
+    {
+      "id": "irs-pub-6187",
+      "title": "IRS Publication 6187 & 6187-A (Rev. 12-2025): Calendar Year Projections of Individual Returns by Major Processing Categories",
+      "agency": "Internal Revenue Service — Statistics of Income (SOI) Division",
+      "url": "https://www.irs.gov/pub/irs-pdf/p6187a.pdf",
+      "landingPageUrl": "https://www.irs.gov/statistics/soi-tax-stats-calendar-year-projections-publication-6187",
+      "coverage": "Individual Form 1040/1040-SR e-file, online self-prepared, and practitioner filing projections through CY 2028."
+    },
+    {
+      "id": "irs-data-book",
+      "title": "IRS Data Book (SOI Tax Stats)",
+      "agency": "Internal Revenue Service — Statistics of Income (SOI) Division",
+      "url": "https://www.irs.gov/statistics/soi-tax-stats-irs-data-book",
+      "landingPageUrl": "https://www.irs.gov/statistics/soi-tax-stats-irs-data-book",
+      "coverage": "Annual fiscal-year administrative actuals for returns filed, e-file adoption, and IRS processing workloads."
+    },
+    {
+      "id": "census-bfs",
+      "title": "U.S. Census Bureau Business Formation Statistics (BFS)",
+      "agency": "U.S. Census Bureau (Economic Indicators Division)",
+      "url": "https://www.census.gov/econ/bfs",
+      "dataUrl": "https://www.census.gov/econ/bfs/csv/bfs_monthly.csv",
+      "coverage": "Monthly and annual U.S. Business Applications (BA), High-Propensity Business Applications (HBA), and Corporate Business Applications (CBA) derived from IRS Form SS-4 EIN filings through November 2026."
+    }
+  ]
+}
