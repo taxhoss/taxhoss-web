@@ -231,28 +231,6 @@ export function FaqAccordion({
                         ) : null}
                       </div>
                     ) : null}
-
-                    {item.sources && item.sources.length > 0 ? (
-                      <div className="mt-3 border-t border-line/70 pt-2.5 text-[12.5px] text-muted">
-                        <span className="font-medium text-ink/80">
-                          Primary IRS sources:{" "}
-                        </span>
-                        {item.sources.map((src, sIdx) => (
-                          <span key={src.href}>
-                            <a
-                              href={src.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              tabIndex={isOpen ? undefined : -1}
-                              className="underline decoration-line underline-offset-4 transition hover:text-ink hover:decoration-ink"
-                            >
-                              {src.label}
-                            </a>
-                            {sIdx < item.sources!.length - 1 ? " · " : null}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
                   </div>
                 </div>
               </div>
