@@ -101,6 +101,21 @@ export default function DevelopersPage() {
                 </span>
               </a>
             </li>
+            <li>
+              <a
+                href="https://github.com/taxhoss/form-7004-validator"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-baseline justify-between gap-4 py-4 transition"
+              >
+                <span className="text-ink group-hover:text-accent">
+                  taxhoss/form-7004-validator
+                </span>
+                <span className="font-sans text-[13.5px] text-muted">
+                  Open-source TypeScript Form 7004 MeF validator &rarr;
+                </span>
+              </a>
+            </li>
           </ul>
         </section>
 

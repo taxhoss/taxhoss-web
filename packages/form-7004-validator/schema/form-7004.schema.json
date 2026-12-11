@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.taxhoss.com/schema/form-7004.schema.json",
+  "title": "IRS Form 7004 Pre-Flight Input Schema (MeF V1)",
+  "description": "Deterministic input schema for validating IRS Form 7004 (Application for Automatic Extension of Time To File Certain Business Income Tax, Information, and Other Returns) prior to IRS MeF XML generation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entity_name", "ein", "form_code", "tax_year", "address"],
+  "properties": {
+    "entity_name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 75,
+      "description": "Exact legal business name as registered with the IRS on Form SS-4 / CP 575 (MeF BusinessNameLine1Txt max 75 chars). Never pass a DBA."
+    },
+    "ein": {
+      "type": "string",
+      "pattern": "^\\d{2}-?\\d{7}$",
+      "description": "9-digit Employer Identification Number (XX-XXXXXXX or XXXXXXXXX). Never pass a personal SSN."
+    },
+    "name_control": {
+      "type": "string",
+      "pattern": "^[A-Z0-9&-]{1,4}$",
+      "description": "Optional 1-to-4-character IRS Business Name Control override (MeF BusinessNameControlTxt). Derived deterministically from entity_name if omitted."
+    },
+    "form_code": {
+      "type": "string",
+      "enum": ["09", "25", "12"],
+      "description": "IRS Form 7004 Part I return code: '09' = Form 1065 (Partnership / Multi-Member LLC), '25' = Form 1120-S (S Corporation), '12' = Form 1120 (C Corporation). Default Single-Member LLCs use Form 4868."
+    },
+    "tax_year": {
+      "type": "integer",
+      "minimum": 2025,
+      "maximum": 2027,
+      "description": "4-digit tax year (e.g., 2026)."
+    },
+    "is_fiscal_year": {
+      "type": "boolean",
+      "default": false
+    },
+    "tax_year_start": {
+      "type": "string",
+      "format": "date",
+      "description": "Required when is_fiscal_year is true (YYYY-MM-DD)."
+    },
+    "tax_year_end": {
+      "type": "string",
+      "format": "date",
+      "description": "Required when is_fiscal_year is true (YYYY-MM-DD)."
+    },
+    "address": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["street", "city", "state", "zip"],
+      "properties": {
+        "street": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 35,
+          "description": "US street address (IRS MeF AddressLine1Txt max 35 chars)."
+        },
+        "street2": {
+          "type": "string",
+          "maxLength": 35,
+          "description": "Optional suite/unit line (IRS MeF AddressLine2Txt max 35 chars)."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 22,
+          "description": "US city name (IRS MeF CityNm max 22 chars)."
+        },
+        "state": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "2-letter US state, DC, or territory abbreviation (IRS MeF StateAbbreviationCd)."
+        },
+        "zip": {
+          "type": "string",
+          "pattern": "^\\d{5}(-?\\d{4})?$",
+          "description": "5-digit or ZIP+4 US postal code (IRS MeF ZIPCd)."
+        }
+      }
+    },
+    "tentative_tax_usd": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "description": "Form 7004 Line 6 tentative total tax in USD."
+    },
+    "payments_and_credits_usd": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "description": "Form 7004 Line 7 total payments and refundable credits in USD."
+    }
+  }
+}

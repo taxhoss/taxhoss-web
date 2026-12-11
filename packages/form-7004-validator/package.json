@@ -1,0 +1,45 @@
+{
+  "name": "@taxhoss/form-7004-validator",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript/JavaScript IRS Form 7004 Modernized e-File (MeF) pre-flight validator, 4-character Business Name Control calculator, IRC §7503 due date engine, and rejection-code lookup for AI agents and tax platforms.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema": "./schema/form-7004.schema.json"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/test/validator.test.js"
+  },
+  "keywords": [
+    "irs",
+    "form-7004",
+    "tax-extension",
+    "irs-mef",
+    "name-control",
+    "form-1065",
+    "form-1120s",
+    "form-1120",
+    "ai-agents",
+    "mcp",
+    "taxhoss"
+  ],
+  "author": "TaxHoss.com",
+  "license": "MIT",
+  "homepage": "https://www.taxhoss.com/form-7004-checker",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taxhoss/form-7004-validator.git"
+  }
+}
