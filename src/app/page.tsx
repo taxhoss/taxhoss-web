@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -101,16 +102,39 @@ export default function HomePage() {
               </h1>
             </HeroTransmissionBox>
 
-            <p
-              className="th-arrive-up mt-6 max-w-[500px] text-center text-[15.5px] leading-[1.6] text-muted sm:text-[16.5px]"
+            <figure
+              className="th-arrive-up mt-7 flex max-w-[560px] flex-col items-center text-center"
               style={{ animationDelay: "480ms" }}
             >
-              Your AI Assistant can accurately populate tax forms in 10
-              seconds&mdash;TaxHoss transmits them to the IRS.
-            </p>
+              <blockquote className="font-serif text-[18px] italic leading-[1.5] text-ink/90 sm:text-[20px]">
+                &ldquo;Your AI Assistant can accurately populate tax extensions
+                in 10 seconds. TaxHoss transmits them to the IRS.&rdquo;
+              </blockquote>
+              <figcaption className="mt-3 flex items-center gap-2.5 text-[13.5px]">
+                <Image
+                  src="/images/james-speroni.jpg"
+                  alt={SITE_CONFIG.reviewer.displayTitle}
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 shrink-0 rounded-full object-cover object-top ring-1 ring-line"
+                />
+                <Link
+                  href="/about"
+                  className="group inline-flex items-center gap-1.5 transition"
+                >
+                  <span className="font-medium text-ink group-hover:text-accent">
+                    {SITE_CONFIG.reviewer.displayTitle}
+                  </span>
+                  <span aria-hidden="true" className="text-line">
+                    &middot;
+                  </span>
+                  <span className="text-muted">Founder</span>
+                </Link>
+              </figcaption>
+            </figure>
 
             <div
-              className="th-arrive-up mt-6 flex flex-wrap items-center justify-center gap-3"
+              className="th-arrive-up mt-7 flex flex-wrap items-center justify-center gap-3"
               style={{ animationDelay: "560ms" }}
             >
               <Link
