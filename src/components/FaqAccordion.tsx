@@ -44,7 +44,6 @@ export function FaqAccordion({
   const [openIndices, setOpenIndices] = useState<Set<number>>(
     () => new Set(defaultOpenIndices)
   );
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!expandSignal) return;
@@ -84,20 +83,6 @@ export function FaqAccordion({
       }
       return next;
     });
-  }
-
-  async function handleCopyAnchor(id: string) {
-    try {
-      const url = `${window.location.origin}${window.location.pathname}#${id}`;
-      await navigator.clipboard.writeText(url);
-      window.history.replaceState(null, "", `#${id}`);
-      setCopiedId(id);
-      window.setTimeout(() => {
-        setCopiedId((prev) => (prev === id ? null : prev));
-      }, 1600);
-    } catch {
-      window.location.hash = id;
-    }
   }
 
   return (
@@ -189,46 +174,48 @@ export function FaqAccordion({
                       />
                     ) : null}
 
-                    {(item.links && item.links.length > 0) || item.id ? (
-                      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[14px]">
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                          {item.links?.map((link) =>
-                            link.external ? (
-                              <a
-                                key={link.href}
-                                href={link.href}
-                                tabIndex={isOpen ? undefined : -1}
-                                className="font-medium text-accent underline-offset-4 hover:underline"
-                              >
-                                {link.label} &rarr;
-                              </a>
-                            ) : (
-                              <Link
-                                key={link.href}
-                                href={link.href}
-                                tabIndex={isOpen ? undefined : -1}
-                                className="font-medium text-accent underline-offset-4 hover:underline"
-                              >
-                                {link.label} &rarr;
-                              </Link>
-                            )
-                          )}
-                        </div>
+                    {item.links && item.links.length > 0 ? (
+                      <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px]">
+                        {item.links.map((link) =>
+                          link.external ? (
+                            <a
+                              key={link.href}
+                              href={link.href}
+                              tabIndex={isOpen ? undefined : -1}
+                              className="font-medium text-accent underline-offset-4 hover:underline"
+                            >
+                              {link.label} &rarr;
+                            </a>
+                          ) : (
+                            <Link
+                              key={link.href}
+                              href={link.href}
+                              tabIndex={isOpen ? undefined : -1}
+                              className="font-medium text-accent underline-offset-4 hover:underline"
+                            >
+                              {link.label} &rarr;
+                            </Link>
+                          )
+                        )}
+                      </div>
+                    ) : null}
 
-                        {item.id ? (
-                          <button
-                            type="button"
-                            tabIndex={isOpen ? undefined : -1}
-                            onClick={() => handleCopyAnchor(item.id!)}
-                            className="inline-flex items-center gap-1 text-[12.5px] text-muted transition hover:text-ink"
-                            aria-label={`Copy direct link to ${item.question}`}
-                          >
-                            <span aria-hidden="true">#</span>
-                            <span>
-                              {copiedId === item.id ? "Link copied" : "Copy link"}
-                            </span>
-                          </button>
-                        ) : null}
+                    {item.sources && item.sources.length > 0 ? (
+                      <div className="mt-3 border-t border-line/70 pt-2.5 text-[12.5px] text-muted">
+                        {item.sources.map((src, sIdx) => (
+                          <span key={src.href}>
+                            <a
+                              href={src.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              tabIndex={isOpen ? undefined : -1}
+                              className="underline decoration-line underline-offset-4 transition hover:text-ink hover:decoration-ink"
+                            >
+                              {src.label}
+                            </a>
+                            {sIdx < item.sources!.length - 1 ? " · " : null}
+                          </span>
+                        ))}
                       </div>
                     ) : null}
                   </div>
