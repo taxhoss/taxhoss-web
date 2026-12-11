@@ -155,7 +155,7 @@ export default function FaqPage() {
       <main className="mx-auto w-full max-w-[740px] flex-1 px-6 py-14 sm:py-20">
         {/* Centered Hero Header (GrantExtension-style) */}
         <header className="mb-10 text-center sm:mb-12">
-          <h1 className="text-balance text-[clamp(32px,4.8vw,48px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+          <h1 className="font-serif text-balance text-[clamp(34px,4.8vw,50px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
             Frequently asked questions
           </h1>
           <p className="mx-auto mt-4 max-w-[560px] text-[16.5px] leading-[1.6] text-ink/75 sm:mt-5 sm:text-[18.5px]">
@@ -181,13 +181,13 @@ export default function FaqPage() {
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/form-7004-checker"
-              className="inline-flex w-full items-center justify-center rounded-[10px] border border-line bg-canvas px-5 py-2.5 text-[14px] font-medium text-ink transition hover:bg-surface sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-[10px] border border-line bg-card px-5 py-2.5 text-[14px] font-medium text-ink transition hover:bg-surface sm:w-auto"
             >
               Free Pre-Flight Checker
             </Link>
             <Link
               href="/form-7004-api"
-              className="inline-flex w-full items-center justify-center rounded-[10px] bg-accent px-5 py-2.5 text-[14px] font-medium text-canvas transition hover:bg-accent/90 sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-[10px] bg-accent px-5 py-2.5 text-[14px] font-medium text-card transition hover:bg-accent/90 sm:w-auto"
             >
               Explore API &amp; MCP
             </Link>

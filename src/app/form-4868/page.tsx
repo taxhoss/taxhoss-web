@@ -134,7 +134,7 @@ export default function Form4868GuidePage() {
           .
         </p>
 
-        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line">
+        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
@@ -168,7 +168,7 @@ export default function Form4868GuidePage() {
         <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
           IRS Direct Pay Auto-Extension vs. E-Filing a $0 Form 4868
         </h2>
-        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line">
+        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
@@ -226,7 +226,7 @@ export default function Form4868GuidePage() {
           your entire balance by the original deadline:
         </p>
 
-        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line">
+        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
@@ -241,7 +241,7 @@ export default function Form4868GuidePage() {
                   <td className="px-4 py-3.5 font-medium text-ink">
                     {row.statute}
                   </td>
-                  <td className="px-4 py-3.5 font-mono text-[13px] font-medium text-accent">
+                  <td className="px-4 py-3.5 font-mono text-[13px] font-semibold text-amber-ink">
                     {row.rate}
                   </td>
                   <td className="px-4 py-3.5 text-muted">{row.detail}</td>

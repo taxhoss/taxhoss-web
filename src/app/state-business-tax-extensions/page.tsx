@@ -103,12 +103,17 @@ export default function StateBusinessTaxExtensionsPage() {
           {HIGH_TRAP_HIGHLIGHTS.map((item) => (
             <div
               key={item.state}
-              className="rounded-[12px] border border-line bg-surface/55 p-4"
+              className="rounded-[12px] border border-amber-line bg-amber-bg/70 p-4"
             >
-              <h3 className="text-[14.5px] font-semibold text-ink">
-                {item.state}
-              </h3>
-              <p className="mt-1.5 text-[13.5px] leading-[1.6] text-muted">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-[14.5px] font-semibold text-ink">
+                  {item.state}
+                </h3>
+                <span className="rounded-full border border-amber-line bg-card px-2 py-0.5 text-[11px] font-medium text-amber-ink">
+                  High Trap
+                </span>
+              </div>
+              <p className="mt-1.5 text-[13.5px] leading-[1.6] text-ink/80">
                 {item.trap}
               </p>
             </div>

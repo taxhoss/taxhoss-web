@@ -55,7 +55,7 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
           },
           {
             label: "IRS Pub. 4163 (MeF Guide)",
-            href: "https://www.irs.gov/forms-pubs/about-publication-4163",
+            href: "https://www.irs.gov/pub/irs-pdf/p4163.pdf",
           },
         ],
       },
@@ -77,7 +77,7 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
         sources: [
           {
             label: "IRS Pub. 4163 (Perfection Period)",
-            href: "https://www.irs.gov/forms-pubs/about-publication-4163",
+            href: "https://www.irs.gov/pub/irs-pdf/p4163.pdf",
           },
         ],
       },
@@ -142,7 +142,7 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
         sources: [
           {
             label: "IRS Lost or Misplaced EIN Guidance",
-            href: "https://www.irs.gov/businesses/small-businesses-self-employed/lost-or-misplaced-your-ein",
+            href: "https://www.irs.gov/businesses/small-businesses-self-employed/employer-identification-number",
           },
         ],
       },
@@ -358,7 +358,7 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
         sources: [
           {
             label: "IRS Pub. 4163 (MeF Acknowledgements)",
-            href: "https://www.irs.gov/forms-pubs/about-publication-4163",
+            href: "https://www.irs.gov/pub/irs-pdf/p4163.pdf",
           },
         ],
       },
@@ -430,7 +430,7 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
         sources: [
           {
             label: "IRS Pub. 4557 (Safeguarding Taxpayer Data)",
-            href: "https://www.irs.gov/forms-pubs/about-publication-4557",
+            href: "https://www.irs.gov/pub/irs-pdf/p4557.pdf",
           },
         ],
       },
@@ -483,7 +483,7 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
         sources: [
           {
             label: "IRS Pub. 3112 (IRS e-file Application & Participation)",
-            href: "https://www.irs.gov/forms-pubs/about-publication-3112",
+            href: "https://www.irs.gov/pub/irs-pdf/p3112.pdf",
           },
           {
             label: "IRS Authorized e-File Provider Locator",
@@ -597,7 +597,7 @@ export default function InformationHubExtensionsPage() {
       <main className="mx-auto w-full max-w-[760px] flex-1 px-6 py-14 sm:py-20">
         {/* Clean Centered Header */}
         <header className="mb-8 text-center sm:mb-10">
-          <h1 className="text-balance text-[clamp(30px,4.6vw,46px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+          <h1 className="font-serif text-balance text-[clamp(34px,4.8vw,50px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
             IRS Tax Extension Preparation &amp; Filing Reference
           </h1>
 
@@ -617,7 +617,7 @@ export default function InformationHubExtensionsPage() {
               <Link
                 key={guide.href}
                 href={guide.href}
-                className="group flex flex-col justify-between rounded-[12px] border border-line bg-canvas p-5 transition hover:border-ink/25 hover:bg-surface/60"
+                className="group flex flex-col justify-between rounded-[12px] border border-line bg-card p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)] transition hover:border-ink/25 hover:bg-surface/60"
               >
                 <div>
                   <h3 className="text-[15.5px] font-medium text-ink group-hover:text-accent">
@@ -658,23 +658,23 @@ export default function InformationHubExtensionsPage() {
 
         {/* Lightweight Centered Bottom Callout */}
         <section className="mt-14 text-center sm:mt-16">
-          <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink sm:text-[22px]">
+          <h2 className="font-serif text-[24px] font-medium tracking-[-0.02em] text-ink sm:text-[28px]">
             Ready to validate a Form 7004 payload?
           </h2>
           <p className="mx-auto mt-2.5 max-w-[490px] text-[15px] leading-[1.6] text-muted sm:text-[16px]">
-            Test EIN prefixes, 4-character IRS Name Controls, and MeF field
-            limits for free—via browser, REST API, or MCP.
+            No subscriptions. No upsells. Test EIN prefixes, 4-character IRS
+            Name Controls, and MeF limits for free.
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/form-7004-checker"
-              className="inline-flex w-full items-center justify-center rounded-[10px] border border-line bg-canvas px-5 py-2.5 text-[14px] font-medium text-ink transition hover:bg-surface sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-[10px] border border-line bg-card px-5 py-2.5 text-[14px] font-medium text-ink transition hover:bg-surface sm:w-auto"
             >
               Free Pre-Flight Checker
             </Link>
             <Link
               href="/form-7004-api"
-              className="inline-flex w-full items-center justify-center rounded-[10px] bg-accent px-5 py-2.5 text-[14px] font-medium text-canvas transition hover:bg-accent/90 sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-[10px] bg-accent px-5 py-2.5 text-[14px] font-medium text-card transition hover:bg-accent/90 sm:w-auto"
             >
               Explore API &amp; MCP
             </Link>

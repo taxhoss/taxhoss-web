@@ -86,7 +86,7 @@ export function FaqAccordion({
   }
 
   return (
-    <div className="rounded-[12px] border border-line bg-canvas px-5 py-2 shadow-[0_1px_2px_rgba(17,17,17,0.04)] sm:px-6">
+    <div className="rounded-[12px] border border-line bg-card px-5 py-2 shadow-[0_1px_3px_rgba(20,20,19,0.04)] sm:px-6">
       <div className="divide-y divide-line">
         {items.map((item, index) => {
           const isOpen = openIndices.has(index);

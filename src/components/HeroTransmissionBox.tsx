@@ -86,7 +86,7 @@ export function HeroTransmissionBox({ children }: HeroTransmissionBoxProps) {
   return (
     <div
       ref={containerRef}
-      className="th-hero-box group relative rounded-[16px] px-7 py-7 sm:px-14 sm:py-9 md:px-16 md:py-10"
+      className="th-hero-box group relative rounded-[16px] bg-card/90 px-7 py-7 shadow-[0_2px_12px_-4px_rgba(20,20,19,0.05)] backdrop-blur-[2px] sm:px-14 sm:py-9 md:px-16 md:py-10"
     >
       {paths && size && (
         <>

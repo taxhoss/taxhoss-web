@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ReviewerBanner } from "@/components/ReviewerBanner";
+import { TransmissionFlowDiagram } from "@/components/TransmissionFlowDiagram";
 
 export const metadata: Metadata = {
   title: "Information Hub — CPA-Reviewed IRS Filing References",
@@ -20,25 +21,49 @@ export default function InformationHubPage() {
 
       <main className="mx-auto w-full max-w-[740px] flex-1 px-6 py-14 sm:py-20">
         <header className="mb-10 text-center sm:mb-12">
-          <h1 className="text-balance text-[clamp(32px,4.8vw,46px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+          <h1 className="font-serif text-balance text-[clamp(36px,5vw,52px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
             Information Hub
           </h1>
+          <p className="mx-auto mt-3.5 max-w-[500px] text-[16px] leading-[1.6] text-muted">
+            No &ldquo;Upgrade to Deluxe&rdquo; fluff. Straight IRS rules and
+            transmission specs built for business owners and AI agents.
+          </p>
           <ReviewerBanner />
         </header>
 
-        <ul className="divide-y divide-line rounded-[12px] border border-line bg-canvas px-6 py-2 shadow-[0_1px_2px_rgba(17,17,17,0.04)]">
+        <ul className="divide-y divide-line rounded-[14px] border border-line bg-card px-5 py-2 shadow-[0_1px_3px_rgba(20,20,19,0.04)] sm:px-6">
           <li>
             <Link
               href="/information-hub/extensions"
               className="group flex items-center justify-between gap-4 py-5 transition"
             >
-              <div>
-                <span className="block text-[17px] font-medium text-ink group-hover:text-accent">
-                  Extensions
+              <div className="flex items-center gap-4">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-accent/25 bg-accent/10 text-accent transition-transform duration-150 group-hover:scale-[1.03]"
+                >
+                  <svg
+                    viewBox="0 0 20 20"
+                    className="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="3" y="4" width="14" height="13" rx="2" />
+                    <path d="M7 2.5V5.5M13 2.5V5.5M3 8.5H17M7 12.5H10.5" />
+                  </svg>
                 </span>
-                <span className="mt-1 block text-[14.5px] text-muted">
-                  IRS Form 7004 &amp; Form 4868 preparation and filing reference
-                </span>
+                <div>
+                  <span className="block text-[17px] font-medium text-ink group-hover:text-accent">
+                    Extensions
+                  </span>
+                  <span className="mt-0.5 block text-[14.5px] text-muted">
+                    IRS Form 7004 &amp; Form 4868 preparation and filing
+                    reference
+                  </span>
+                </div>
               </div>
               <svg
                 aria-hidden="true"
@@ -56,27 +81,72 @@ export default function InformationHubPage() {
           </li>
 
           <li className="flex items-center justify-between gap-4 py-5">
-            <div>
-              <span className="block text-[17px] font-medium text-muted">
-                Future Form #2
+            <div className="flex items-center gap-4">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-line bg-surface text-muted/70"
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M6 3.5H11.5L15.5 7.5V16.5H6V3.5Z" />
+                  <path d="M11.5 3.5V7.5H15.5" />
+                </svg>
               </span>
-              <span className="mt-1 block text-[14.5px] text-muted/75">
-                Coming soon
-              </span>
+              <div>
+                <span className="block text-[17px] font-medium text-muted">
+                  Future Form #2
+                </span>
+                <span className="mt-0.5 block text-[14.5px] text-muted/75">
+                  Coming soon
+                </span>
+              </div>
             </div>
           </li>
 
           <li className="flex items-center justify-between gap-4 py-5">
-            <div>
-              <span className="block text-[17px] font-medium text-muted">
-                Future Form #3
+            <div className="flex items-center gap-4">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-line bg-surface text-muted/70"
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M6 3.5H11.5L15.5 7.5V16.5H6V3.5Z" />
+                  <path d="M11.5 3.5V7.5H15.5" />
+                </svg>
               </span>
-              <span className="mt-1 block text-[14.5px] text-muted/75">
-                Coming soon
-              </span>
+              <div>
+                <span className="block text-[17px] font-medium text-muted">
+                  Future Form #3
+                </span>
+                <span className="mt-0.5 block text-[14.5px] text-muted/75">
+                  Coming soon
+                </span>
+              </div>
             </div>
           </li>
         </ul>
+
+        <section className="mt-10">
+          <p className="mb-3 px-1 text-[13px] font-medium text-muted">
+            How TaxHoss fits into an AI-assisted filing
+          </p>
+          <TransmissionFlowDiagram />
+        </section>
       </main>
 
       <SiteFooter />

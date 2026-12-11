@@ -188,7 +188,7 @@ export default function Form7004CostComparisonPage() {
           rates and are subject to provider updates.
         </p>
 
-        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line">
+        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
           <table className="w-full min-w-[760px] border-collapse text-left text-[13.5px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
@@ -254,7 +254,7 @@ export default function Form7004CostComparisonPage() {
         <h3 className="mt-6 text-[15.5px] font-semibold text-ink">
           IRS Form 7004 (Business Tax Extensions) — Multi-Year Volume
         </h3>
-        <div className="mt-3 overflow-x-auto rounded-[12px] border border-line">
+        <div className="mt-3 overflow-x-auto rounded-[12px] border border-line bg-card">
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
@@ -292,7 +292,7 @@ export default function Form7004CostComparisonPage() {
         <h3 className="mt-8 text-[15.5px] font-semibold text-ink">
           IRS Form 4868 (Individual Tax Extensions) — Multi-Year Volume
         </h3>
-        <div className="mt-3 overflow-x-auto rounded-[12px] border border-line">
+        <div className="mt-3 overflow-x-auto rounded-[12px] border border-line bg-card">
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">

@@ -39,9 +39,19 @@ const DROPDOWN_MENUS: Record<PrimaryNavSectionSlug, DropdownItem[]> = {
   ],
   other: [
     {
+      label: "Upload Form 7004 (PDF / JSON)",
+      description: "Ingest AI-prepared filing & preview IRC §7216 review",
+      href: "/7004",
+    },
+    {
       label: "All Tools, Guides & Specs",
       description: "Complete directory of TaxHoss pages",
       href: "/other",
+    },
+    {
+      label: "About James Speroni, CPA",
+      description: "Founder, VA CPA #51700 & editorial review",
+      href: "/about",
     },
     {
       label: "FAQ",
@@ -142,12 +152,14 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
 
             const isActive =
               pathname === section.href ||
+              (slug === "forms" && pathname.startsWith("/7004")) ||
               (slug === "information-hub" &&
                 (pathname === "/information-hub" ||
                   pathname.startsWith("/information-hub/") ||
                   activeGuide?.section === "information-hub")) ||
               (slug === "other" &&
                 (pathname === "/other" ||
+                  pathname === "/about" ||
                   pathname === "/faq" ||
                   pathname === "/developers" ||
                   pathname === "/ai" ||
@@ -214,7 +226,7 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
                   <div
                     role="menu"
                     data-open={isOpen ? "true" : "false"}
-                    className="th-dropdown absolute right-0 top-full mt-2 w-[270px] overflow-hidden rounded-[12px] border border-line bg-canvas shadow-[0_12px_32px_-8px_rgba(17,17,17,0.12)]"
+                    className="th-dropdown absolute right-0 top-full mt-2 w-[270px] overflow-hidden rounded-[12px] border border-line bg-card shadow-[0_12px_32px_-8px_rgba(20,20,19,0.12)]"
                   >
                     <ul className="divide-y divide-line">
                       {items.map((item) => {

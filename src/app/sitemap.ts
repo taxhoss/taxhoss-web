@@ -13,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1.0,
     },
+    {
+      url: `${baseUrl}/7004`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.98,
+    },
     ...NAV_SECTIONS.map((section) => ({
       url: `${baseUrl}${section.href}`,
       lastModified: LAST_UPDATED,
@@ -54,6 +60,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/faq`,

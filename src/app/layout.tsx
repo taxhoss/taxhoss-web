@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono, Newsreader } from "next/font/google";
 import { SITE_CONFIG } from "@/lib/config";
 import "./globals.css";
 
@@ -7,6 +7,14 @@ const geist = Geist({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-geist",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -75,19 +83,36 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
+        "@id": `${SITE_CONFIG.url}/#organization`,
         name: "TaxHoss",
+        alternateName: "TaxHoss.com",
         url: SITE_CONFIG.url,
         description:
-          "Tax Transmission Hub for AI Agents — IRS MeF tax transmission infrastructure for AI agents, accounting platforms, and self-file businesses (pre-launch pending IRS MeF certification).",
+          "Tax Transmission Hub for AI Agents — IRS MeF tax validation and transmission infrastructure for AI agents, accounting platforms, and self-file businesses (pre-launch pending IRS MeF certification).",
+        sameAs: [
+          SITE_CONFIG.githubOrgUrl,
+          SITE_CONFIG.validatorRepo,
+          SITE_CONFIG.githubRepo,
+          SITE_CONFIG.npmValidatorUrl,
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_CONFIG.url}/#website`,
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.url,
+        publisher: { "@id": `${SITE_CONFIG.url}/#organization` },
       },
       {
         "@type": "SoftwareApplication",
+        "@id": `${SITE_CONFIG.url}/#application`,
         name: "TaxHoss.com",
         applicationCategory: "FinanceApplication",
-        operatingSystem: "Web, API, MCP",
+        operatingSystem: "Web, REST API, MCP",
         url: SITE_CONFIG.url,
+        publisher: { "@id": `${SITE_CONFIG.url}/#organization` },
         description:
-          "IRS MeF Form 7004 business tax extension validation, hosted browser filing handoff, and transmission API/MCP server for AI agents and platforms (Form 1065, Form 1120-S, Form 1120). Live free validator & sandbox active; production transmission pending IRS MeF certification.",
+          "IRS MeF Form 7004 business tax extension validation, hosted browser filing handoff, and Streamable HTTP MCP / REST API server for AI agents and platforms (Form 1065, Form 1120-S, Form 1120). Live free validator, MCP server & sandbox active; production transmission pending IRS MeF certification.",
         offers: {
           "@type": "Offer",
           price: String(SITE_CONFIG.priceUsd),
@@ -99,7 +124,10 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${geist.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${geist.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="bg-canvas font-sans text-ink antialiased">
         <script
           type="application/ld+json"

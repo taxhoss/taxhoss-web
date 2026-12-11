@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ReviewerBanner } from "@/components/ReviewerBanner";
+import { TransmissionFlowDiagram } from "@/components/TransmissionFlowDiagram";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -48,21 +49,20 @@ export default function HowItWorksPage() {
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-[740px] flex-1 px-6 py-14 sm:py-20">
-        <header className="mb-12 text-center">
-          <p className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-accent">
-            How it Works
-          </p>
-          <h1 className="mt-3 text-balance text-[clamp(32px,4.8vw,46px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+        <header className="mb-10 text-center">
+          <h1 className="font-serif text-balance text-[clamp(36px,5vw,52px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
             AI prepares. TaxHoss transmits.
           </h1>
-          <p className="mx-auto mt-4 max-w-[560px] text-[16.5px] leading-[1.6] text-ink/75 sm:text-[18px]">
-            An independent IRS tax transmission layer designed to eliminate the
-            friction between AI-assisted preparation and government e-filing.
+          <p className="mx-auto mt-4 max-w-[540px] text-[16.5px] leading-[1.6] text-ink/75 sm:text-[18px]">
+            No &ldquo;Upgrade to Deluxe&rdquo; popups. No subscriptions. Just
+            deterministic IRS validation and clean electronic transmission.
           </p>
           <ReviewerBanner />
         </header>
 
-        <ol className="divide-y divide-line rounded-[12px] border border-line bg-canvas px-6 py-2 shadow-[0_1px_2px_rgba(17,17,17,0.04)]">
+        <TransmissionFlowDiagram className="mb-8" />
+
+        <ol className="divide-y divide-line rounded-[14px] border border-line bg-card px-6 py-2 shadow-[0_1px_3px_rgba(20,20,19,0.04)]">
           {STEPS.map((item) => (
             <li key={item.step} className="flex gap-4 py-6 sm:gap-5">
               <span className="mt-0.5 shrink-0 font-mono text-[12.5px] font-semibold text-accent">

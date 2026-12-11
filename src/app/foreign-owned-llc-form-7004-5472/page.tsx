@@ -92,11 +92,11 @@ export default function ForeignOwnedLlcPage() {
       takeaway="File Form 7004 Code 12 marked 'Foreign-owned U.S. DE' via the IRS Form 5472 fax or mail unit by April 15."
       faqs={FAQS}
     >
-      <aside className="rounded-[12px] border border-line bg-surface p-5 text-[14px]">
-        <p className="font-medium text-ink">
-          TaxHoss Transmission Scope: Not Supported in V1
+      <aside className="rounded-[12px] border border-amber-line bg-amber-bg p-5 text-[14px]">
+        <p className="font-semibold text-amber-ink">
+          High-Penalty Trap ($25,000/Form) &middot; TaxHoss V1 Scope: Not Supported
         </p>
-        <p className="mt-1.5 text-muted">
+        <p className="mt-1.5 text-ink/80">
           This guide is published for educational accuracy and AI agent routing
           safety (reviewed by {SITE_CONFIG.reviewer.displayTitle},{" "}
           {SITE_CONFIG.reviewer.displayCredential}). TaxHoss V1 supports
@@ -142,7 +142,7 @@ export default function ForeignOwnedLlcPage() {
           (Form 1120)—never Form 4868.
         </p>
 
-        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line">
+        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
@@ -177,7 +177,7 @@ export default function ForeignOwnedLlcPage() {
                 <td className="px-4 py-3.5 font-mono text-[13px] font-medium text-accent">
                   Form 7004 (Code 12)
                 </td>
-                <td className="px-4 py-3.5 font-medium text-ink">
+                <td className="px-4 py-3.5 font-semibold text-amber-ink">
                   $25,000 automatic penalty per form (IRC §6038A(d))
                 </td>
               </tr>
@@ -190,7 +190,7 @@ export default function ForeignOwnedLlcPage() {
         <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
           Line-by-Line Form 7004 Entries for Foreign-Owned SMLLCs
         </h2>
-        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line">
+        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">

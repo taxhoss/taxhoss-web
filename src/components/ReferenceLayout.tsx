@@ -152,7 +152,7 @@ export function ReferenceLayout({
 
         {/* Article Header */}
         <header className="mt-6 border-b border-line pb-8">
-          <h1 className="text-balance text-[clamp(30px,4.5vw,44px)] font-semibold leading-[1.1] tracking-[-0.035em] text-ink">
+          <h1 className="font-serif text-balance text-[clamp(32px,4.6vw,46px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink">
             {title}
           </h1>
           <p className="mt-4 text-[16.5px] leading-[1.6] text-muted">

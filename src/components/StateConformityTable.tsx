@@ -51,7 +51,7 @@ export function StateConformityTable() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Filter by state, code, or form (e.g. TX, NY, F-7004)..."
           aria-label="Filter states"
-          className="w-full rounded-[10px] border border-line bg-canvas px-3.5 py-2 text-[14px] text-ink placeholder:text-muted focus:border-accent focus:outline-none sm:max-w-[340px]"
+          className="w-full rounded-[10px] border border-line bg-card px-3.5 py-2 text-[14px] text-ink placeholder:text-muted focus:border-accent focus:outline-none sm:max-w-[340px]"
         />
         <div className="flex flex-wrap gap-1.5">
           {FILTER_OPTIONS.map((opt) => {
@@ -81,7 +81,7 @@ export function StateConformityTable() {
       </p>
 
       {/* Semantic HTML Table */}
-      <div className="mt-3 overflow-x-auto rounded-[12px] border border-line">
+      <div className="mt-3 overflow-x-auto rounded-[12px] border border-line bg-card">
         <table className="w-full min-w-[780px] border-collapse text-left text-[13.5px]">
           <thead>
             <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
@@ -96,7 +96,7 @@ export function StateConformityTable() {
             {filtered.map((row) => (
               <tr
                 key={row.code}
-                className={`align-top ${row.highTrap ? "bg-surface/65" : ""}`}
+                className={`align-top ${row.highTrap ? "bg-amber-bg/55" : ""}`}
               >
                 <td className="whitespace-nowrap px-4 py-3 font-medium text-ink">
                   {row.state}{" "}

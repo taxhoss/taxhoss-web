@@ -122,7 +122,7 @@ export default function Form7004RejectionCodesPage() {
           before retransmitting.
         </p>
 
-        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line">
+        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
           <table className="w-full min-w-[760px] border-collapse text-left text-[13.5px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
@@ -188,7 +188,7 @@ export default function Form7004RejectionCodesPage() {
         <p className="mt-2.5 text-muted">
           Under{" "}
           <a
-            href="https://www.irs.gov/forms-pubs/about-publication-4163"
+            href="https://www.irs.gov/pub/irs-pdf/p4163.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
@@ -201,7 +201,7 @@ export default function Form7004RejectionCodesPage() {
           than full business income tax returns:
         </p>
 
-        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line">
+        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
@@ -216,7 +216,7 @@ export default function Form7004RejectionCodesPage() {
                 <td className="px-4 py-3.5 font-medium text-ink">
                   Extensions (Form 7004, Form 4868, Form 8868)
                 </td>
-                <td className="px-4 py-3.5 font-mono font-medium text-accent">
+                <td className="px-4 py-3.5 font-mono font-semibold text-amber-ink">
                   5 calendar days
                 </td>
                 <td className="px-4 py-3.5 text-muted">
@@ -260,7 +260,7 @@ export default function Form7004RejectionCodesPage() {
           document rather than a state DBA or invoice header:
         </p>
 
-        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line">
+        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
@@ -331,7 +331,7 @@ export default function Form7004RejectionCodesPage() {
           <li>
             &bull;{" "}
             <a
-              href="https://www.irs.gov/forms-pubs/about-publication-4163"
+              href="https://www.irs.gov/pub/irs-pdf/p4163.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
@@ -342,7 +342,7 @@ export default function Form7004RejectionCodesPage() {
           <li>
             &bull;{" "}
             <a
-              href="https://www.irs.gov/businesses/small-businesses-self-employed/lost-or-misplaced-your-ein"
+              href="https://www.irs.gov/businesses/small-businesses-self-employed/employer-identification-number"
               target="_blank"
               rel="noopener noreferrer"
               className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"

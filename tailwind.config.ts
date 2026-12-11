@@ -10,6 +10,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-geist)", "system-ui", "-apple-system", "sans-serif"],
+        serif: ["var(--font-newsreader)", "Georgia", "Cambria", "serif"],
         mono: [
           "var(--font-jetbrains-mono)",
           "ui-monospace",
@@ -19,12 +20,18 @@ const config: Config = {
         ],
       },
       colors: {
-        canvas: "#FFFFFF",
-        surface: "#F7F7F5",
-        line: "#EAEAE6",
-        ink: "#111111",
-        muted: "#666666",
+        canvas: "#FAFAF8",
+        card: "#FFFFFF",
+        surface: "#F3F2EE",
+        line: "#E6E4DD",
+        ink: "#141413",
+        muted: "#65645F",
         accent: "#1F6B4E",
+        amber: {
+          ink: "#9A4A10",
+          bg: "#FEF8EE",
+          line: "#EED7B4",
+        },
       },
     },
   },
