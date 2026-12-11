@@ -17,7 +17,7 @@ export function SiteFooter({
           className={`mx-auto max-w-[1080px] px-6 py-6 text-center text-[12px] text-muted ${
             animateEntrance ? "th-arrive-up" : ""
           }`}
-          style={animateEntrance ? { animationDelay: "740ms" } : undefined}
+          style={animateEntrance ? { animationDelay: "820ms" } : undefined}
         >
           Pre-launch preview pending IRS MeF certification. Not yet an
           Authorized IRS e-file Provider.

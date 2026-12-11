@@ -86,7 +86,7 @@ export function HeroTransmissionBox({ children }: HeroTransmissionBoxProps) {
   return (
     <div
       ref={containerRef}
-      className="relative rounded-[16px] px-7 py-7 sm:px-14 sm:py-10 md:px-16 md:py-12"
+      className="th-hero-box group relative rounded-[16px] px-7 py-7 sm:px-14 sm:py-9 md:px-16 md:py-10"
     >
       {paths && size && (
         <>
@@ -101,22 +101,20 @@ export function HeroTransmissionBox({ children }: HeroTransmissionBoxProps) {
             <path
               d={paths.rightHalfPath}
               pathLength={100}
-              stroke="#E2E2DC"
               strokeWidth="1"
-              className="th-box-draw"
+              className="th-box-draw stroke-[#E2E2DC] transition-colors duration-300 group-hover:stroke-[#C9D8D1]"
             />
             <path
               d={paths.leftHalfPath}
               pathLength={100}
-              stroke="#E2E2DC"
               strokeWidth="1"
-              className="th-box-draw"
+              className="th-box-draw stroke-[#E2E2DC] transition-colors duration-300 group-hover:stroke-[#C9D8D1]"
             />
             <path
               d={paths.orbitPath}
               pathLength={100}
               stroke="#1F6B4E"
-              strokeOpacity="0.24"
+              strokeOpacity="0.26"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeDasharray="11 89"
@@ -126,7 +124,7 @@ export function HeroTransmissionBox({ children }: HeroTransmissionBoxProps) {
               d={paths.orbitPath}
               pathLength={100}
               stroke="#2B8A66"
-              strokeOpacity="0.72"
+              strokeOpacity="0.76"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeDasharray="4 96"
@@ -134,13 +132,47 @@ export function HeroTransmissionBox({ children }: HeroTransmissionBoxProps) {
             />
           </svg>
 
+          {/* Subtle architectural corner ticks */}
+          <span
+            aria-hidden="true"
+            className="th-corner-tick pointer-events-none absolute -left-[3px] -top-[3px] h-1.5 w-1.5 text-[#D2D2CA] transition-colors duration-300 group-hover:text-accent/50"
+          >
+            <svg viewBox="0 0 6 6" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth="1">
+              <path d="M3 0V6M0 3H6" />
+            </svg>
+          </span>
+          <span
+            aria-hidden="true"
+            className="th-corner-tick pointer-events-none absolute -right-[3px] -top-[3px] h-1.5 w-1.5 text-[#D2D2CA] transition-colors duration-300 group-hover:text-accent/50"
+          >
+            <svg viewBox="0 0 6 6" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth="1">
+              <path d="M3 0V6M0 3H6" />
+            </svg>
+          </span>
+          <span
+            aria-hidden="true"
+            className="th-corner-tick pointer-events-none absolute -bottom-[3px] -left-[3px] h-1.5 w-1.5 text-[#D2D2CA] transition-colors duration-300 group-hover:text-accent/50"
+          >
+            <svg viewBox="0 0 6 6" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth="1">
+              <path d="M3 0V6M0 3H6" />
+            </svg>
+          </span>
+          <span
+            aria-hidden="true"
+            className="th-corner-tick pointer-events-none absolute -bottom-[3px] -right-[3px] h-1.5 w-1.5 text-[#D2D2CA] transition-colors duration-300 group-hover:text-accent/50"
+          >
+            <svg viewBox="0 0 6 6" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth="1">
+              <path d="M3 0V6M0 3H6" />
+            </svg>
+          </span>
+
           <span
             aria-hidden="true"
             className="th-orbit-runner pointer-events-none absolute left-0 top-0 flex h-2 w-2 items-center justify-center"
             style={{ offsetPath: `path("${paths.orbitPath}")` }}
           >
             <span className="th-hub-ring-initial absolute h-2.5 w-2.5 rounded-full border border-accent/60" />
-            <span className="th-hub-node block h-2 w-2 rounded-full bg-accent shadow-[0_0_0_3px_rgba(31,107,78,0.16)]" />
+            <span className="th-hub-node block h-2 w-2 rounded-full bg-accent shadow-[0_0_0_3px_rgba(31,107,78,0.16)] transition-shadow duration-300 group-hover:shadow-[0_0_0_5px_rgba(31,107,78,0.24)]" />
           </span>
         </>
       )}

@@ -162,11 +162,18 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
       <div className="mx-auto flex h-[72px] max-w-[1080px] items-center justify-between gap-4 px-6">
         <Link
           href="/"
-          className={`shrink-0 text-[17px] font-semibold tracking-[-0.02em] text-ink ${
+          className={`group inline-flex shrink-0 items-center gap-2.5 text-[17px] font-semibold tracking-[-0.02em] text-ink ${
             animateEntrance ? "th-arrive-down" : ""
           }`}
         >
-          TaxHoss
+          <span
+            aria-hidden="true"
+            className="relative inline-flex h-[26px] w-[26px] items-center justify-center rounded-[7px] bg-ink text-[11px] font-semibold tracking-[-0.06em] text-canvas transition-transform duration-200 group-hover:scale-[1.04]"
+          >
+            TH
+            <span className="absolute right-[3px] top-[3px] h-[4.5px] w-[4.5px] rounded-full bg-accent" />
+          </span>
+          <span>TaxHoss</span>
         </Link>
 
         <nav
