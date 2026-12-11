@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InteractiveTaxChat } from "@/components/InteractiveTaxChat";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import {
   COMPARISON_ROWS,
@@ -134,84 +135,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Floating Glass Workflow Preview Cards (Sphere Telemetry Motif) */}
-            <div className="mt-16 grid gap-4 md:grid-cols-3">
-              {/* Card 1: Chat Prompt */}
-              <div className="flex flex-col justify-between rounded-xl border border-white/15 bg-black/45 p-5 backdrop-blur-md">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-white/50">
-                      01 · User Prompt
-                    </span>
-                    <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[11px] text-white/75">
-                      ChatGPT / Claude
-                    </span>
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-white/90">
-                    &ldquo;File a 2026 Form 7004 extension for Acme Ventures LLC, EIN
-                    12-3456789, 100 Main St Austin TX 78701, Partnership 1065.&rdquo;
-                  </p>
-                </div>
-                <p className="mt-5 border-t border-white/10 pt-3 font-mono text-[11px] text-white/50">
-                  No account · No Form 8879-PE signature
-                </p>
-              </div>
-
-              {/* Card 2: MCP Real-Time Validation */}
-              <div className="flex flex-col justify-between rounded-xl border border-volt/30 bg-black/55 p-5 backdrop-blur-md">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-volt">
-                      02 · Remote MCP
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-volt">
-                      <span className="h-1.5 w-1.5 rounded-full bg-volt" />
-                      Stateless
-                    </span>
-                  </div>
-                  <div className="mt-4 space-y-2 font-mono text-xs">
-                    <p className="text-white/90">
-                      → validate_7004(ein=&quot;12-3456789&quot;)
-                    </p>
-                    <p className="text-white/65">✓ Name Control: ACME</p>
-                    <p className="text-white/65">✓ IRS Form Code: 09 (Form 1065)</p>
-                    <p className="text-white/65">✓ Extended Due Date: Sep 15</p>
-                  </div>
-                </div>
-                <p className="mt-5 border-t border-white/10 pt-3 font-mono text-[11px] text-volt/90">
-                  Zero PII stored during validation
-                </p>
-              </div>
-
-              {/* Card 3: Mobile Review & Apple Pay */}
-              <div className="flex flex-col justify-between rounded-xl border border-white/15 bg-black/45 p-5 backdrop-blur-md">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-white/50">
-                      03 · 1-Click Checkout
-                    </span>
-                    <span className="font-mono text-[11px] text-white/55">30m TTL</span>
-                  </div>
-                  <div className="mt-4 rounded-lg border border-white/10 bg-white/[0.04] p-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="truncate font-mono text-xs text-white/85">
-                        taxhoss.com/7004/tk_9f8a
-                      </span>
-                      <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-semibold text-night">
-                        Apple Pay {SITE_CONFIG.priceDisplay}
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-xs leading-relaxed text-white/60">
-                      Preview filled Form 7004 PDF + accept IRC §7216 consent → Direct IRS
-                      MeF transmission.
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-5 border-t border-white/10 pt-3 font-mono text-[11px] text-white/50">
-                  Official IRS Accepted PDF emailed
-                </p>
-              </div>
-            </div>
+            {/* Interactive Form 7004 Agent Chatbot (assistant-ui + Vercel AI Elements + Bolt.new pattern) */}
+            <InteractiveTaxChat />
 
             {/* Monochrome Ecosystem Strip */}
             <div className="mt-16 border-t border-white/10 pt-8">
