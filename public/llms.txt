@@ -55,6 +55,7 @@ TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents
 
 ## Machine-Readable Specs & Resources
 - [Home](https://www.taxhoss.com/): Tax Transmission Hub for AI Agents.
+- [IRS Form 7004 e-File API & Free Validation Sandbox](https://www.taxhoss.com/form-7004-api): Live zero-auth cURL quickstart, interactive sandbox, and TaxHoss vs. TaxBandits API vs. ExtensionPro comparison.
 - [Developers & Live Sandbox](https://www.taxhoss.com/developers): REST endpoints, live Form 7004 sandbox tester, and machine specs.
 - [Remote MCP Server Tool Spec](https://www.taxhoss.com/mcp-spec.json): JSON Schema definitions for `validate_7004`, `prepare_filing_draft`, and `check_status`.
 - [OpenAPI 3.1 Specification](https://www.taxhoss.com/openapi.json): REST endpoints for live validation, sandbox testing, and HTTP agents.

@@ -3,8 +3,8 @@
 Zero-dependency TypeScript/JavaScript **IRS Form 7004 Modernized e-File (MeF) pre-flight validator**, 4-character Business Name Control engine, IRC §7503 due-date calculator, and rejection-code lookup built for **AI agents, accounting platforms, and tax developers**.
 
 - **Try in browser (free, zero PII stored):** [taxhoss.com/form-7004-checker](https://www.taxhoss.com/form-7004-checker)
-- **Live zero-auth REST API:** `POST https://www.taxhoss.com/api/v1/7004/validate`
-- **Need IRS MeF electronic transmission?** [TaxHoss.com](https://www.taxhoss.com/developers) ($9 flat retail via hosted browser handoff, plus self-serve prepaid API keys for AI accounting & tax platforms — currently pre-launch pending IRS MeF certification).
+- **Live Form 7004 API & Free Sandbox:** [taxhoss.com/form-7004-api](https://www.taxhoss.com/form-7004-api) (`POST https://www.taxhoss.com/api/v1/7004/validate`)
+- **Need IRS MeF electronic transmission?** [TaxHoss Form 7004 e-File API](https://www.taxhoss.com/form-7004-api) ($9 flat retail via hosted browser handoff, plus self-serve prepaid API keys for AI accounting & tax platforms — currently pre-launch pending IRS MeF certification).
 
 ---
 
@@ -84,7 +84,8 @@ curl -X POST https://www.taxhoss.com/api/v1/7004/validate \
   }'
 ```
 
-Full OpenAPI 3.1 & MCP specs:
+Full API docs, OpenAPI 3.1 & MCP specs:
+- Form 7004 e-File API & Comparison: [taxhoss.com/form-7004-api](https://www.taxhoss.com/form-7004-api)
 - OpenAPI: `https://www.taxhoss.com/openapi.json`
 - Remote MCP Spec: `https://www.taxhoss.com/mcp-spec.json`
 - Python Remote MCP Server: [taxhoss/form-7004-mcp](https://github.com/taxhoss/form-7004-mcp)

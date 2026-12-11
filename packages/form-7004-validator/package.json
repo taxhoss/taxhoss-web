@@ -20,7 +20,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "node --test dist/test/validator.test.js"
+    "test": "node --test test/validator.test.mjs"
   },
   "keywords": [
     "irs",

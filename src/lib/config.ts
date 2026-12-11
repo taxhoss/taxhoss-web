@@ -100,6 +100,15 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
     lastModified: "2026-12-10",
   },
   {
+    href: "/form-7004-api",
+    section: "developers",
+    shortTitle: "Form 7004 API & Sandbox",
+    title: "IRS Form 7004 e-File API & Free Validation Sandbox",
+    description:
+      "Live zero-auth Form 7004 validation & sandbox API, cURL quickstart, and factual comparison of TaxHoss vs. TaxBandits API vs. ExtensionPro.",
+    lastModified: "2026-12-11",
+  },
+  {
     href: "/mef-security-and-privacy",
     section: "developers",
     shortTitle: "Security & MeF Compliance",
