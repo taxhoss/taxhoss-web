@@ -11,19 +11,37 @@ export const SITE_CONFIG = {
   priceDisplay: "$9",
   preLaunchBanner:
     "Early Access Waitlist — Pending IRS MeF Certification. Free Form 7004 validation & sandbox API are live; not yet an Authorized IRS e-file Provider.",
-  mcpEndpoint: "https://mcp.taxhoss.com/mcp",
+  mcpEndpoint: "https://www.taxhoss.com/api/mcp",
+  mcpWellKnownUrl: "https://www.taxhoss.com/.well-known/mcp.json",
+  llmsFullUrl: "https://www.taxhoss.com/llms-full.txt",
   validateEndpoint: "https://www.taxhoss.com/api/v1/7004/validate",
   sandboxDraftEndpoint: "https://www.taxhoss.com/api/v1/7004/draft",
+  githubOrgUrl: "https://github.com/taxhoss",
   githubRepo: "https://github.com/taxhoss/form-7004-mcp",
   validatorRepo: "https://github.com/taxhoss/form-7004-validator",
+  npmValidatorUrl: "https://www.npmjs.com/package/@taxhoss/form-7004-validator",
   indexNowKey: "d480acc613a04e438dd40b4512756e75",
+  reviewer: {
+    name: "James Speroni",
+    credential: "CPA",
+    licenseNumber: "51700",
+    jurisdiction: "VA",
+    displayTitle: "James Speroni, CPA",
+    displayCredential: "Virginia CPA License #51700",
+    lastReviewed: "December 11, 2026",
+  },
 } as const;
 
-export type NavSectionSlug =
+export type PrimaryNavSectionSlug =
   | "forms"
+  | "how-it-works"
+  | "humans"
+  | "ai";
+
+export type NavSectionSlug =
+  | PrimaryNavSectionSlug
   | "developers"
   | "transmission-guides"
-  | "ai"
   | "articles";
 
 export interface NavSection {
@@ -42,6 +60,30 @@ export const NAV_SECTIONS: NavSection[] = [
       "Supported IRS business tax extension forms: Form 1065, Form 1120-S, and Form 1120.",
   },
   {
+    slug: "how-it-works",
+    href: "/how-it-works",
+    label: "How it Works",
+    description:
+      "AI prepares. TaxHoss transmits. See how validation, taxpayer review, IRC §7216 consent, and IRS MeF transmission work.",
+  },
+  {
+    slug: "humans",
+    href: "/humans",
+    label: "Humans",
+    description:
+      "Plain-English IRS extension guides, deadlines, Name Control lookup, and free pre-flight validation for business owners.",
+  },
+  {
+    slug: "ai",
+    href: "/ai",
+    label: "AI Agents",
+    description:
+      "AI Hub - Extensions, caller specifications, live Form 7004 validation endpoints, and machine-readable MCP discovery specs.",
+  },
+];
+
+const LEGACY_SECTIONS: NavSection[] = [
+  {
     slug: "developers",
     href: "/developers",
     label: "Developers",
@@ -54,13 +96,6 @@ export const NAV_SECTIONS: NavSection[] = [
     label: "Transmission Guides",
     description:
       "Pre-flight IRS MeF validation tools and transmission readiness guides.",
-  },
-  {
-    slug: "ai",
-    href: "/ai",
-    label: "AI",
-    description:
-      "AI agent caller guides, live Form 7004 sandbox, and machine-readable discovery specs.",
   },
   {
     slug: "articles",
@@ -160,7 +195,9 @@ export function getGuidesBySection(section: NavSectionSlug): ReferenceGuide[] {
 }
 
 export function getNavSection(slug: NavSectionSlug): NavSection {
-  const match = NAV_SECTIONS.find((section) => section.slug === slug);
+  const match = [...NAV_SECTIONS, ...LEGACY_SECTIONS].find(
+    (section) => section.slug === slug
+  );
   if (!match) {
     throw new Error(`Unknown nav section: ${slug}`);
   }
@@ -218,24 +255,32 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
     provider: "TaxHoss.com",
     price: `${SITE_CONFIG.priceDisplay} flat`,
     accountRequired: "No account (or API key for platforms)",
-    chatbotMcp: "Free validate_7004 + Remote MCP & REST",
+    chatbotMcp: "Live Streamable HTTP MCP + free REST validator",
     checkout: "Hosted web review + Apple Pay / Stripe",
-    transmission: "Direct IRS MeF A2A",
+    transmission: "Direct IRS MeF A2A (post-cert)",
     highlight: true,
   },
   {
-    provider: "TaxBandits",
-    price: "$19.95",
+    provider: "GrantExtension",
+    price: "$9.95",
     accountRequired: "Account + login",
-    chatbotMcp: "API console + OAuth keys",
+    chatbotMcp: "None",
     checkout: "Web form + card",
     transmission: "Direct IRS MeF",
   },
   {
-    provider: "ExpressExtension",
+    provider: "EZExtension (Zenwork)",
+    price: "$9.99",
+    accountRequired: "Account + login",
+    chatbotMcp: "Zenwork REST API (no MCP)",
+    checkout: "Web form + card",
+    transmission: "Direct IRS MeF",
+  },
+  {
+    provider: "TaxBandits / ExpressExtension",
     price: "$19.95",
     accountRequired: "Account + login",
-    chatbotMcp: "None",
+    chatbotMcp: "OAuth REST API (TaxBandits) / None",
     checkout: "Web form + card",
     transmission: "Direct IRS MeF",
   },

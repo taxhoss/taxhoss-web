@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
+import { ReviewerBanner } from "@/components/ReviewerBanner";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -162,36 +163,7 @@ export default function FaqPage() {
             Form 7004 tax extension with TaxHoss.
           </p>
 
-          {/* Accuracy & Technical Verification Callout */}
-          <aside
-            aria-label="Technical verification"
-            className="mt-8 flex items-center justify-center gap-3.5 rounded-[10px] border border-line bg-surface/75 px-4 py-3 text-left"
-          >
-            <span
-              aria-hidden="true"
-              className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-semibold tracking-[-0.06em] text-canvas"
-            >
-              TH
-              <span className="absolute right-[5px] top-[5px] h-[6px] w-[6px] rounded-full bg-accent" />
-            </span>
-            <div className="text-[13.5px] leading-[1.4] sm:text-[14.5px]">
-              <p className="text-ink">
-                Verified against{" "}
-                <Link
-                  href="/mef-security-and-privacy"
-                  className="font-semibold text-accent underline-offset-4 hover:underline"
-                >
-                  IRS Form 7004 &amp; MeF Pub. 4163 specs
-                </Link>{" "}
-                <span className="text-muted">
-                  &middot; Pre-launch pending IRS e-file certification
-                </span>
-              </p>
-              <p className="mt-0.5 text-[12.5px] text-muted sm:text-[13px]">
-                Last reviewed December 11, 2026
-              </p>
-            </div>
-          </aside>
+          <ReviewerBanner />
         </header>
 
         {/* Single-Card Collapsible FAQ List */}

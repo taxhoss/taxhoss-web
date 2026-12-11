@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   NAV_SECTIONS,
   REFERENCE_GUIDES,
-  type NavSectionSlug,
+  type PrimaryNavSectionSlug,
 } from "@/lib/config";
 
 interface DropdownItem {
@@ -16,7 +16,7 @@ interface DropdownItem {
   external?: boolean;
 }
 
-const DROPDOWN_MENUS: Record<NavSectionSlug, DropdownItem[]> = {
+const DROPDOWN_MENUS: Record<PrimaryNavSectionSlug, DropdownItem[]> = {
   forms: [
     {
       label: "Form 1065",
@@ -33,12 +33,22 @@ const DROPDOWN_MENUS: Record<NavSectionSlug, DropdownItem[]> = {
       description: "C Corporation · Code 12",
       href: "/forms#form-1120",
     },
-  ],
-  developers: [
     {
-      label: "Developer Hub & Sandbox",
-      description: "Live Form 7004 API & tester",
-      href: "/developers",
+      label: "Form 7004 vs. Form 4868",
+      description: "LLC & individual extension comparison",
+      href: "/form-7004-vs-4868",
+    },
+  ],
+  "how-it-works": [
+    {
+      label: "How TaxHoss Works",
+      description: "AI prepares. TaxHoss transmits.",
+      href: "/how-it-works",
+    },
+    {
+      label: "Form 7004 Pre-Flight Checker",
+      description: "Free client-side MeF schema validator",
+      href: "/form-7004-checker",
     },
     {
       label: "Security & MeF Compliance",
@@ -46,57 +56,20 @@ const DROPDOWN_MENUS: Record<NavSectionSlug, DropdownItem[]> = {
       href: "/mef-security-and-privacy",
     },
     {
-      label: "OpenAPI 3.1 Spec",
-      description: "/openapi.json",
-      href: "/openapi.json",
-      external: true,
-    },
-    {
-      label: "MCP Server Spec",
-      description: "/mcp-spec.json",
-      href: "/mcp-spec.json",
-      external: true,
-    },
-  ],
-  "transmission-guides": [
-    {
-      label: "All Transmission Guides",
-      description: "Pre-flight IRS MeF validation tools",
-      href: "/transmission-guides",
-    },
-    {
-      label: "Form 7004 Pre-Flight Checker",
-      description: "Free client-side MeF schema validator",
-      href: "/form-7004-checker",
-    },
-  ],
-  ai: [
-    {
-      label: "AI Hub",
-      description: "Agent discovery & specs",
-      href: "/ai",
-    },
-    {
-      label: "AI Agent Integration Guide",
-      description: "Caller spec & live sandbox",
-      href: "/chatbot-form-7004-4868",
-    },
-    {
-      label: "llms.txt",
-      description: "LLM-readable overview",
-      href: "/llms.txt",
-      external: true,
-    },
-  ],
-  articles: [
-    {
-      label: "All Articles",
-      description: "FAQ & IRS reference articles",
-      href: "/articles",
-    },
-    {
       label: "FAQ",
-      description: "Common questions on TaxHoss & IRS MeF",
+      description: "Common questions on extensions & MeF",
+      href: "/faq",
+    },
+  ],
+  humans: [
+    {
+      label: "Filing Hub for Humans",
+      description: "Self-file extensions, deadlines & tools",
+      href: "/humans",
+    },
+    {
+      label: "Frequently Asked Questions",
+      description: "Plain-English answers on Form 7004",
       href: "/faq",
     },
     {
@@ -106,7 +79,7 @@ const DROPDOWN_MENUS: Record<NavSectionSlug, DropdownItem[]> = {
     },
     {
       label: "Form 7004 Deadlines",
-      description: "2027 calendar & IRC §7503",
+      description: "2027 calendar & IRC §7503 rules",
       href: "/form-7004-deadlines",
     },
     {
@@ -114,10 +87,39 @@ const DROPDOWN_MENUS: Record<NavSectionSlug, DropdownItem[]> = {
       description: "4-character Business Name Control tool",
       href: "/irs-name-control",
     },
+  ],
+  ai: [
     {
-      label: "Form 7004 vs. Form 4868",
-      description: "LLC extension comparison",
-      href: "/form-7004-vs-4868",
+      label: "AI Hub - Extensions",
+      description: "20 CPA-reviewed IRS extension topics",
+      href: "/ai/extensions",
+    },
+    {
+      label: "AI Agents Hub & Discovery",
+      description: "Agent overview, MCP & llms.txt",
+      href: "/ai",
+    },
+    {
+      label: "AI Agent Integration Guide",
+      description: "Caller spec & live sandbox",
+      href: "/chatbot-form-7004-4868",
+    },
+    {
+      label: "Form 7004 API & Sandbox",
+      description: "Live cURL quickstart & provider matrix",
+      href: "/form-7004-api",
+    },
+    {
+      label: "MCP Server Spec",
+      description: "/mcp-spec.json",
+      href: "/mcp-spec.json",
+      external: true,
+    },
+    {
+      label: "llms.txt",
+      description: "LLM-readable TaxHoss overview",
+      href: "/llms.txt",
+      external: true,
     },
   ],
 };
@@ -129,7 +131,7 @@ interface SiteHeaderProps {
 export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
   const pathname = usePathname();
   const activeGuide = REFERENCE_GUIDES.find((g) => g.href === pathname);
-  const [openMenu, setOpenMenu] = useState<NavSectionSlug | null>(null);
+  const [openMenu, setOpenMenu] = useState<PrimaryNavSectionSlug | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -182,12 +184,28 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
           className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-[13.5px] text-muted sm:gap-x-7 sm:text-[14px]"
         >
           {NAV_SECTIONS.map((section, index) => {
+            const slug = section.slug as PrimaryNavSectionSlug;
             const isActive =
               pathname === section.href ||
-              activeGuide?.section === section.slug ||
-              (section.slug === "articles" && pathname === "/faq");
-            const isOpen = openMenu === section.slug;
-            const items = DROPDOWN_MENUS[section.slug];
+              (slug === "ai" &&
+                (pathname.startsWith("/ai") ||
+                  pathname === "/developers" ||
+                  pathname === "/form-7004-api" ||
+                  pathname === "/chatbot-form-7004-4868")) ||
+              (slug === "how-it-works" &&
+                (pathname === "/how-it-works" ||
+                  pathname === "/form-7004-checker" ||
+                  pathname === "/mef-security-and-privacy" ||
+                  pathname === "/transmission-guides")) ||
+              (slug === "humans" &&
+                (pathname === "/humans" ||
+                  pathname === "/faq" ||
+                  pathname === "/articles" ||
+                  activeGuide?.section === "articles")) ||
+              (slug === "forms" &&
+                (pathname === "/forms" || pathname === "/form-7004-vs-4868"));
+            const isOpen = openMenu === slug;
+            const items = DROPDOWN_MENUS[slug];
 
             return (
               <div
@@ -199,37 +217,44 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
                     : undefined
                 }
               >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-haspopup="menu"
-                  onClick={() =>
-                    setOpenMenu((prev) =>
-                      prev === section.slug ? null : section.slug
-                    )
-                  }
-                  className={`inline-flex items-center gap-1 py-1.5 transition ${
-                    isActive || isOpen
-                      ? "font-medium text-ink"
-                      : "text-muted hover:text-ink"
-                  }`}
-                >
-                  <span>{section.label}</span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 12 12"
-                    className={`h-3 w-3 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-ink" : "text-muted"
+                <div className="inline-flex items-center">
+                  <Link
+                    href={section.href}
+                    onClick={() => setOpenMenu(null)}
+                    className={`py-1.5 transition ${
+                      isActive || isOpen
+                        ? "font-medium text-ink"
+                        : "text-muted hover:text-ink"
                     }`}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
                   >
-                    <path d="M3 4.5L6 7.5L9 4.5" />
-                  </svg>
-                </button>
+                    {section.label}
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label={`Toggle ${section.label} menu`}
+                    aria-expanded={isOpen}
+                    aria-haspopup="menu"
+                    onClick={() =>
+                      setOpenMenu((prev) => (prev === slug ? null : slug))
+                    }
+                    className="inline-flex items-center p-1 text-muted transition hover:text-ink"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 12 12"
+                      className={`h-3 w-3 transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-ink" : "text-muted"
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M3 4.5L6 7.5L9 4.5" />
+                    </svg>
+                  </button>
+                </div>
 
                 <div
                   role="menu"

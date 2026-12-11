@@ -7,6 +7,7 @@ interface FaqSectionProps {
   heading?: string;
   items: FaqItem[];
   defaultOpenIndices?: number[];
+  emitJsonLd?: boolean;
   className?: string;
 }
 
@@ -15,6 +16,7 @@ export function FaqSection({
   heading = "Frequently asked questions",
   items,
   defaultOpenIndices = [],
+  emitJsonLd = true,
   className = "",
 }: FaqSectionProps) {
   const faqJsonLd = {
@@ -32,10 +34,12 @@ export function FaqSection({
 
   return (
     <section id={id} className={className}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      {emitJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
       {heading ? (
         <h2 className="mb-4 text-[14px] font-medium text-muted">{heading}</h2>
       ) : null}

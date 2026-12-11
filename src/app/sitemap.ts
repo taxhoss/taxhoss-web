@@ -20,6 +20,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     })),
     {
+      url: `${baseUrl}/ai/extensions`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/developers`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/transmission-guides`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/articles`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/faq`,
       lastModified: LAST_UPDATED,
       changeFrequency: "monthly",
@@ -31,23 +55,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    {
-      url: `${baseUrl}/llms.txt`,
-      lastModified: LAST_UPDATED,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/mcp-spec.json`,
-      lastModified: LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/openapi.json`,
-      lastModified: LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
   ];
 }
