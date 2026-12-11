@@ -174,6 +174,7 @@ export default function Form7004CostComparisonPage() {
         label: "Information Hub — Extensions",
         href: "/information-hub/extensions",
       }}
+      takeaway="Compare flat per-filing fees and account requirements before filing a standalone $0 extension—avoid tax-suite subscriptions when you only need transmission."
       wide
       faqs={FAQS}
     >

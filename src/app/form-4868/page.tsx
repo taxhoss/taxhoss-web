@@ -92,6 +92,7 @@ export default function Form4868GuidePage() {
         label: "Information Hub — Extensions",
         href: "/information-hub/extensions",
       }}
+      takeaway="Pay estimated tax via IRS Direct Pay marked 'Extension' by April 15, or e-file a $0 Form 4868 to eliminate 5% monthly late-filing penalties."
       faqs={FAQS}
     >
       <aside className="rounded-[12px] border border-line bg-surface p-5 text-[14px]">

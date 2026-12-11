@@ -78,6 +78,7 @@ export default function StateBusinessTaxExtensionsPage() {
         label: "Information Hub — Extensions",
         href: "/information-hub/extensions",
       }}
+      takeaway="Check your state's conformity row below before the due date—especially if operating in TX, NY, NJ, FL, DE, or CA."
       wide
       faqs={FAQS}
     >

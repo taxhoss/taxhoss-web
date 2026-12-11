@@ -107,6 +107,7 @@ export default function Form7004RejectionCodesPage() {
         label: "Information Hub — Extensions",
         href: "/information-hub/extensions",
       }}
+      takeaway="Confirm your exact CP 575 or Letter 147C legal name before filing, and retransmit within 5 calendar days if IRS MeF rejects your extension."
       wide
       faqs={FAQS}
     >

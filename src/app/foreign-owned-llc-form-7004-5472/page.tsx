@@ -89,6 +89,7 @@ export default function ForeignOwnedLlcPage() {
         label: "Information Hub — Extensions",
         href: "/information-hub/extensions",
       }}
+      takeaway="File Form 7004 Code 12 marked 'Foreign-owned U.S. DE' via the IRS Form 5472 fax or mail unit by April 15."
       faqs={FAQS}
     >
       <aside className="rounded-[12px] border border-line bg-surface p-5 text-[14px]">

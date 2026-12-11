@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import Link from "next/link";
+import { BottomLineCallout } from "@/components/BottomLineCallout";
 
 export interface FaqLink {
   label: string;
@@ -15,6 +16,7 @@ export interface FaqItem {
   id?: string;
   question: string;
   answer: string;
+  takeaway?: string;
   supportStatus?: SupportStatus;
   supportNote?: string;
   links?: FaqLink[];
@@ -179,6 +181,13 @@ export function FaqAccordion({
                     ) : null}
 
                     <p>{item.answer}</p>
+
+                    {item.takeaway ? (
+                      <BottomLineCallout
+                        text={item.takeaway}
+                        className="mt-3.5"
+                      />
+                    ) : null}
 
                     {(item.links && item.links.length > 0) || item.id ? (
                       <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[14px]">

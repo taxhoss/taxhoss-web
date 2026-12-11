@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
 import { ReviewerBanner } from "@/components/ReviewerBanner";
+import { BottomLineCallout } from "@/components/BottomLineCallout";
 
 interface ReferenceLayoutProps {
   currentPath: string;
@@ -18,6 +19,7 @@ interface ReferenceLayoutProps {
   datePublished?: string;
   parentBreadcrumb?: { label: string; href: string };
   showReviewer?: boolean;
+  takeaway?: string;
   wide?: boolean;
   faqs: FaqItem[];
   children: React.ReactNode;
@@ -32,6 +34,7 @@ export function ReferenceLayout({
   datePublished,
   parentBreadcrumb,
   showReviewer = true,
+  takeaway,
   wide = false,
   faqs,
   children,
@@ -163,6 +166,7 @@ export function ReferenceLayout({
 
         {/* Main Reference Content */}
         <article className="mt-10 space-y-12 text-[15px] leading-[1.7] text-ink">
+          {takeaway ? <BottomLineCallout text={takeaway} /> : null}
           {children}
         </article>
 
