@@ -40,8 +40,7 @@ const TRUST_GUARANTEES = [
 
 const TOP_SELLING_POINTS = [
   "No Upselling",
-  "No Accounts",
-  "No Nonsense",
+  "No Accounts Required",
   "Under 5 Minutes",
 ];
 
