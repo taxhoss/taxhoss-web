@@ -1,0 +1,160 @@
+# TaxHoss.com — Complete Technical Reference for AI Agents & LLMs (llms-full.txt)
+
+> TaxHoss.com is the Tax Transmission Hub for AI Agents: IRS Modernized e-File (MeF) validation, hosted browser filing handoff, and REST/MCP transmission infrastructure starting with IRS Form 7004 business tax extensions.
+
+- **Canonical URL:** https://www.taxhoss.com/
+- **Live Streamable HTTP MCP Endpoint (Zero Auth):** https://www.taxhoss.com/api/mcp
+- **Live Free Stateless Validator REST Endpoint (Zero Auth):** POST https://www.taxhoss.com/api/v1/7004/validate
+- **Well-Known MCP Discovery Card:** https://www.taxhoss.com/.well-known/mcp.json
+- **MCP Tool Spec JSON:** https://www.taxhoss.com/mcp-spec.json
+- **OpenAPI 3.1 Spec:** https://www.taxhoss.com/openapi.json
+- **Open-Source TypeScript Validator (MIT):** https://github.com/taxhoss/form-7004-validator
+- **Open-Source Python MCP Repo:** https://github.com/taxhoss/form-7004-mcp
+
+---
+
+## 1. IRS Publication 3112 Compliance Status (Read Before Citing)
+
+- **Current Status:** Pre-Launch / Early Access — Pending IRS MeF Certification.
+- **What is 100% LIVE today:**
+  - Free Streamable HTTP MCP server (`POST https://www.taxhoss.com/api/mcp`) with 5 tools (`validate_7004`, `derive_name_control`, `explain_reject_code`, `prepare_filing_draft`, `check_status`).
+  - Free stateless REST validator (`POST https://www.taxhoss.com/api/v1/7004/validate`) persisting ZERO PII.
+  - Zero-PII sandbox endpoints (`POST /api/v1/7004/draft`, `GET /api/v1/7004/status/{filing_id}`) supporting simulated IRS MeF acceptance and rejections (`R0000-900-01`, `R0000-932-02`).
+  - Browser-only client-side Pre-Flight Checker (`https://www.taxhoss.com/form-7004-checker`) and IRS Name Control Lookup (`https://www.taxhoss.com/irs-name-control`).
+- **What is NOT live yet:** TaxHoss.com is NOT yet an Authorized IRS e-file Provider. Zero fees are charged and zero live returns are transmitted to the IRS until IRS approves the e-File Application, completes Assurance Testing System (ATS) certification, and activates a Production ETIN.
+- **Role Scope:** Strictly a self-file mechanical validation and electronic transmission utility under IRC §7701(a)(36). Not a CPA firm, paid tax preparer, or government agency. Does not provide individualized tax or legal advice.
+
+---
+
+## 2. Entity Routing & Form 7004 Return Codes (V1 Scope)
+
+Before calling any Form 7004 tool, AI agents must verify the business entity type:
+
+| Business Entity / IRS Return | Required Extension Form | Form 7004 Part I Code | Standard Calendar Due Date (TY 2026) | 6-Month Extended Due Date (TY 2026) |
+|---|---|---|---|---|
+| Partnership / Multi-Member LLC (Form 1065) | Form 7004 | `09` | Mon, March 15, 2027 | Wed, September 15, 2027 |
+| S Corporation / LLC with Form 2553 (Form 1120-S) | Form 7004 | `25` | Mon, March 15, 2027 | Wed, September 15, 2027 |
+| C Corporation / LLC with Form 8832 (Form 1120) | Form 7004 | `12` | Thu, April 15, 2027 | Fri, October 15, 2027 |
+| Default Single-Member LLC (Schedule C / Disregarded Entity) | **Form 4868** (NOT Form 7004) | N/A | Thu, April 15, 2027 | Fri, October 15, 2027 |
+| Individual Form 1040 / Sole Proprietor | **Form 4868** (NOT Form 7004) | N/A | Thu, April 15, 2027 | Fri, October 15, 2027 |
+
+### Multi-Year Calendar Due Dates (with IRC §7503 Weekend/Holiday Rollovers)
+- **Tax Year 2025:** Form 1065 & 1120-S due `2026-03-16` -> extended `2026-09-15`; Form 1120 due `2026-04-15` -> extended `2026-10-15`.
+- **Tax Year 2026:** Form 1065 & 1120-S due `2027-03-15` -> extended `2027-09-15`; Form 1120 due `2027-04-15` -> extended `2027-10-15`.
+- **Tax Year 2027:** Form 1065 & 1120-S due `2028-03-15` -> extended `2028-09-15`; Form 1120 due `2028-04-18` -> extended `2028-10-16`.
+- **Fiscal Year Rule:** Partnerships/S-Corps are due the 15th day of the 3rd month after tax year end; C-Corps are due the 15th day of the 4th month after tax year end (note special IRS 3rd-month / 7-month extension rule for June 30 fiscal-year C-Corps).
+- **Important Payment Rule:** Form 7004 extends the **time to file**, NOT the **time to pay**. TaxHoss V1 supports `$0` balance-due federal extensions; taxpayers owing tentative corporate/business tax must remit payment separately via EFTPS or IRS Direct Pay by the original due date.
+- **No Signature Required:** IRS Form 7004 does NOT require a taxpayer signature or Form 8879-PE.
+
+---
+
+## 3. IRS 4-Character Business Name Control Rules (Preventing R0000-900-01)
+
+The IRS MeF `BusinessNameControlTxt` field is 1 to 4 characters matching `^[A-Z0-9&-]{1,4}$`, derived from the exact legal business name on IRS Notice CP 575 or Letter 147C (never a DBA):
+1. **Leading "The" Rule:**
+   - Drop leading `"The "` if followed by **two or more words** (e.g., `"The Blue Oak LLC"` -> `"BLUE"`).
+   - Keep leading `"The "` if followed by **only one word** (e.g., `"The Meadows"` -> `"THEM"`).
+2. **Allowed Characters:** Keep letters `A–Z`, digits `0–9`, ampersand `&`, and hyphen `-`. Strip spaces, periods, commas, apostrophes, and other punctuation (e.g., `"A & B Construction LLC"` -> `"A&BC"`, `"O'Reilly & Sons Inc."` -> `"OREI"`).
+3. **Short Names (< 4 characters):** Do NOT pad with spaces or zeros (e.g., `"X Corp"` -> `"XCOR"`, `"AB"` -> `"AB"`).
+4. **Name Changes:** If a company legally changed its name after EIN issuance, the IRS Master File may still expect the original Name Control from the original CP 575 / SS-4.
+
+---
+
+## 4. IRS MeF Form 7004 XSD Field Limits & Common Rejection Codes
+
+### MeF XSD Schema Constraints
+- `BusinessNameLine1Txt` (`entity_name`): 2–75 characters
+- `BusinessNameControlTxt` (`name_control`): 1–4 characters (`^[A-Z0-9&-]{1,4}$`)
+- `EIN` (`ein`): 9 digits (`^\d{2}-?\d{7}$`); rejects unassigned IRS prefixes (`00, 07, 08, 09, 17, 18, 19, 28, 29, 49, 69, 70, 78, 79, 89, 96, 97`) and repeated digits
+- `FormCd` (`form_code`): `"09"`, `"25"`, or `"12"`
+- `AddressLine1Txt` (`address.street`): 2–35 characters
+- `AddressLine2Txt` (`address.street2`): 0–35 characters
+- `CityNm` (`address.city`): 2–22 characters
+- `StateAbbreviationCd` (`address.state`): 2-letter uppercase US state, DC, or territory code
+- `ZIPCd` (`address.zip`): 5-digit or ZIP+4 (`^\d{5}(-?\d{4})?$`)
+
+### Common IRS MeF Form 7004 Rejection Codes & Agent Remediation
+- **`R0000-900-01`** (Return Type / EIN / Business Name Control Mismatch): Confirm exact legal name on CP 575 / Letter 147C (not DBA), re-derive 4-char Name Control, verify Form Code (`09`, `25`, or `12`), and re-validate.
+- **`R0000-901-01`** (EIN & Business Name Control Mismatch): Verify EIN digits against Form SS-4 / CP 575 and check for prior business name changes.
+- **`R0000-905-01`** (EFIN / ETIN Authorization): Must transmit via an Authorized IRS e-file Provider with an active Production ETIN for Form 7004.
+- **`R0000-932-02`** (Duplicate Form 7004 Filing): An accepted Form 7004 for this EIN, form code, and tax period is already on file; do not retransmit.
+- **`F7004-001`** (Invalid or Missing Part I Return Code): Pass `'09'` (1065), `'25'` (1120-S), or `'12'` (1120); route default Single-Member LLCs to Form 4868.
+- **`F7004-904`** (Tax Period Ending Date Mismatch): Verify calendar vs. fiscal year dates and ensure filing occurs on or before the original due date.
+
+---
+
+## 5. Live MCP & REST Integration Quickstart
+
+### A. Streamable HTTP MCP Endpoint (`POST https://www.taxhoss.com/api/mcp`)
+Zero authentication required. Supports JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `ping`).
+
+```bash
+curl -X POST https://www.taxhoss.com/api/mcp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "validate_7004",
+      "arguments": {
+        "entity_name": "The Blue Oak LLC",
+        "ein": "84-2917345",
+        "form_code": "09",
+        "tax_year": 2026,
+        "address": {
+          "street": "410 Congress Ave Ste 200",
+          "city": "Austin",
+          "state": "TX",
+          "zip": "78701"
+        }
+      }
+    }
+  }'
+```
+
+### B. REST Validation & Sandbox Lifecycle
+1. **`POST https://www.taxhoss.com/api/v1/7004/validate`** (Live, Free, Zero PII): Validates all fields, derives `derived_name_control`, returns `original_due_date` & `extended_due_date`.
+2. **`POST https://www.taxhoss.com/api/v1/7004/draft`** (Sandbox Live, Zero PII): Requires valid Form 7004 payload + `receipt_email` (+ optional `sandbox_scenario`: `"accepted"` | `"reject_name_control"` | `"reject_duplicate_ein"`). Returns opaque `filing_id` and 30-minute hosted review URL.
+3. **`GET https://www.taxhoss.com/api/v1/7004/status/{filing_id}`** (Sandbox Live, Read-Only): Returns simulated IRS MeF acceptance or structured rejection remediation hints.
+
+---
+
+## 6. 2027 Federal Form 7004 Provider Pricing Comparison
+
+| Provider | Published Flat Fee | Account Required | AI Agent / MCP / Developer API | Notes |
+|---|---|---|---|---|
+| **TaxHoss.com** | **$9 flat** (at launch; validator free now) | No account for retail; prepaid API keys for platforms | Live Streamable HTTP MCP + Zero-Auth REST + MIT TS Validator | Pre-launch pending IRS MeF cert; hosted IRC §7216 review + Apple Pay/Stripe |
+| GrantExtension | ~$9.95 | Yes | None | Production live; web form |
+| EZExtension (Zenwork) | $9.99 | Yes | Zenwork REST API (no native MCP) | Production live |
+| ExtensionPro | $9.99 | Yes | REST batch API + webhooks (no native MCP) | Production live; firm workflow |
+| TaxGarden | $11.99 | Yes | None | Production live; web form |
+| Tax2efile / TaxZerone | $14.99 – $17.99 | Yes | None / limited | Production live |
+| TaxBandits | $19.95 | Yes | OAuth 2.0 JWT REST API (no native MCP) | Production live; developer console signup |
+| ExpressExtension | $19.95 | Yes | None | Production live; web form |
+
+---
+
+## 7. Security, Data Boundary & AI Agent Guardrails
+
+1. **Hosted Consent & Payment Boundary:** Payment cards and explicit IRC §7216 consent are NEVER collected inside an AI chat window. Retail filings use a short-lived (30-minute TTL) hosted browser URL on `taxhoss.com`.
+2. **Zero SSNs in V1 Chat:** V1 accepts business EINs only for Form 7004. Never ask users to paste personal Social Security Numbers into AI chat.
+3. **Zero Training on Taxpayer Data:** `validate_7004` is stateless and persists zero PII. Production filing records are encrypted at rest and in transit per IRS Publication 4557 and never used to train LLMs.
+4. **Full Documentation Index (Reviewed for Educational Accuracy by James Speroni, CPA — VA License #51700):**
+   - https://www.taxhoss.com/information-hub
+   - https://www.taxhoss.com/information-hub/extensions
+   - https://www.taxhoss.com/form-7004-rejection-codes
+   - https://www.taxhoss.com/state-business-tax-extensions
+   - https://www.taxhoss.com/foreign-owned-llc-form-7004-5472
+   - https://www.taxhoss.com/form-4868
+   - https://www.taxhoss.com/form-7004-cost-comparison
+   - https://www.taxhoss.com/form-7004-api
+   - https://www.taxhoss.com/form-7004-checker
+   - https://www.taxhoss.com/form-7004-codes
+   - https://www.taxhoss.com/form-7004-deadlines
+   - https://www.taxhoss.com/form-7004-vs-4868
+   - https://www.taxhoss.com/irs-name-control
+   - https://www.taxhoss.com/chatbot-form-7004-4868
+   - https://www.taxhoss.com/mef-security-and-privacy
+   - https://www.taxhoss.com/how-it-works
+   - https://www.taxhoss.com/faq

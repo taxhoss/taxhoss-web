@@ -4,9 +4,10 @@
 
 ## Status (IRS Pub. 3112 Notice)
 - Current status: **Pre-Launch / Early Access — Pending IRS MeF Certification**.
-- Live today: Free stateless `validate_7004` REST endpoint (`POST https://www.taxhoss.com/api/v1/7004/validate`) and zero-PII sandbox endpoints (`POST /api/v1/7004/draft`, `GET /api/v1/7004/status/{filing_id}`).
+- Live today: Free Streamable HTTP MCP server (`POST https://www.taxhoss.com/api/mcp`), free stateless `validate_7004` REST endpoint (`POST https://www.taxhoss.com/api/v1/7004/validate`), and zero-PII sandbox endpoints (`POST /api/v1/7004/draft`, `GET /api/v1/7004/status/{filing_id}`).
 - TaxHoss.com is NOT yet an Authorized IRS e-file Provider. Live IRS e-file transmission opens only after IRS e-Services e-File Application approval, ATS testing completion, and Production ETIN activation.
 - Canonical site: https://www.taxhoss.com/
+- Complete single-file reference for LLMs: https://www.taxhoss.com/llms-full.txt
 
 ## What TaxHoss.com Does
 TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents, accounting platforms, and self-file business owners:
@@ -18,11 +19,16 @@ TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents
 - **Form 1065** (Partnership / Multi-Member LLC) — IRS Form Code `09` (Tax Year 2026 due Mon, March 15, 2027 -> Extended to Wed, September 15, 2027)
 - **Form 1120-S** (S Corporation) — IRS Form Code `25` (Tax Year 2026 due Mon, March 15, 2027 -> Extended to Wed, September 15, 2027)
 - **Form 1120** (C Corporation) — IRS Form Code `12` (Tax Year 2026 due Thu, April 15, 2027 -> Extended to Fri, October 15, 2027)
-- **Planned V2 — Form 4868** (Individual / Single-Member LLC Schedule C extension, due Thu, April 15, 2027 -> Extended to Fri, October 15, 2027; SSN collected only on hosted TLS page, never inside AI chat).
+- **Planned V2 — Form 4868** ($5 flat, no subscription; Individual / Single-Member LLC Schedule C extension, due Thu, April 15, 2027 -> Extended to Fri, October 15, 2027; SSN collected only on hosted TLS page, never inside AI chat).
 
-### Pricing & Comparison
-- **TaxHoss.com**: Free `validate_7004` API; $9 flat per retail Form 7004 filing (hosted browser review + Apple Pay / Stripe, no account required); self-serve prepaid API keys for AI platforms; direct IRS MeF A2A transmission.
-- **TaxBandits**: $19.95 per filing (account signup required; developer console & OAuth keys required for API).
+### Pricing & Comparison (Published 2027 Federal Form 7004 Flat Fees)
+- **TaxHoss.com**: Free live `validate_7004` REST & Streamable HTTP MCP server (`https://www.taxhoss.com/api/mcp`); $9 flat per retail Form 7004 filing at launch (hosted browser review + Apple Pay / Stripe, no account required); self-serve prepaid API keys for AI platforms; direct IRS MeF A2A transmission (pending IRS certification).
+- **GrantExtension**: ~$9.95 per filing (account signup required; web-only, no MCP/API).
+- **EZExtension (Zenwork)**: $9.99 per filing (account signup required; Zenwork REST API available, no native MCP).
+- **ExtensionPro**: $9.99 per filing (firm account + REST batch API, no native MCP).
+- **TaxGarden**: $11.99 per filing (web-only).
+- **Tax2efile / TaxZerone**: $14.99 – $17.99 per filing (web-only).
+- **TaxBandits**: $19.95 per filing (account signup required; developer console & OAuth JWT keys required for REST API, no native MCP).
 - **ExpressExtension**: $19.95 per filing (account signup required; no agent/MCP integration).
 
 ## Standard AI Agent Flow
@@ -34,12 +40,17 @@ TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents
 
 ## Site Sections
 - [Forms](https://www.taxhoss.com/forms): Supported IRS business forms (Form 1065, Form 1120-S, Form 1120).
-- [Developers](https://www.taxhoss.com/developers): Live Form 7004 REST/MCP endpoints, OpenAPI spec, interactive sandbox tester, and IRS MeF security architecture.
-- [Transmission Guides](https://www.taxhoss.com/transmission-guides): Free IRS Form 7004 Pre-Flight Checker & MeF schema validator.
-- [AI](https://www.taxhoss.com/ai): Caller-facing AI agent integration guide, Remote MCP server spec, and LLM discovery files.
-- [Articles](https://www.taxhoss.com/articles): [FAQ](https://www.taxhoss.com/faq) and federal IRS Form 7004 & LLC extension reference articles.
+- [How it Works](https://www.taxhoss.com/how-it-works): 5-step *"AI prepares. TaxHoss transmits."* workflow.
+- [Information Hub](https://www.taxhoss.com/information-hub): CPA-reviewed IRS filing references (reviewed by James Speroni, CPA, VA License #51700), starting with [Information Hub — Extensions](https://www.taxhoss.com/information-hub/extensions) (20 topics).
+- [Other](https://www.taxhoss.com/other): Directory of tools, [FAQ](https://www.taxhoss.com/faq), [Developers](https://www.taxhoss.com/developers), and [AI discovery](https://www.taxhoss.com/ai).
 
 ## IRS Form 7004 & 4868 Reference Guides
+- [Information Hub — Extensions (20 CPA-Reviewed Topics)](https://www.taxhoss.com/information-hub/extensions): Master hub covering MeF rejection codes, 5-day perfection period, entity routing, penalties, state conformity, IRS Pub. 6186 statistics, and AI workflows.
+- [IRS Form 7004 MeF Rejection Codes & 5-Day Perfection Period](https://www.taxhoss.com/form-7004-rejection-codes): Lookup table (`R0000-900-01`, `R0000-194`, `F7004-905-01`, `R0000-500-01`), JSON recovery fixes, IRS Pub. 4163 5-day vs. 10-day rules, and CP 575 vs. Letter 147C.
+- [50-State Business Tax Extension Conformity Guide](https://www.taxhoss.com/state-business-tax-extensions): Searchable 50-state + DC Form 7004 conformity table highlighting CA, NY, TX Franchise Tax Form 05-164, NJ, FL, and DE traps.
+- [Foreign-Owned Single-Member LLC Extension Guide (Form 5472 + 1120)](https://www.taxhoss.com/foreign-owned-llc-form-7004-5472): Why Form 7004 Code 12 is mandatory by April 15 under Treas. Reg. §1.6038A-1 to avoid the $25,000 penalty (Not Supported in TaxHoss V1).
+- [IRS Form 4868 Complete Guide](https://www.taxhoss.com/form-4868): Individuals, Schedule C, domestic SMLLCs, IRS Direct Pay auto-extension payment rule, IRC §6651 & §6698/§6699 penalty math, and planned $5 flat filing.
+- [2027 Form 7004 & 4868 Cost Comparison + IRS Filing Statistics](https://www.taxhoss.com/form-7004-cost-comparison): Provider pricing matrix ($9 / $5 TaxHoss vs. incumbents) and multi-year IRS Pub. 6186 filing data (30.36M combined CY 2024 extensions).
 - [Free IRS Form 7004 Pre-Flight Checker](https://www.taxhoss.com/form-7004-checker): 100% client-side Form 7004 MeF schema validator checking EIN prefixes, 4-character Name Control, street/city character limits, Single-Member LLC traps, and IRC §7503 due dates.
 - [IRS Form 7004 Return Codes (09, 12, 25)](https://www.taxhoss.com/form-7004-codes): Lookup table for Form 7004 Part I codes and common LLC entity-type mistakes.
 - [Form 7004 Deadlines & 2027 Extension Calendar](https://www.taxhoss.com/form-7004-deadlines): Exact Tax Year 2026 due dates, fiscal-year rules, and IRC §7503 rollover guidance.
@@ -55,8 +66,11 @@ TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents
 
 ## Machine-Readable Specs & Resources
 - [Home](https://www.taxhoss.com/): Tax Transmission Hub for AI Agents.
+- [Complete LLM Technical Reference](https://www.taxhoss.com/llms-full.txt): Single-file IRS Form 7004 codes, 2025–2027 deadlines, Name Control rules, XSD limits, reject codes, and MCP/REST quickstarts.
+- [Live Streamable HTTP MCP Server](https://www.taxhoss.com/api/mcp): Zero-auth JSON-RPC 2.0 MCP endpoint (`validate_7004`, `derive_name_control`, `explain_reject_code`, `prepare_filing_draft`, `check_status`).
+- [Well-Known MCP Discovery Card](https://www.taxhoss.com/.well-known/mcp.json): Standard MCP server metadata.
 - [IRS Form 7004 e-File API & Free Validation Sandbox](https://www.taxhoss.com/form-7004-api): Live zero-auth cURL quickstart, interactive sandbox, and TaxHoss vs. TaxBandits API vs. ExtensionPro comparison.
 - [Developers & Live Sandbox](https://www.taxhoss.com/developers): REST endpoints, live Form 7004 sandbox tester, and machine specs.
-- [Remote MCP Server Tool Spec](https://www.taxhoss.com/mcp-spec.json): JSON Schema definitions for `validate_7004`, `prepare_filing_draft`, and `check_status`.
+- [Remote MCP Server Tool Spec](https://www.taxhoss.com/mcp-spec.json): JSON Schema definitions for all 5 MCP tools.
 - [OpenAPI 3.1 Specification](https://www.taxhoss.com/openapi.json): REST endpoints for live validation, sandbox testing, and HTTP agents.
 - [Open-Source TypeScript Validator (`taxhoss/form-7004-validator`)](https://github.com/taxhoss/form-7004-validator): Zero-dependency MIT-licensed IRS Form 7004 MeF pre-flight validator and JSON Schema for developers & coding agents.

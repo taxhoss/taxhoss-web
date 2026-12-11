@@ -7,6 +7,7 @@ import {
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
+import { ReviewerBanner } from "@/components/ReviewerBanner";
 
 interface ReferenceLayoutProps {
   currentPath: string;
@@ -14,6 +15,10 @@ interface ReferenceLayoutProps {
   title: string;
   summary: string;
   lastUpdated: string;
+  datePublished?: string;
+  parentBreadcrumb?: { label: string; href: string };
+  showReviewer?: boolean;
+  wide?: boolean;
   faqs: FaqItem[];
   children: React.ReactNode;
 }
@@ -24,13 +29,19 @@ export function ReferenceLayout({
   title,
   summary,
   lastUpdated,
+  datePublished,
+  parentBreadcrumb,
+  showReviewer = true,
+  wide = false,
   faqs,
   children,
 }: ReferenceLayoutProps) {
   const currentGuide = REFERENCE_GUIDES.find((g) => g.href === currentPath);
-  const parentSection = currentGuide
-    ? getNavSection(currentGuide.section)
-    : null;
+  const parentSection = parentBreadcrumb
+    ? parentBreadcrumb
+    : currentGuide
+      ? getNavSection(currentGuide.section)
+      : null;
   const otherGuides = REFERENCE_GUIDES.filter((g) => g.href !== currentPath);
   const pageUrl = `${SITE_CONFIG.url}${currentPath}`;
 
@@ -41,11 +52,16 @@ export function ReferenceLayout({
     description: summary,
     url: pageUrl,
     dateModified: lastUpdated,
-    datePublished: lastUpdated,
+    datePublished: datePublished ?? lastUpdated,
     author: {
       "@type": "Organization",
       name: "TaxHoss",
       url: SITE_CONFIG.url,
+    },
+    reviewedBy: {
+      "@type": "Person",
+      name: SITE_CONFIG.reviewer.name,
+      jobTitle: `${SITE_CONFIG.reviewer.credential} (${SITE_CONFIG.reviewer.displayCredential})`,
     },
     publisher: {
       "@type": "Organization",
@@ -103,7 +119,11 @@ export function ReferenceLayout({
 
       <SiteHeader />
 
-      <main className="mx-auto max-w-[720px] px-6 pt-12 sm:pt-16">
+      <main
+        className={`mx-auto px-6 pt-12 sm:pt-16 ${
+          wide ? "max-w-[920px]" : "max-w-[760px]"
+        }`}
+      >
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -138,6 +158,7 @@ export function ReferenceLayout({
           <p className="mt-4 font-mono text-[12px] text-muted">
             Updated {lastUpdated} &middot; Federal IRS reference &middot; Informational only (not tax advice)
           </p>
+          {showReviewer ? <ReviewerBanner className="mt-6" /> : null}
         </header>
 
         {/* Main Reference Content */}

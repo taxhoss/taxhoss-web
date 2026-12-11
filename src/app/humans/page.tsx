@@ -154,10 +154,10 @@ export default function HumansPage() {
               Check Your Form 7004 Free
             </Link>
             <Link
-              href="/ai/extensions"
+              href="/information-hub/extensions"
               className="inline-flex w-full items-center justify-center rounded-[10px] border border-line bg-canvas px-5 py-2.5 text-[14px] font-medium text-ink transition hover:bg-surface sm:w-auto"
             >
-              Open AI Hub - Extensions
+              Open Information Hub &mdash; Extensions
             </Link>
           </div>
         </section>

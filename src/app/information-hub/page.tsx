@@ -29,7 +29,7 @@ export default function InformationHubPage() {
         <ul className="divide-y divide-line rounded-[12px] border border-line bg-canvas px-6 py-2 shadow-[0_1px_2px_rgba(17,17,17,0.04)]">
           <li>
             <Link
-              href="/ai/extensions"
+              href="/information-hub/extensions"
               className="group flex items-center justify-between gap-4 py-5 transition"
             >
               <div>

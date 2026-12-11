@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 
 export interface FaqLink {
@@ -9,25 +9,68 @@ export interface FaqLink {
   external?: boolean;
 }
 
+export type SupportStatus = "Supported" | "Planned" | "Not Supported";
+
 export interface FaqItem {
+  id?: string;
   question: string;
   answer: string;
+  supportStatus?: SupportStatus;
+  supportNote?: string;
   links?: FaqLink[];
+  sources?: FaqLink[];
 }
 
 interface FaqAccordionProps {
   items: FaqItem[];
   defaultOpenIndices?: number[];
+  expandSignal?: { mode: "expand" | "collapse"; version: number } | null;
 }
+
+const STATUS_STYLES: Record<SupportStatus, string> = {
+  Supported: "border-accent/25 bg-accent/10 text-accent",
+  Planned: "border-line bg-surface text-ink",
+  "Not Supported": "border-line bg-surface text-muted",
+};
 
 export function FaqAccordion({
   items,
   defaultOpenIndices = [],
+  expandSignal = null,
 }: FaqAccordionProps) {
   const baseId = useId();
   const [openIndices, setOpenIndices] = useState<Set<number>>(
     () => new Set(defaultOpenIndices)
   );
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!expandSignal) return;
+    if (expandSignal.mode === "expand") {
+      setOpenIndices(new Set(items.map((_, idx) => idx)));
+    } else {
+      setOpenIndices(new Set());
+    }
+  }, [expandSignal, items]);
+
+  useEffect(() => {
+    function openFromHash() {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (!hash) return;
+      const matchIndex = items.findIndex((item) => item.id === hash);
+      if (matchIndex !== -1) {
+        setOpenIndices((prev) => {
+          const next = new Set(prev);
+          next.add(matchIndex);
+          return next;
+        });
+      }
+    }
+
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [items]);
 
   function toggle(index: number) {
     setOpenIndices((prev) => {
@@ -41,6 +84,20 @@ export function FaqAccordion({
     });
   }
 
+  async function handleCopyAnchor(id: string) {
+    try {
+      const url = `${window.location.origin}${window.location.pathname}#${id}`;
+      await navigator.clipboard.writeText(url);
+      window.history.replaceState(null, "", `#${id}`);
+      setCopiedId(id);
+      window.setTimeout(() => {
+        setCopiedId((prev) => (prev === id ? null : prev));
+      }, 1600);
+    } catch {
+      window.location.hash = id;
+    }
+  }
+
   return (
     <div className="rounded-[12px] border border-line bg-canvas px-5 py-2 shadow-[0_1px_2px_rgba(17,17,17,0.04)] sm:px-6">
       <div className="divide-y divide-line">
@@ -50,7 +107,11 @@ export function FaqAccordion({
           const panelId = `${baseId}-panel-${index}`;
 
           return (
-            <div key={item.question}>
+            <div
+              key={item.id ?? item.question}
+              id={item.id}
+              className={item.id ? "scroll-mt-10" : undefined}
+            >
               <h3 className="m-0">
                 <button
                   id={triggerId}
@@ -103,31 +164,84 @@ export function FaqAccordion({
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="pb-5 pr-7 text-[15px] leading-[1.68] text-ink/80 sm:text-[16px]">
+                  <div className="pb-5 pr-4 text-[15px] leading-[1.68] text-ink/80 sm:pr-7 sm:text-[16px]">
+                    {item.supportStatus ? (
+                      <div className="mb-3 flex flex-wrap items-center gap-2 text-[12.5px]">
+                        <span
+                          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-medium ${STATUS_STYLES[item.supportStatus]}`}
+                        >
+                          TaxHoss Scope: {item.supportStatus}
+                        </span>
+                        {item.supportNote ? (
+                          <span className="text-muted">{item.supportNote}</span>
+                        ) : null}
+                      </div>
+                    ) : null}
+
                     <p>{item.answer}</p>
-                    {item.links && item.links.length > 0 ? (
-                      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px]">
-                        {item.links.map((link) =>
-                          link.external ? (
+
+                    {(item.links && item.links.length > 0) || item.id ? (
+                      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[14px]">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                          {item.links?.map((link) =>
+                            link.external ? (
+                              <a
+                                key={link.href}
+                                href={link.href}
+                                tabIndex={isOpen ? undefined : -1}
+                                className="font-medium text-accent underline-offset-4 hover:underline"
+                              >
+                                {link.label} &rarr;
+                              </a>
+                            ) : (
+                              <Link
+                                key={link.href}
+                                href={link.href}
+                                tabIndex={isOpen ? undefined : -1}
+                                className="font-medium text-accent underline-offset-4 hover:underline"
+                              >
+                                {link.label} &rarr;
+                              </Link>
+                            )
+                          )}
+                        </div>
+
+                        {item.id ? (
+                          <button
+                            type="button"
+                            tabIndex={isOpen ? undefined : -1}
+                            onClick={() => handleCopyAnchor(item.id!)}
+                            className="inline-flex items-center gap-1 text-[12.5px] text-muted transition hover:text-ink"
+                            aria-label={`Copy direct link to ${item.question}`}
+                          >
+                            <span aria-hidden="true">#</span>
+                            <span>
+                              {copiedId === item.id ? "Link copied" : "Copy link"}
+                            </span>
+                          </button>
+                        ) : null}
+                      </div>
+                    ) : null}
+
+                    {item.sources && item.sources.length > 0 ? (
+                      <div className="mt-3 border-t border-line/70 pt-2.5 text-[12.5px] text-muted">
+                        <span className="font-medium text-ink/80">
+                          Primary IRS sources:{" "}
+                        </span>
+                        {item.sources.map((src, sIdx) => (
+                          <span key={src.href}>
                             <a
-                              key={link.href}
-                              href={link.href}
+                              href={src.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               tabIndex={isOpen ? undefined : -1}
-                              className="font-medium text-accent underline-offset-4 hover:underline"
+                              className="underline decoration-line underline-offset-4 transition hover:text-ink hover:decoration-ink"
                             >
-                              {link.label} &rarr;
+                              {src.label}
                             </a>
-                          ) : (
-                            <Link
-                              key={link.href}
-                              href={link.href}
-                              tabIndex={isOpen ? undefined : -1}
-                              className="font-medium text-accent underline-offset-4 hover:underline"
-                            >
-                              {link.label} &rarr;
-                            </Link>
-                          )
-                        )}
+                            {sIdx < item.sources!.length - 1 ? " · " : null}
+                          </span>
+                        ))}
                       </div>
                     ) : null}
                   </div>

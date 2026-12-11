@@ -96,14 +96,14 @@ export default function HowItWorksPage() {
           </Link>
 
           <Link
-            href="/ai/extensions"
+            href="/information-hub/extensions"
             className="group rounded-[12px] border border-line bg-surface/60 p-5 transition hover:border-ink/25 hover:bg-surface"
           >
             <p className="font-mono text-[11.5px] text-accent">
               For AI Agents &amp; Developers
             </p>
             <h3 className="mt-1.5 text-[16px] font-semibold text-ink">
-              AI Hub - Extensions &rarr;
+              Information Hub &mdash; Extensions &rarr;
             </h3>
             <p className="mt-1.5 text-[14px] leading-[1.6] text-muted">
               Read all 20 CPA-reviewed IRS extension rules, rejection codes,

@@ -204,6 +204,51 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
       "Caller specification and live sandbox API for AI agents, accounting platforms, Claude, Cursor, and MCP clients: validate_7004, prepare_filing_draft, check_status, and IRS MeF rejection recovery.",
     lastModified: "2026-12-11",
   },
+  {
+    href: "/form-7004-rejection-codes",
+    section: "information-hub",
+    shortTitle: "Form 7004 Rejection Codes",
+    title: "IRS Form 7004 MeF Rejection Codes & 5-Day Perfection Period",
+    description:
+      "Lookup table for IRS Form 7004 MeF rejection codes (R0000-900-01, R0000-194, F7004-905-01), JSON recovery fixes, IRS Pub. 4163 5-day perfection rules, and CP 575 vs. Letter 147C.",
+    lastModified: "2026-12-11",
+  },
+  {
+    href: "/state-business-tax-extensions",
+    section: "information-hub",
+    shortTitle: "50-State Extension Conformity",
+    title: "50-State Business Tax Extension Conformity Guide (Form 7004)",
+    description:
+      "Searchable 50-state + DC Form 7004 conformity table covering automatic state conformity, separate state extension forms, and CA/NY/TX/NJ/FL/DE traps.",
+    lastModified: "2026-12-11",
+  },
+  {
+    href: "/foreign-owned-llc-form-7004-5472",
+    section: "information-hub",
+    shortTitle: "Foreign-Owned LLC (Form 5472)",
+    title: "Foreign-Owned Single-Member LLC Extension Guide (Form 7004 + 5472)",
+    description:
+      "Why foreign-owned disregarded LLCs must file Form 7004 Code 12 by April 15 under Treas. Reg. §1.6038A-1 to avoid the $25,000 Form 5472 penalty.",
+    lastModified: "2026-12-11",
+  },
+  {
+    href: "/form-4868",
+    section: "information-hub",
+    shortTitle: "IRS Form 4868 Guide",
+    title: "IRS Form 4868 Complete Guide (Individuals & Single-Member LLCs)",
+    description:
+      "Schedule C and domestic SMLLC eligibility, April 15 to October 15 deadlines, IRS Direct Pay auto-extension payment rule, IRC §6651 penalty math, and planned $5 flat transmission.",
+    lastModified: "2026-12-11",
+  },
+  {
+    href: "/form-7004-cost-comparison",
+    section: "information-hub",
+    shortTitle: "Cost Comparison & IRS Stats",
+    title: "2027 Form 7004 & 4868 Cost Comparison + IRS Filing Statistics",
+    description:
+      "Factual comparison of Form 7004 & 4868 e-file fees ($9 / $5 TaxHoss vs. GrantExtension, TaxBandits, ExpressExtension, TurboTax, CPAs) plus IRS Pub. 6186 statistics.",
+    lastModified: "2026-12-11",
+  },
 ];
 
 export function getGuidesBySection(section: NavSectionSlug): ReferenceGuide[] {

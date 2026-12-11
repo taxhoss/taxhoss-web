@@ -24,7 +24,7 @@ const DROPDOWN_MENUS: Record<PrimaryNavSectionSlug, DropdownItem[]> = {
     {
       label: "Extensions",
       description: "20 CPA-reviewed IRS Form 7004 & 4868 topics",
-      href: "/ai/extensions",
+      href: "/information-hub/extensions",
     },
     {
       label: "Future Form #2",
@@ -144,7 +144,8 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
               pathname === section.href ||
               (slug === "information-hub" &&
                 (pathname === "/information-hub" ||
-                  pathname === "/ai/extensions")) ||
+                  pathname.startsWith("/information-hub/") ||
+                  activeGuide?.section === "information-hub")) ||
               (slug === "other" &&
                 (pathname === "/other" ||
                   pathname === "/faq" ||
@@ -153,7 +154,8 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
                   pathname === "/humans" ||
                   pathname === "/articles" ||
                   pathname === "/transmission-guides" ||
-                  Boolean(activeGuide)));
+                  (Boolean(activeGuide) &&
+                    activeGuide?.section !== "information-hub")));
 
             const isOpen = openMenu === slug;
 

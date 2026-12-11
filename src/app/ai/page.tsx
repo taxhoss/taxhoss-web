@@ -39,12 +39,12 @@ export default function AiPage() {
           <ul className="mt-4 divide-y divide-line border-t border-line">
             <li>
               <Link
-                href="/ai/extensions"
+                href="/information-hub/extensions"
                 className="group block py-5 transition"
               >
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="text-[16px] font-medium text-ink group-hover:text-accent">
-                    AI Hub - Extensions (20 CPA-Reviewed IRS Topics)
+                    Information Hub &mdash; Extensions (20 CPA-Reviewed IRS Topics)
                   </span>
                   <span className="shrink-0 font-mono text-[12.5px] text-muted group-hover:text-ink">
                     &rarr;
