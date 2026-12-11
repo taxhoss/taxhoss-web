@@ -53,10 +53,10 @@ export default function HowItWorksPage() {
           <h1 className="font-serif text-balance text-[clamp(36px,5vw,52px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
             AI prepares. TaxHoss transmits.
           </h1>
-          <p className="mx-auto mt-4 max-w-[540px] text-[16.5px] leading-[1.6] text-ink/75 sm:text-[18px]">
-            Your AI Assistant can accurately populate tax forms in 10
-            seconds&mdash;TaxHoss handles validation and transmission to the
-            IRS.
+          <p className="mx-auto mt-4 max-w-[560px] text-[16.5px] leading-[1.6] text-ink/75 sm:text-[18px]">
+            Your AI Assistant can help draft a tax extension in seconds&mdash;it
+            just can&apos;t file it. TaxHoss is built to validate and transmit
+            it to the IRS.
           </p>
           <ReviewerBanner />
         </header>

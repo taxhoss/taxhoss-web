@@ -32,7 +32,7 @@ export function TransmissionFlowDiagram({
             </span>
           </div>
           <p className="mt-1.5 text-[12.5px] leading-[1.5] text-muted">
-            ChatGPT, Claude, or Gemini accurately populates your tax form.
+            ChatGPT, Claude, or Gemini helps draft your tax extension fields.
           </p>
         </div>
 

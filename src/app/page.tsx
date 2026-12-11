@@ -73,8 +73,9 @@ export default function HomePage() {
               style={{ animationDelay: "480ms" }}
             >
               <blockquote className="font-serif text-[18px] italic leading-[1.5] text-ink/90 sm:text-[20px]">
-                &ldquo;Your AI Assistant can accurately populate tax extensions
-                in 10 seconds. TaxHoss transmits them to the IRS.&rdquo;
+                &ldquo;Your AI Assistant can help draft a tax extension in
+                seconds&mdash;it just can&apos;t file it. TaxHoss is built to
+                validate and transmit it to the IRS.&rdquo;
               </blockquote>
               <figcaption className="mt-3 flex items-center gap-2.5 text-[13.5px]">
                 <Image

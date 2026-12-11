@@ -123,9 +123,9 @@ export default function AboutPage() {
 
           <div className="mt-7 space-y-4 border-t border-line pt-6 text-[15.5px] leading-[1.7] text-ink/85">
             <p>
-              Your AI Assistant can figure out how to accurately populate some
-              tax forms in 10 seconds. It just can&apos;t transmit to the IRS.
-              TaxHoss is here to fix that.
+              Your AI Assistant can help draft a tax extension in
+              seconds&mdash;it just can&apos;t file it. TaxHoss is built to
+              validate and transmit it to the IRS.
             </p>
             <p>
               No one wants to do taxes (except for me). Filing should be
