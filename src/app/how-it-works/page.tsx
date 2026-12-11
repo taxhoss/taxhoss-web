@@ -6,7 +6,7 @@ import { TransmissionFlowDiagram } from "@/components/TransmissionFlowDiagram";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "How it Works — AI Prepares, TaxHoss Transmits",
+  title: "How it Works — AI Prepares, Human Reviews, TaxHoss Transmits",
   description:
     "How TaxHoss validates AI-prepared IRS Form 7004 business tax extensions, collects IRC §7216 taxpayer authorization in a hosted browser review, and transmits to IRS MeF.",
   alternates: {
@@ -47,14 +47,14 @@ export default function HowItWorksPage() {
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-[740px] flex-1 px-6 py-14 sm:py-20">
+      <main className="mx-auto w-full max-w-[920px] flex-1 px-6 py-14 sm:py-20">
         <header className="mb-10 text-center">
-          <h1 className="font-serif text-balance text-[clamp(36px,5vw,52px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
-            AI prepares. TaxHoss transmits.
+          <h1 className="font-serif text-balance text-[clamp(34px,4.8vw,50px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
+            AI prepares. Human reviews. TaxHoss transmits.
           </h1>
         </header>
 
-        <TransmissionFlowDiagram className="mb-8" />
+        <TransmissionFlowDiagram className="mb-10" />
 
         <ol className="divide-y divide-line rounded-[14px] border border-line bg-card px-6 py-2 shadow-[0_1px_3px_rgba(20,20,19,0.04)]">
           {STEPS.map((item) => (

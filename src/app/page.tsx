@@ -137,9 +137,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-[920px] space-y-24 border-t border-line px-6 pt-16 sm:pt-20">
           {/* 2. The Frictionless Flow — AI Prepares. TaxHoss Transmits. */}
           <section>
-            <div className="mx-auto max-w-[640px] text-center">
+            <div className="mx-auto max-w-[680px] text-center">
               <h2 className="font-serif text-[clamp(28px,4vw,40px)] font-medium leading-[1.12] tracking-[-0.025em] text-ink">
-                AI prepares. TaxHoss transmits.
+                AI prepares. Human reviews. TaxHoss transmits.
               </h2>
               <p className="mt-3 text-[15.5px] leading-[1.65] text-muted">
                 Platform-neutral IRS transmission infrastructure built to work

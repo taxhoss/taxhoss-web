@@ -5,100 +5,119 @@ export function TransmissionFlowDiagram({
 }) {
   return (
     <div
-      className={`rounded-[14px] border border-line bg-card p-5 shadow-[0_1px_3px_rgba(20,20,19,0.04)] sm:p-6 ${className}`}
+      className={`rounded-[16px] border border-line bg-card p-6 shadow-[0_2px_8px_rgba(20,20,19,0.04)] sm:p-8 ${className}`}
     >
-      <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-[1fr_40px_1fr_40px_1fr] sm:gap-2">
+      <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-[1fr_48px_1fr_48px_1fr] md:gap-3">
         {/* Stage 1: AI Prepares */}
-        <div className="flex flex-col rounded-[10px] border border-line bg-surface/65 p-3.5">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col rounded-[12px] border border-line bg-surface/65 p-5 sm:p-6">
+          <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border border-line bg-card text-ink"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-line bg-card text-ink"
             >
               <svg
-                viewBox="0 0 16 16"
-                className="h-3.5 w-3.5"
+                viewBox="0 0 20 20"
+                className="h-[18px] w-[18px]"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <path d="M8 2.25L9.4 6.6L13.75 8L9.4 9.4L8 13.75L6.6 9.4L2.25 8L6.6 6.6L8 2.25Z" />
+                <path d="M10 2.75L11.75 8.25L17.25 10L11.75 11.75L10 17.25L8.25 11.75L2.75 10L8.25 8.25L10 2.75Z" />
               </svg>
             </span>
-            <span className="text-[13.5px] font-semibold text-ink">
-              1. AI Prepares
-            </span>
+            <div>
+              <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-muted">
+                Step 01
+              </span>
+              <span className="block text-[16.5px] font-semibold tracking-[-0.015em] text-ink">
+                AI Prepares
+              </span>
+            </div>
           </div>
-          <p className="mt-1.5 text-[12.5px] leading-[1.5] text-muted">
-            ChatGPT, Claude, or Gemini helps draft your tax extension fields.
+          <p className="mt-3.5 text-[14px] leading-[1.6] text-muted">
+            ChatGPT, Claude, or Gemini helps draft your tax extension fields
+            from your entity details.
           </p>
         </div>
 
         {/* Connector 1 */}
         <div
           aria-hidden="true"
-          className="relative hidden self-center h-[1px] w-full overflow-hidden bg-line sm:block"
+          className="relative hidden h-[1.5px] w-full self-center overflow-hidden bg-line md:block"
         >
-          <span className="th-flow-packet absolute left-0 top-0 block h-[1px] w-4" />
+          <span className="th-flow-packet absolute left-0 top-0 block h-[1.5px] w-5" />
         </div>
 
-        {/* Stage 2: TaxHoss Transmits */}
-        <div className="flex flex-col rounded-[10px] border border-accent/30 bg-card p-3.5 ring-1 ring-accent/10">
-          <div className="flex items-center gap-2">
+        {/* Stage 2: Human Reviews */}
+        <div className="flex flex-col rounded-[12px] border border-line bg-surface/65 p-5 sm:p-6">
+          <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="relative inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-ink text-[9.5px] font-semibold tracking-[-0.05em] text-card"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-line bg-card text-ink"
             >
-              TH
-              <span className="absolute right-[2.5px] top-[2.5px] h-[3.5px] w-[3.5px] rounded-full bg-accent" />
+              <svg
+                viewBox="0 0 20 20"
+                className="h-[18px] w-[18px]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="10" cy="6.5" r="3" />
+                <path d="M4.25 16.25C4.75 13.5 7 12 10 12C13 12 15.25 13.5 15.75 16.25" />
+              </svg>
             </span>
-            <span className="text-[13.5px] font-semibold text-ink">
-              2. TaxHoss Transmits
-            </span>
+            <div>
+              <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-muted">
+                Step 02
+              </span>
+              <span className="block text-[16.5px] font-semibold tracking-[-0.015em] text-ink">
+                Human Reviews
+              </span>
+            </div>
           </div>
-          <p className="mt-1.5 text-[12.5px] leading-[1.5] text-muted">
-            Validates fields, confirms consent, and transmits to the IRS.
+          <p className="mt-3.5 text-[14px] leading-[1.6] text-muted">
+            Verify every field in your browser, grant explicit IRC §7216
+            consent, and approve submission.
           </p>
         </div>
 
         {/* Connector 2 */}
         <div
           aria-hidden="true"
-          className="relative hidden self-center h-[1px] w-full overflow-hidden bg-line sm:block"
+          className="relative hidden h-[1.5px] w-full self-center overflow-hidden bg-line md:block"
         >
           <span
-            className="th-flow-packet absolute left-0 top-0 block h-[1px] w-4"
+            className="th-flow-packet absolute left-0 top-0 block h-[1.5px] w-5"
             style={{ animationDelay: "1.1s" }}
           />
         </div>
 
-        {/* Stage 3: IRS Acknowledges */}
-        <div className="flex flex-col rounded-[10px] border border-line bg-surface/65 p-3.5">
-          <div className="flex items-center gap-2">
+        {/* Stage 3: TaxHoss Transmits */}
+        <div className="flex flex-col rounded-[12px] border border-accent/35 bg-card p-5 ring-1 ring-accent/10 sm:p-6">
+          <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border border-accent/25 bg-accent/10 text-accent"
+              className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-ink text-[12px] font-semibold tracking-[-0.05em] text-card"
             >
-              <svg
-                viewBox="0 0 16 16"
-                className="h-3.5 w-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M3.5 8.5L6.5 11.5L12.5 4.5" />
-              </svg>
+              TH
+              <span className="absolute right-[4px] top-[4px] h-[5px] w-[5px] rounded-full bg-accent" />
             </span>
-            <span className="text-[13.5px] font-semibold text-ink">
-              3. IRS Confirms
-            </span>
+            <div>
+              <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-accent">
+                Step 03
+              </span>
+              <span className="block text-[16.5px] font-semibold tracking-[-0.015em] text-ink">
+                TaxHoss Transmits
+              </span>
+            </div>
           </div>
-          <p className="mt-1.5 text-[12.5px] leading-[1.5] text-muted">
-            Official 20-digit IRS Submission ID &amp; acceptance (post-cert).
+          <p className="mt-3.5 text-[14px] leading-[1.6] text-muted">
+            Validates MeF schema and transmits to the IRS for official 20-digit
+            confirmation (post-cert).
           </p>
         </div>
       </div>
