@@ -21,7 +21,9 @@ import {
   toForm4868ValidationInput,
 } from "@/lib/form4868Ingest";
 
-type IntakeTab = "pdf" | "json" | "manual";
+import { McpDirectHandoffPanel } from "@/components/McpDirectHandoffPanel";
+
+type IntakeTab = "pdf" | "json" | "manual" | "mcp";
 
 const AI_4868_PROMPT = `Prepare my IRS Form 4868 individual / Single-Member LLC tax extension data as a single JSON object compatible with TaxHoss.com.
 CRITICAL PRIVACY RULE: Do NOT ask for or include my Social Security Number (SSN) or ITIN in this JSON—I will enter my SSN directly on TaxHoss.com's encrypted hosted review page.
@@ -255,12 +257,13 @@ export function Form4868IngestFlow() {
       {/* Intake Card */}
       <section className="overflow-hidden rounded-[14px] border border-line bg-surface">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-canvas px-5 py-3.5">
-          <div className="inline-flex rounded-[10px] border border-line bg-surface p-1 text-[13px]">
+          <div className="inline-flex flex-wrap rounded-[10px] border border-line bg-surface p-1 text-[13px]">
             {(
               [
                 { id: "pdf", label: "Upload PDF" },
                 { id: "json", label: "Import JSON" },
                 { id: "manual", label: "Manual Entry" },
+                { id: "mcp", label: "Direct via MCP" },
               ] as const
             ).map((tab) => (
               <button
@@ -456,6 +459,8 @@ export function Form4868IngestFlow() {
               </button>
             </div>
           )}
+
+          {activeTab === "mcp" && <McpDirectHandoffPanel form="4868" />}
 
           {parseError && (
             <div

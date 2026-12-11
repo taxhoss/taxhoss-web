@@ -10,7 +10,8 @@ import {
   explainRejectCode,
   validateForm7004,
 } from "@/lib/form7004";
-import { createHostedSandboxDraft } from "@/lib/draftStore";
+import { createHostedDraftAsync } from "@/lib/draftStore";
+import { getFilingStatusFromDb } from "@/lib/supabaseFilings";
 import {
   Create4868DraftInput,
   createHosted4868Draft,
@@ -449,10 +450,10 @@ function toolErr(payload: Record<string, unknown>) {
   };
 }
 
-function handleToolCall(
+async function handleToolCall(
   name: string,
   args: Record<string, unknown>
-): ReturnType<typeof toolOk> {
+): Promise<ReturnType<typeof toolOk>> {
   switch (name) {
     case "validate_7004": {
       const result = validateForm7004(args as Form7004ValidationInput);
@@ -503,11 +504,25 @@ function handleToolCall(
     }
 
     case "prepare_filing_draft": {
-      const outcome = createHostedSandboxDraft(args as PrepareDraftInput, "mcp");
-      if (!outcome.ok) {
-        return toolErr(outcome.validation as unknown as Record<string, unknown>);
+      try {
+        const outcome = await createHostedDraftAsync(
+          args as PrepareDraftInput,
+          "mcp"
+        );
+        if (!outcome.ok) {
+          return toolErr(
+            outcome.validation as unknown as Record<string, unknown>
+          );
+        }
+        return toolOk(outcome.draft as unknown as Record<string, unknown>);
+      } catch (err) {
+        console.error("[mcp] prepare_filing_draft failed:", err);
+        return toolErr({
+          error: "DRAFT_CREATION_FAILED",
+          message:
+            "Could not create hosted Form 7004 draft right now. Please retry.",
+        });
       }
-      return toolOk(outcome.draft as unknown as Record<string, unknown>);
     }
 
     case "check_status": {
@@ -520,11 +535,15 @@ function handleToolCall(
             "filing_id must be 8 to 64 alphanumeric, underscore, or hyphen characters.",
         });
       }
+      const persisted = await getFilingStatusFromDb(filingId);
+      if (persisted) {
+        return toolOk(persisted as unknown as Record<string, unknown>);
+      }
       if (!filingId.startsWith("sbx_")) {
         return toolErr({
           error: "FILING_NOT_FOUND",
           message:
-            "Production IRS MeF filings are not active yet (pending IRS MeF certification). Pass a sandbox filing_id returned by prepare_filing_draft (prefix 'sbx_').",
+            "Filing ID not found. Pass a sandbox filing_id returned by prepare_filing_draft (prefix 'sbx_') or an authorized persisted filing_id.",
         });
       }
       return toolOk(buildSandboxStatus(filingId));
@@ -571,7 +590,9 @@ function handleToolCall(
   }
 }
 
-function handleJsonRpc(msg: JsonRpcRequest): JsonRpcResponse | null {
+async function handleJsonRpc(
+  msg: JsonRpcRequest
+): Promise<JsonRpcResponse | null> {
   const id = msg.id !== undefined ? msg.id : null;
   const method = typeof msg.method === "string" ? msg.method : "";
   const params =
@@ -640,7 +661,7 @@ function handleJsonRpc(msg: JsonRpcRequest): JsonRpcResponse | null {
       return {
         jsonrpc: "2.0",
         id,
-        result: handleToolCall(toolName, toolArgs),
+        result: await handleToolCall(toolName, toolArgs),
       };
     }
 
@@ -769,9 +790,12 @@ export async function POST(request: NextRequest) {
   }
 
   if (Array.isArray(payload)) {
-    const responses = payload
-      .map((item) => handleJsonRpc(item as JsonRpcRequest))
-      .filter((res): res is JsonRpcResponse => res !== null);
+    const resolved = await Promise.all(
+      payload.map((item) => handleJsonRpc(item as JsonRpcRequest))
+    );
+    const responses = resolved.filter(
+      (res): res is JsonRpcResponse => res !== null
+    );
     if (responses.length === 0) {
       return new NextResponse(null, { status: 202, headers: MCP_HEADERS });
     }
@@ -789,7 +813,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const response = handleJsonRpc(payload as JsonRpcRequest);
+  const response = await handleJsonRpc(payload as JsonRpcRequest);
   if (response === null) {
     return new NextResponse(null, { status: 202, headers: MCP_HEADERS });
   }

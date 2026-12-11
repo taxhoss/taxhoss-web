@@ -21,7 +21,9 @@ import {
   toValidationInput,
 } from "@/lib/form7004Ingest";
 
-type IntakeTab = "pdf" | "json" | "manual";
+import { McpDirectHandoffPanel } from "@/components/McpDirectHandoffPanel";
+
+type IntakeTab = "pdf" | "json" | "manual" | "mcp";
 
 const AI_EXPORT_PROMPT = `Prepare my IRS Form 7004 business tax extension data as a single JSON object compatible with TaxHoss.com.
 Include only: entity_name (exact legal name from IRS CP 575, never a DBA), ein (XX-XXXXXXX, never an SSN), form_code ("09" for Form 1065, "25" for Form 1120-S, or "12" for Form 1120), tax_year (2026), address ({ street, street2, city, state, zip }), tentative_tax_usd (0), payments_and_credits_usd (0), and receipt_email.
@@ -277,12 +279,13 @@ export function Form7004IngestFlow() {
       {/* Intake Card: PDF / JSON / Manual */}
       <section className="overflow-hidden rounded-[14px] border border-line bg-surface">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-canvas px-5 py-3.5">
-          <div className="inline-flex rounded-[10px] border border-line bg-surface p-1 text-[13px]">
+          <div className="inline-flex flex-wrap rounded-[10px] border border-line bg-surface p-1 text-[13px]">
             {(
               [
                 { id: "pdf", label: "Upload PDF" },
                 { id: "json", label: "Import JSON" },
                 { id: "manual", label: "Manual Entry" },
+                { id: "mcp", label: "Direct via MCP" },
               ] as const
             ).map((tab) => (
               <button
@@ -484,6 +487,8 @@ export function Form7004IngestFlow() {
               </button>
             </div>
           )}
+
+          {activeTab === "mcp" && <McpDirectHandoffPanel form="7004" />}
 
           {/* Parse Error */}
           {parseError && (
