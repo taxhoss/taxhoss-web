@@ -14,7 +14,7 @@ export default function HomePage() {
       <SiteHeader />
 
       <main className="flex flex-1 items-center justify-center px-6">
-        <h1 className="max-w-[780px] text-center text-balance text-[clamp(36px,6vw,64px)] font-semibold leading-[1.06] tracking-[-0.045em] text-ink">
+        <h1 className="th-hero-shimmer max-w-[780px] py-[0.06em] text-center text-balance text-[clamp(36px,6vw,64px)] font-semibold leading-[1.06] tracking-[-0.045em]">
           Tax Transmission Hub for AI Agents
         </h1>
       </main>

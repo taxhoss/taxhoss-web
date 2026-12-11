@@ -68,10 +68,61 @@
   pointer-events: auto;
 }
 
+@keyframes th-transmission-shimmer {
+  0%,
+  12% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.th-hero-shimmer {
+  color: #111111;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .th-hero-shimmer {
+    background-image: linear-gradient(
+      105deg,
+      #111111 0%,
+      #111111 40%,
+      #1f6b4e 46%,
+      #34a478 50%,
+      #1f6b4e 54%,
+      #111111 60%,
+      #111111 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: th-transmission-shimmer 6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  .th-hero-shimmer::selection {
+    background-color: rgba(31, 107, 78, 0.16);
+    -webkit-text-fill-color: #111111;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .th-fade-msg,
   .th-fade-check,
   .th-dropdown {
     transition: none;
+  }
+
+  .th-hero-shimmer {
+    animation: none;
+    background-image: none;
+    color: #111111;
+    -webkit-text-fill-color: currentColor;
   }
 }
