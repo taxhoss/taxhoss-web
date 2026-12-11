@@ -8,23 +8,47 @@
   }
 
   body {
-    @apply bg-white text-night antialiased selection:bg-volt/40 selection:text-night;
+    background-color: #ffffff;
+    color: #111111;
+    line-height: 1.5;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-.sphere-dot-grid {
-  background-image: radial-gradient(
-    rgba(153, 255, 75, 0.16) 1px,
-    transparent 1px
-  );
-  background-size: 24px 24px;
+@keyframes th-pulse {
+  50% {
+    opacity: 0.25;
+  }
 }
 
-.sphere-radial-glow {
-  background: radial-gradient(
-    60% 50% at 50% 45%,
-    rgba(58, 75, 9, 0.42) 0%,
-    rgba(153, 255, 75, 0.06) 45%,
-    rgba(13, 14, 13, 0) 78%
-  );
+.th-dot-pulse {
+  animation: th-pulse 1s infinite;
+}
+
+.th-typing-1 {
+  animation: th-pulse 1s infinite 0s;
+}
+
+.th-typing-2 {
+  animation: th-pulse 1s infinite 0.15s;
+}
+
+.th-typing-3 {
+  animation: th-pulse 1s infinite 0.3s;
+}
+
+.th-fade-msg {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.th-fade-check {
+  transition: opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-fade-msg,
+  .th-fade-check {
+    transition: none;
+  }
 }

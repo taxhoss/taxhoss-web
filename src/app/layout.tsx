@@ -1,33 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { FAQ_ITEMS, SITE_CONFIG } from "@/lib/config";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
 const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-inter",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
-  title: `TaxHoss.com — ${SITE_CONFIG.priceDisplay} Chatbot-Native IRS Form 7004 e-File (MCP)`,
-  description:
-    `E-file IRS Form 7004 business tax extensions (Form 1065, 1120-S, 1120) from ChatGPT, Claude, Antigravity, or Cursor for ${SITE_CONFIG.priceDisplay} flat. Zero account signup, zero API keys, 1-click Apple Pay. Early Access Waitlist — Pending IRS MeF Certification.`,
+  title: `TaxHoss — ${SITE_CONFIG.priceDisplay} Form 7004 extensions from your AI chat`,
+  description: `E-file IRS Form 7004 business tax extensions (Form 1065, 1120-S, 1120) from ChatGPT, Claude, Antigravity, or Cursor for ${SITE_CONFIG.priceDisplay} flat. No account, no API keys, 1-click Apple Pay. Pre-launch preview pending IRS MeF certification.`,
   keywords: [
     "Form 7004 e-file",
     "cheapest Form 7004 e-file",
@@ -44,15 +37,13 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
-    title: `TaxHoss.com — ${SITE_CONFIG.priceDisplay} Chatbot-Native IRS Form 7004 e-File`,
-    description:
-      `Zero-account, AI-agent-native IRS Form 7004 e-file utility for Partnerships (1065), S-Corps (1120-S), and C-Corps (1120). Early Access Waitlist — Pending IRS MeF Certification.`,
+    title: `TaxHoss — ${SITE_CONFIG.priceDisplay} Form 7004 extensions from your AI chat`,
+    description: `${SITE_CONFIG.priceDisplay} flat for Form 1065, 1120-S, and 1120. No account. No API keys. Pre-launch preview pending IRS MeF certification.`,
   },
   twitter: {
     card: "summary_large_image",
-    title: `TaxHoss.com — ${SITE_CONFIG.priceDisplay} Chatbot-Native IRS Form 7004 e-File`,
-    description:
-      "File IRS Form 7004 from your AI assistant in 20 seconds. Zero account, zero API key, 1-click Apple Pay. Join the early access waitlist.",
+    title: `TaxHoss — ${SITE_CONFIG.priceDisplay} Form 7004 extensions from your AI chat`,
+    description: `${SITE_CONFIG.priceDisplay} flat for Form 1065, 1120-S, and 1120. No account. No API keys.`,
   },
   alternates: {
     canonical: SITE_CONFIG.url,
@@ -78,7 +69,7 @@ export default function RootLayout({
         operatingSystem: "Web, iOS, Android, MCP",
         url: SITE_CONFIG.url,
         description:
-          "Zero-account, chatbot-native IRS Form 7004 business tax extension e-file utility via public Remote MCP server (Form 1065, Form 1120-S, Form 1120). Currently in Pre-Launch / Waitlist pending IRS MeF certification.",
+          "Zero-account, chatbot-native IRS Form 7004 business tax extension e-file utility via public Remote MCP server (Form 1065, Form 1120-S, Form 1120). Pre-launch preview pending IRS MeF certification.",
         offers: {
           "@type": "Offer",
           price: String(SITE_CONFIG.priceUsd),
@@ -101,11 +92,8 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="font-sans bg-white text-night antialiased">
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className="bg-canvas font-sans text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
