@@ -123,12 +123,12 @@ export default function HomePage() {
                 </svg>
               </a>
 
-              <Link
-                href="/information-hub/extensions"
+              <a
+                href="#products"
                 className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-card px-5 py-2.5 text-[14px] font-medium text-ink transition hover:border-ink/25 hover:bg-surface"
               >
-                <span>Information Hub</span>
-              </Link>
+                <span>Products</span>
+              </a>
             </div>
           </div>
         </section>
@@ -182,7 +182,7 @@ export default function HomePage() {
           </section>
 
           {/* 3. Zero-Ambiguity Scope, Flat Pricing & Competitor Matrix */}
-          <section className="space-y-12">
+          <section id="products" className="scroll-mt-12 space-y-12">
             <div className="mx-auto max-w-[640px] text-center">
               <h2 className="font-serif text-[clamp(28px,4vw,40px)] font-medium leading-[1.12] tracking-[-0.025em] text-ink">
                 Compliant, timely, and affordable.
