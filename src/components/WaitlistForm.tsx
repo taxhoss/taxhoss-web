@@ -147,8 +147,8 @@ export function WaitlistForm({ variant = "dark" }: WaitlistFormProps) {
       )}
 
       <p
-        className={`mt-3 text-center text-xs ${
-          isDark ? "text-white/45" : "text-inkMuted"
+        className={`mt-2.5 text-center text-xs ${
+          isDark ? "text-white/65" : "text-inkMuted"
         }`}
       >
         One launch notification ahead of the March 15 deadline. No spam. Never sold.

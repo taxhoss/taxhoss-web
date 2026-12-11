@@ -108,44 +108,51 @@ export default function HomePage() {
           <div className="sphere-dot-grid pointer-events-none absolute inset-0 opacity-50" />
           <div className="sphere-radial-glow pointer-events-none absolute inset-0" />
 
-          <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-20 sm:pt-24 lg:pb-20 lg:pt-28">
+          <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-10 sm:pt-12 lg:pb-16 lg:pt-14">
             <div className="mx-auto max-w-4xl text-center">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 font-mono text-xs text-white/80">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1 font-mono text-xs text-white/85">
                 <span className="h-1.5 w-1.5 rounded-full bg-volt" />
                 <span>{SITE_CONFIG.priceDisplay} flat per filing</span>
-                <span className="text-white/30">·</span>
+                <span className="text-white/35">·</span>
                 <span>Zero account</span>
-                <span className="text-white/30">·</span>
+                <span className="text-white/35">·</span>
                 <span>Direct IRS MeF</span>
               </div>
 
-              <h1 className="font-serif text-[2.85rem] font-light leading-[1.05] tracking-[-0.025em] text-white sm:text-6xl lg:text-[4.5rem]">
+              <h1 className="font-serif text-[2.5rem] font-light leading-[1.06] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.85rem]">
                 AI-native Form 7004 e-file for{" "}
                 <span className="italic text-volt">modern businesses.</span>
               </h1>
 
-              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/80">
                 File federal IRS business tax extensions (Form 1065, 1120-S, and 1120)
                 straight from ChatGPT, Claude, Antigravity, or Cursor. Zero signup, zero
-                API keys, 1-click Apple Pay for {SITE_CONFIG.priceDisplay}.
+                API keys,{" "}
+                <span className="whitespace-nowrap">
+                  1&#8209;click Apple Pay for {SITE_CONFIG.priceDisplay}.
+                </span>
               </p>
 
-              <div className="mt-9">
+              <div className="mt-6">
                 <WaitlistForm variant="dark" />
               </div>
             </div>
 
-            {/* Interactive Form 7004 Agent Chatbot (assistant-ui + Vercel AI Elements + Bolt.new pattern) */}
+            {/* Interactive Form 7004 Agent Chatbot */}
             <InteractiveTaxChat />
 
             {/* Monochrome Ecosystem Strip */}
-            <div className="mt-16 border-t border-white/10 pt-8">
-              <p className="text-center font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
+            <div className="mt-12 border-t border-white/10 pt-7">
+              <p className="text-center font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
                 Designed to work natively with
               </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-sm font-medium tracking-tight text-white/60">
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-medium tracking-tight text-white/75">
                 {AI_ECOSYSTEM.map((name) => (
-                  <span key={name} className="transition hover:text-white">
+                  <span
+                    key={name}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs transition hover:border-white/25 hover:text-white"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-volt/75" />
                     {name}
                   </span>
                 ))}

@@ -26,36 +26,47 @@ interface ToolCallItem {
   payload: Record<string, unknown>;
 }
 
+interface CheckoutCardState {
+  filing: ParsedFiling;
+  status: "ready" | "transmitting" | "accepted";
+}
+
+interface QuickReplyOption {
+  label: string;
+  badge?: string;
+  value: string;
+}
+
 interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   text: string;
   streaming?: boolean;
   tools?: ToolCallItem[];
-  checkoutCard?: {
-    filing: ParsedFiling;
-    status: "ready" | "transmitting" | "accepted";
-  };
-  quickReplies?: { label: string; badge?: string; value: string }[];
+  checkoutCard?: CheckoutCardState;
+  quickReplies?: QuickReplyOption[];
 }
 
 const AGENT_CLIENTS = ["ChatGPT", "Claude", "Cursor", "Antigravity"] as const;
 
-const SAMPLE_ENTITIES = [
+const SAMPLE_ENTITIES: QuickReplyOption[] = [
   {
     label: "Acme Ventures LLC",
     badge: "1065",
-    value: "Acme Ventures LLC, EIN 84-2910456, 100 Congress Ave Austin TX 78701, Partnership 1065",
+    value:
+      "Acme Ventures LLC, EIN 84-2910456, 100 Congress Ave Austin TX 78701, Partnership 1065",
   },
   {
     label: "Northstar Studio Inc",
     badge: "1120-S",
-    value: "Northstar Studio Inc, EIN 47-5182903, 55 Water St Brooklyn NY 11201, S-Corp 1120-S",
+    value:
+      "Northstar Studio Inc, EIN 47-5182903, 55 Water St Brooklyn NY 11201, S-Corp 1120-S",
   },
   {
     label: "Helios AI Corp",
     badge: "1120",
-    value: "Helios AI Corp, EIN 92-3847120, 548 Market St San Francisco CA 94104, C-Corp 1120",
+    value:
+      "Helios AI Corp, EIN 92-3847120, 548 Market St San Francisco CA 94104, C-Corp 1120",
   },
 ];
 
@@ -102,20 +113,25 @@ function parseFilingFromText(text: string): ParsedFiling {
   const yearMatch = text.match(/\b(202[4-7])\b/);
   const taxYear = yearMatch ? yearMatch[1] : "2026";
 
-  let entityName = "Acme Ventures LLC";
-  const suffixMatch = text.match(
-    /([A-Z][A-Za-z0-9&.'\-\s]{1,42}\b(?:LLC|L\.L\.C\.|Inc\.?|Corp\.?|LP|LLP|Partners|Holdings|Studio|Labs))/
-  );
-  const firstComma = text.split(",")[0]?.trim() ?? "";
+  // Strip leading natural-language command phrases before extracting entity name
+  const strippedLead = text
+    .replace(
+      /^(?:please\s+)?(?:chat,?\s*)?(?:file|submit|extend)(?:\s+a)?(?:\s+202[4-7])?(?:\s+irs)?(?:\s+form\s*7004)?(?:\s+tax)?(?:\s+extension)?(?:\s+for|\s+my)?\s*(?:s-?corp:?|c-?corp:?|llc:?|partnership:?)?\s*/i,
+      ""
+    )
+    .trim();
 
-  if (suffixMatch && suffixMatch[1]) {
-    entityName = suffixMatch[1].trim().replace(/^(?:for|my|file|extend)\s+/i, "");
-  } else if (
-    firstComma.length >= 3 &&
-    firstComma.length <= 45 &&
-    !/^(chat|file|extend|yes|sure|ok|hi|hello)/i.test(firstComma)
-  ) {
-    entityName = firstComma;
+  const firstClause = strippedLead.split(/,|\bEIN\b|\bein\b/)[0]?.trim() ?? "";
+
+  let entityName = "Acme Ventures LLC";
+  const suffixMatch = strippedLead.match(
+    /\b([A-Z][A-Za-z0-9&.'\-\s]{1,38}\b(?:LLC|L\.L\.C\.|Inc\.?|Corp\.?|LP|LLP|Partners|Holdings|Studio|Labs))/
+  );
+
+  if (firstClause.length >= 2 && firstClause.length <= 48) {
+    entityName = firstClause;
+  } else if (suffixMatch && suffixMatch[1]) {
+    entityName = suffixMatch[1].trim();
   }
 
   const zipSegment = text
@@ -123,11 +139,17 @@ function parseFilingFromText(text: string): ParsedFiling {
     .map((s) => s.trim())
     .find((s) => /\b\d{5}\b/.test(s));
   const address = zipSegment
-    ? zipSegment.replace(/\s*(?:Partnership|Form\s*)?(?:1065|1120-?S|1120|C-Corp|S-Corp).*$/i, "").trim()
+    ? zipSegment
+        .replace(
+          /\s*(?:Partnership|Form\s*)?(?:1065|1120-?S|1120|C-Corp|S-Corp).*$/i,
+          ""
+        )
+        .trim()
     : "100 Congress Ave, Austin, TX 78701";
 
   const nameControl = deriveIrsNameControl(entityName);
-  const hashSeed = ((entityName.length * 131 + Number(einRaw.slice(-4))) % 9000) + 1000;
+  const hashSeed =
+    ((entityName.length * 131 + Number(einRaw.slice(-4))) % 9000) + 1000;
   const token = `tk_${nameControl.toLowerCase()}${hashSeed.toString(16)}`;
   const submissionId = `74${taxYear}074${String(hashSeed).padStart(4, "0")}00918`;
 
@@ -149,8 +171,12 @@ function parseFilingFromText(text: string): ParsedFiling {
 function getKnowledgeReply(text: string): string | null {
   const lower = text.toLowerCase();
 
-  if (/\b(how much|price|cost|fee|\$9|\$10|taxbandits|expressextension|cheaper)\b/.test(lower)) {
-    return `TaxHoss.com charges ${SITE_CONFIG.priceDisplay} flat per Form 7004 filing — about half the $19.95 charged by TaxBandits or ExpressExtension — with no account signup or API keys. Drop your business name, EIN, and address whenever you're ready to see the live checkout flow.`;
+  if (
+    /\b(how much|price|cost|fee|\$9|\$10|taxbandits|expressextension|cheaper)\b/.test(
+      lower
+    )
+  ) {
+    return `TaxHoss.com charges ${SITE_CONFIG.priceDisplay} flat per Form 7004 filing — roughly half the $19.95 charged by TaxBandits or ExpressExtension — with no account signup or API keys. Drop your business name, EIN, and address whenever you're ready to test the live flow.`;
   }
 
   if (/\b(signature|sign|8879)\b/.test(lower)) {
@@ -158,7 +184,7 @@ function getKnowledgeReply(text: string): string | null {
   }
 
   if (/\b(owe|balance due|payment|state|california|texas|delaware)\b/.test(lower)) {
-    return "V1 covers federal $0 balance-due Form 7004 extensions (Form 1065 Partnerships, Form 1120-S S-Corps, and Form 1120 C-Corps). Remember Form 7004 extends time to file, not time to pay — if a C-Corp owes tax, you remit directly via IRS Direct Pay or EFTPS. Ready to run a Form 7004 preview?";
+    return "V1 covers federal $0 balance-due Form 7004 extensions (Form 1065 Partnerships, Form 1120-S S-Corps, and Form 1120 C-Corps). Form 7004 extends time to file, not time to pay — if a C-Corp owes tax, you remit directly via IRS Direct Pay or EFTPS. Ready to run a Form 7004 preview?";
   }
 
   if (/\b(live|ready|certified|authorized|irs|real|waitlist)\b/.test(lower)) {
@@ -170,7 +196,7 @@ function getKnowledgeReply(text: string): string | null {
     !/\d{2}[-\s]?\d{7}/.test(text) &&
     !/(llc|inc|corp|1065|1120|studio|labs|ventures)/i.test(text)
   ) {
-    return `Ok, we're going to use TaxHoss.com (${SITE_CONFIG.priceDisplay} flat, zero account needed) to file your IRS Form 7004 extension. Reply with your entity name, EIN, address, and form type — or click a sample below to see every step.`;
+    return `Ok — we're going to use TaxHoss.com (${SITE_CONFIG.priceDisplay} flat, zero account needed) to file your IRS Form 7004 extension. Reply with your entity name, EIN, address, and form type — or click a sample below to see every step.`;
   }
 
   return null;
@@ -192,7 +218,7 @@ export function InteractiveTaxChat() {
   const intervalsRef = useRef<number[]>([]);
   const msgCounterRef = useRef(0);
 
-  function nextId(prefix: string) {
+  function nextId(prefix: string): string {
     msgCounterRef.current += 1;
     return `${prefix}_${msgCounterRef.current}`;
   }
@@ -204,22 +230,18 @@ export function InteractiveTaxChat() {
     intervalsRef.current = [];
   }
 
-  function schedule(fn: () => void, ms: number) {
+  function schedule(fn: () => void, ms: number): number {
     const id = window.setTimeout(fn, ms);
     timersRef.current.push(id);
     return id;
   }
 
-  function scrollThreadToBottom() {
+  useEffect(() => {
     if (!threadRef.current) return;
     threadRef.current.scrollTo({
       top: threadRef.current.scrollHeight,
       behavior: "smooth",
     });
-  }
-
-  useEffect(() => {
-    scrollThreadToBottom();
   }, [messages]);
 
   function streamAssistantText(
@@ -235,10 +257,11 @@ export function InteractiveTaxChat() {
       const finished = idx >= fullText.length;
 
       setMessages((prev) =>
-        prev.map((m) =>
-          m.id === messageId
-            ? { ...m, text: slice, streaming: !finished }
-            : m
+        prev.map(
+          (m): ChatMessage =>
+            m.id === messageId
+              ? { ...m, text: slice, streaming: !finished }
+              : m
         )
       );
 
@@ -260,10 +283,15 @@ export function InteractiveTaxChat() {
 
     const userMsgId = nextId("user");
     const introReplyId = nextId("asst");
-    const introText = `Ok — we're going to use TaxHoss.com (${SITE_CONFIG.priceDisplay} flat, no account signup) to e-file your federal IRS Form 7004 extension. Drop your business name, EIN, and address — or tap a sample below to watch the steps live.`;
+    const introText = `Ok — we're going to use TaxHoss.com (${SITE_CONFIG.priceDisplay} flat, no account signup) to e-file your federal IRS Form 7004 extension. Drop your business name, EIN, and address — or tap a sample below to watch every step live.`;
 
-    // Step 1: Type out "Chat, file my LLC's extension?"
-    setMessages([{ id: userMsgId, role: "user", text: "", streaming: true }]);
+    const initialUserMsg: ChatMessage = {
+      id: userMsgId,
+      role: "user",
+      text: "",
+      streaming: true,
+    };
+    setMessages([initialUserMsg]);
 
     let uIdx = 0;
     const typeUser = window.setInterval(() => {
@@ -272,25 +300,30 @@ export function InteractiveTaxChat() {
       const done = uIdx >= INITIAL_USER_PROMPT.length;
 
       setMessages((prev) =>
-        prev.map((m) =>
-          m.id === userMsgId ? { ...m, text: slice, streaming: !done } : m
+        prev.map(
+          (m): ChatMessage =>
+            m.id === userMsgId ? { ...m, text: slice, streaming: !done } : m
         )
       );
 
       if (done) {
         window.clearInterval(typeUser);
         schedule(() => {
-          setMessages((prev) => [
-            ...prev,
-            { id: introReplyId, role: "assistant", text: "", streaming: true },
-          ]);
+          const introMsg: ChatMessage = {
+            id: introReplyId,
+            role: "assistant",
+            text: "",
+            streaming: true,
+          };
+          setMessages((prev) => [...prev, introMsg]);
 
           streamAssistantText(introReplyId, introText, () => {
             setMessages((prev) =>
-              prev.map((m) =>
-                m.id === introReplyId
-                  ? { ...m, quickReplies: SAMPLE_ENTITIES }
-                  : m
+              prev.map(
+                (m): ChatMessage =>
+                  m.id === introReplyId
+                    ? { ...m, quickReplies: SAMPLE_ENTITIES }
+                    : m
               )
             );
             setIsBusy(false);
@@ -298,12 +331,12 @@ export function InteractiveTaxChat() {
             if (autoContinueFullDemo) {
               schedule(() => {
                 runEntityTurn(SAMPLE_ENTITIES[0].value, true);
-              }, 650);
+              }, 600);
             }
           });
-        }, 280);
+        }, 250);
       }
-    }, 26);
+    }, 24);
 
     intervalsRef.current.push(typeUser);
   }
@@ -323,41 +356,51 @@ export function InteractiveTaxChat() {
 
     setIsBusy(true);
 
-    // Strip quickReplies from older messages so the thread stays clean
     const userMsgId = nextId("user");
+    const newUserMsg: ChatMessage = {
+      id: userMsgId,
+      role: "user",
+      text: trimmed,
+    };
+
     setMessages((prev) => [
-      ...prev.map((m) => (m.quickReplies ? { ...m, quickReplies: undefined } : m)),
-      { id: userMsgId, role: "user", text: trimmed },
+      ...prev.map(
+        (m): ChatMessage =>
+          m.quickReplies ? { ...m, quickReplies: undefined } : m
+      ),
+      newUserMsg,
     ]);
 
-    // Check if it's a general Q&A follow-up rather than entity details
     const qaReply = getKnowledgeReply(trimmed);
     if (qaReply) {
       const qaId = nextId("asst");
       schedule(() => {
-        setMessages((prev) => [
-          ...prev,
-          { id: qaId, role: "assistant", text: "", streaming: true },
-        ]);
+        const qaMsg: ChatMessage = {
+          id: qaId,
+          role: "assistant",
+          text: "",
+          streaming: true,
+        };
+        setMessages((prev) => [...prev, qaMsg]);
         streamAssistantText(qaId, qaReply, () => {
           setMessages((prev) =>
-            prev.map((m) =>
-              m.id === qaId ? { ...m, quickReplies: SAMPLE_ENTITIES } : m
+            prev.map(
+              (m): ChatMessage =>
+                m.id === qaId ? { ...m, quickReplies: SAMPLE_ENTITIES } : m
             )
           );
           setIsBusy(false);
         });
-      }, 260);
+      }, 240);
       return;
     }
 
-    // Otherwise run the real TaxHoss.com MCP tool-calling walkthrough
     const filing = parseFilingFromText(trimmed);
     const asstId = nextId("asst");
     const validateToolId = nextId("tool_val");
     const checkoutToolId = nextId("tool_chk");
 
-    const validateTool: ToolCallItem = {
+    const validateToolRunning: ToolCallItem = {
       id: validateToolId,
       name: "validate_7004",
       subtitle: `${filing.nameControl} · ${filing.formNumber} (Code ${filing.formCode})`,
@@ -377,7 +420,12 @@ export function InteractiveTaxChat() {
       },
     };
 
-    const checkoutTool: ToolCallItem = {
+    const validateToolDone: ToolCallItem = {
+      ...validateToolRunning,
+      status: "done",
+    };
+
+    const checkoutToolRunning: ToolCallItem = {
       id: checkoutToolId,
       name: "create_checkout_link",
       subtitle: `taxhoss.com/7004/${filing.token}`,
@@ -392,47 +440,43 @@ export function InteractiveTaxChat() {
       },
     };
 
-    // Step 1: Assistant starts validate_7004
-    schedule(() => {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: asstId,
-          role: "assistant",
-          text: "",
-          tools: [validateTool],
-        },
-      ]);
-    }, 260);
+    const checkoutToolDone: ToolCallItem = {
+      ...checkoutToolRunning,
+      status: "done",
+    };
 
-    // Step 2: validate_7004 finishes, create_checkout_link starts
+    schedule(() => {
+      const toolMsg: ChatMessage = {
+        id: asstId,
+        role: "assistant",
+        text: "",
+        tools: [validateToolRunning],
+      };
+      setMessages((prev) => [...prev, toolMsg]);
+    }, 240);
+
     schedule(() => {
       setMessages((prev) =>
-        prev.map((m) =>
-          m.id === asstId
-            ? {
-                ...m,
-                tools: [{ ...validateTool, status: "done" }, checkoutTool],
-              }
-            : m
+        prev.map(
+          (m): ChatMessage =>
+            m.id === asstId
+              ? { ...m, tools: [validateToolDone, checkoutToolRunning] }
+              : m
         )
       );
-    }, 950);
+    }, 900);
 
-    // Step 3: create_checkout_link finishes, stream explanation & drop inline checkout card
     schedule(() => {
       setMessages((prev) =>
-        prev.map((m) =>
-          m.id === asstId
-            ? {
-                ...m,
-                streaming: true,
-                tools: [
-                  { ...validateTool, status: "done" },
-                  { ...checkoutTool, status: "done" },
-                ],
-              }
-            : m
+        prev.map(
+          (m): ChatMessage =>
+            m.id === asstId
+              ? {
+                  ...m,
+                  streaming: true,
+                  tools: [validateToolDone, checkoutToolDone],
+                }
+              : m
         )
       );
 
@@ -440,14 +484,11 @@ export function InteractiveTaxChat() {
 
       streamAssistantText(asstId, summaryText, () => {
         setConsentMap((prev) => ({ ...prev, [asstId]: true }));
+        const readyCard: CheckoutCardState = { filing, status: "ready" };
         setMessages((prev) =>
-          prev.map((m) =>
-            m.id === asstId
-              ? {
-                  ...m,
-                  checkoutCard: { filing, status: "ready" },
-                }
-              : m
+          prev.map(
+            (m): ChatMessage =>
+              m.id === asstId ? { ...m, checkoutCard: readyCard } : m
           )
         );
         setIsBusy(false);
@@ -455,29 +496,33 @@ export function InteractiveTaxChat() {
         if (autoClickApplePay) {
           schedule(() => {
             handleApplePayClick(asstId, filing);
-          }, 1100);
+          }, 1050);
         }
       });
-    }, 1600);
+    }, 1520);
   }
 
   function handleApplePayClick(cardMessageId: string, filing: ParsedFiling) {
     setIsBusy(true);
     setMessages((prev) =>
-      prev.map((m) =>
-        m.id === cardMessageId && m.checkoutCard
-          ? {
-              ...m,
-              checkoutCard: { ...m.checkoutCard, status: "transmitting" },
-            }
-          : m
+      prev.map(
+        (m): ChatMessage =>
+          m.id === cardMessageId && m.checkoutCard
+            ? {
+                ...m,
+                checkoutCard: {
+                  filing: m.checkoutCard.filing,
+                  status: "transmitting",
+                },
+              }
+            : m
       )
     );
 
     const ackMsgId = nextId("asst_ack");
     const statusToolId = nextId("tool_ack");
 
-    const statusTool: ToolCallItem = {
+    const statusToolRunning: ToolCallItem = {
       id: statusToolId,
       name: "check_status",
       subtitle: `Submission ${filing.submissionId}`,
@@ -492,35 +537,42 @@ export function InteractiveTaxChat() {
       },
     };
 
+    const statusToolDone: ToolCallItem = {
+      ...statusToolRunning,
+      status: "done",
+    };
+
     schedule(() => {
+      const ackMsg: ChatMessage = {
+        id: ackMsgId,
+        role: "assistant",
+        text: "",
+        tools: [statusToolRunning],
+      };
       setMessages((prev) => [
-        ...prev.map((m) =>
-          m.id === cardMessageId && m.checkoutCard
-            ? {
-                ...m,
-                checkoutCard: { ...m.checkoutCard, status: "accepted" },
-              }
-            : m
+        ...prev.map(
+          (m): ChatMessage =>
+            m.id === cardMessageId && m.checkoutCard
+              ? {
+                  ...m,
+                  checkoutCard: {
+                    filing: m.checkoutCard.filing,
+                    status: "accepted",
+                  },
+                }
+              : m
         ),
-        {
-          id: ackMsgId,
-          role: "assistant",
-          text: "",
-          tools: [statusTool],
-        },
+        ackMsg,
       ]);
-    }, 850);
+    }, 820);
 
     schedule(() => {
       setMessages((prev) =>
-        prev.map((m) =>
-          m.id === ackMsgId
-            ? {
-                ...m,
-                streaming: true,
-                tools: [{ ...statusTool, status: "done" }],
-              }
-            : m
+        prev.map(
+          (m): ChatMessage =>
+            m.id === ackMsgId
+              ? { ...m, streaming: true, tools: [statusToolDone] }
+              : m
         )
       );
 
@@ -529,7 +581,7 @@ export function InteractiveTaxChat() {
       streamAssistantText(ackMsgId, doneText, () => {
         setIsBusy(false);
       });
-    }, 1500);
+    }, 1450);
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -541,23 +593,23 @@ export function InteractiveTaxChat() {
   }
 
   return (
-    <div className="mx-auto mt-14 w-full max-w-4xl text-left">
+    <div className="mx-auto mt-9 w-full max-w-4xl text-left">
       <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#121512]/95 shadow-2xl shadow-black/60 backdrop-blur-xl">
         {/* Top Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-black/45 px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-black/50 px-4 py-3 sm:px-5">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-2 w-2 rounded-full bg-volt shadow-[0_0_10px_#99ff4b]" />
-            <span className="text-xs font-medium text-white/95">
+            <span className="text-xs font-medium text-white">
               {selectedClient}
             </span>
-            <span className="rounded-full border border-volt/25 bg-volt/10 px-2.5 py-0.5 font-mono text-[10px] text-volt">
+            <span className="rounded-full border border-volt/30 bg-volt/10 px-2.5 py-0.5 font-mono text-[10px] text-volt">
               TaxHoss.com MCP
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Client Switcher */}
-            <div className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.03] p-0.5">
+            <div className="flex items-center gap-0.5 rounded-full border border-white/15 bg-white/[0.04] p-0.5">
               {AGENT_CLIENTS.map((client) => {
                 const active = selectedClient === client;
                 return (
@@ -568,7 +620,7 @@ export function InteractiveTaxChat() {
                     className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
                       active
                         ? "bg-white text-night"
-                        : "text-white/55 hover:text-white/90"
+                        : "text-white/65 hover:text-white"
                     }`}
                   >
                     {client}
@@ -580,7 +632,7 @@ export function InteractiveTaxChat() {
             <button
               type="button"
               onClick={() => startOpeningSequence(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-volt/40 bg-volt/10 px-3 py-1 text-[11px] font-medium text-volt transition hover:bg-volt hover:text-night"
+              className="inline-flex items-center gap-1.5 rounded-full border border-volt/50 bg-volt/15 px-3 py-1 text-[11px] font-medium text-volt transition hover:bg-volt hover:text-night"
             >
               <span>▶</span>
               <span>Auto-play 20s flow</span>
@@ -589,7 +641,7 @@ export function InteractiveTaxChat() {
             <button
               type="button"
               onClick={() => startOpeningSequence(false)}
-              className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] text-white/60 transition hover:border-white/35 hover:text-white"
+              className="rounded-full border border-white/20 px-2.5 py-1 text-[11px] text-white/75 transition hover:border-white/40 hover:text-white"
             >
               Reset
             </button>
@@ -599,13 +651,13 @@ export function InteractiveTaxChat() {
         {/* Live Scrollable Multi-Turn Thread */}
         <div
           ref={threadRef}
-          className="max-h-[540px] min-h-[340px] space-y-5 overflow-y-auto p-4 sm:p-6"
+          className="max-h-[480px] min-h-[280px] space-y-5 overflow-y-auto p-4 sm:p-6"
         >
           {messages.map((msg) => {
             if (msg.role === "user") {
               return (
                 <div key={msg.id} className="flex justify-end">
-                  <div className="max-w-xl rounded-2xl rounded-tr-sm border border-white/15 bg-white/[0.08] px-4 py-3 text-sm leading-relaxed text-white">
+                  <div className="max-w-xl rounded-2xl rounded-tr-sm border border-white/15 bg-white/10 px-4 py-3 text-sm leading-relaxed text-white">
                     <span>{msg.text}</span>
                     {msg.streaming && (
                       <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-volt align-middle" />
@@ -617,16 +669,25 @@ export function InteractiveTaxChat() {
 
             return (
               <div key={msg.id} className="space-y-3">
-                {/* Assistant Avatar Row */}
+                {/* Assistant Header Row */}
                 <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-volt/40 bg-volt/10 font-mono text-[10px] font-semibold text-volt">
-                    AI
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-volt/40 bg-volt/15 text-volt">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      className="h-3.5 w-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" />
+                    </svg>
                   </span>
-                  <span className="text-xs font-medium text-white/85">
+                  <span className="text-xs font-medium text-white">
                     {selectedClient}
                   </span>
-                  <span className="font-mono text-[10px] text-white/40">
-                    using TaxHoss.com
+                  <span className="font-mono text-[11px] text-white/55">
+                    · via TaxHoss.com
                   </span>
                 </div>
 
@@ -639,7 +700,7 @@ export function InteractiveTaxChat() {
                         return (
                           <div
                             key={tool.id}
-                            className="overflow-hidden rounded-xl border border-white/10 bg-black/40"
+                            className="overflow-hidden rounded-xl border border-white/15 bg-black/45"
                           >
                             <button
                               type="button"
@@ -649,17 +710,19 @@ export function InteractiveTaxChat() {
                                   [tool.id]: !prev[tool.id],
                                 }))
                               }
-                              className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs transition hover:bg-white/[0.03]"
+                              className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs transition hover:bg-white/[0.04]"
                             >
                               <div className="flex min-w-0 items-center gap-2">
-                                <span className="font-mono text-white/40">
+                                <span className="font-mono text-white/55">
                                   {isOpen ? "▾" : "▸"}
                                 </span>
-                                <span className="font-mono text-[11px] text-white/50">
+                                <span className="font-mono text-[11px] text-white/65">
                                   TaxHoss.com
                                 </span>
-                                <code className="font-mono text-volt">{tool.name}</code>
-                                <span className="hidden truncate font-mono text-[11px] text-white/45 sm:inline">
+                                <code className="font-mono text-volt">
+                                  {tool.name}
+                                </code>
+                                <span className="hidden truncate font-mono text-[11px] text-white/60 sm:inline">
                                   {tool.subtitle}
                                 </span>
                               </div>
@@ -667,7 +730,7 @@ export function InteractiveTaxChat() {
                                 className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] ${
                                   tool.status === "done"
                                     ? "bg-volt/15 text-volt"
-                                    : "animate-pulse bg-white/10 text-white/80"
+                                    : "animate-pulse bg-white/15 text-white"
                                 }`}
                               >
                                 {tool.status === "done"
@@ -677,7 +740,7 @@ export function InteractiveTaxChat() {
                             </button>
 
                             {isOpen && (
-                              <div className="border-t border-white/10 bg-black/60 p-3.5 font-mono text-[11px] text-volt/90">
+                              <div className="border-t border-white/10 bg-black/65 p-3.5 font-mono text-[11px] text-volt/90">
                                 <pre className="overflow-x-auto">
                                   {JSON.stringify(tool.payload, null, 2)}
                                 </pre>
@@ -699,7 +762,7 @@ export function InteractiveTaxChat() {
                     </p>
                   )}
 
-                  {/* Quick-Reply Entity Chips inside the thread */}
+                  {/* Quick-Reply Entity Chips */}
                   {msg.quickReplies && msg.quickReplies.length > 0 && (
                     <div className="flex flex-wrap gap-2 pt-1">
                       {msg.quickReplies.map((qr) => (
@@ -708,11 +771,11 @@ export function InteractiveTaxChat() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => runEntityTurn(qr.value, false)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-volt/35 bg-volt/[0.08] px-3.5 py-1.5 text-xs font-medium text-white transition hover:border-volt hover:bg-volt hover:text-night disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-volt/40 bg-volt/10 px-3.5 py-1.5 text-xs font-medium text-white transition hover:border-volt hover:bg-volt hover:text-night disabled:opacity-50"
                         >
                           <span>{qr.label}</span>
                           {qr.badge && (
-                            <span className="font-mono text-[10px] opacity-75">
+                            <span className="font-mono text-[10px] opacity-80">
                               {qr.badge}
                             </span>
                           )}
@@ -729,19 +792,21 @@ export function InteractiveTaxChat() {
                           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borderGrey bg-stone20 px-4 py-3">
                             <div className="flex items-center gap-2">
                               <span className="flex h-6 w-6 items-center justify-center rounded bg-night font-mono text-[10px] font-semibold text-white">
-                                74
+                                IRS
                               </span>
                               <div>
                                 <p className="text-xs font-semibold text-night">
                                   TaxHoss.com · IRS Form 7004 Checkout
                                 </p>
                                 <p className="font-mono text-[10px] text-inkMuted">
-                                  https://taxhoss.com/7004/{msg.checkoutCard.filing.token}
+                                  https://taxhoss.com/7004/
+                                  {msg.checkoutCard.filing.token}
                                 </p>
                               </div>
                             </div>
                             <span className="rounded-full bg-mint px-2.5 py-0.5 font-mono text-[11px] font-medium text-night">
-                              Code {msg.checkoutCard.filing.formCode} · 6-Mo Extension
+                              Code {msg.checkoutCard.filing.formCode} · 6-Mo
+                              Extension
                             </span>
                           </div>
 
@@ -798,8 +863,9 @@ export function InteractiveTaxChat() {
                                 <p>EIN: {msg.checkoutCard.filing.einRaw}</p>
                                 <p>Address: {msg.checkoutCard.filing.address}</p>
                                 <p>
-                                  Part I Line 1 Code: [{msg.checkoutCard.filing.formCode}] ·
-                                  Line 6–8: $0 / $0 / $0
+                                  Part I Line 1 Code: [
+                                  {msg.checkoutCard.filing.formCode}] · Line 6–8:
+                                  $0 / $0 / $0
                                 </p>
                               </div>
                             </div>
@@ -822,7 +888,7 @@ export function InteractiveTaxChat() {
                                   />
                                   <span>
                                     Accept IRC §7216 self-file consent{" "}
-                                    <span className="opacity-60">(demo)</span>
+                                    <span className="opacity-65">(demo)</span>
                                   </span>
                                 </label>
                                 <div className="flex items-center gap-3 text-[11px]">
@@ -853,30 +919,43 @@ export function InteractiveTaxChat() {
                                   msg.checkoutCard.status === "transmitting"
                                 }
                                 onClick={() =>
-                                  handleApplePayClick(msg.id, msg.checkoutCard!.filing)
+                                  handleApplePayClick(
+                                    msg.id,
+                                    msg.checkoutCard!.filing
+                                  )
                                 }
-                                className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-full bg-night px-5 text-xs font-semibold text-white transition hover:bg-forest disabled:cursor-not-allowed disabled:opacity-50"
+                                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-night px-5 text-xs font-semibold text-white transition hover:bg-forest disabled:cursor-not-allowed disabled:opacity-50"
                               >
-                                {msg.checkoutCard.status === "transmitting"
-                                  ? "Transmitting to IRS MeF..."
-                                  : `Apple Pay ${SITE_CONFIG.priceDisplay}`}
+                                <svg
+                                  aria-hidden="true"
+                                  viewBox="0 0 16 16"
+                                  className="h-3.5 w-3.5 fill-current"
+                                >
+                                  <path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282" />
+                                </svg>
+                                <span>
+                                  {msg.checkoutCard.status === "transmitting"
+                                    ? "Transmitting to IRS MeF..."
+                                    : `Pay ${SITE_CONFIG.priceDisplay}`}
+                                </span>
                               </button>
                             </div>
                           </div>
                         </>
                       ) : (
-                        <div className="flex flex-wrap items-center justify-between gap-3 bg-mint/50 px-4 py-3 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-3 bg-mint/60 px-4 py-3 text-xs">
                           <div className="flex items-center gap-2">
                             <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-forest text-[11px] font-bold text-volt">
                               ✓
                             </span>
                             <div>
                               <p className="font-semibold text-night">
-                                Paid {SITE_CONFIG.priceDisplay}.00 · Transmitted to IRS MeF
-                                (Demo Simulation)
+                                Paid {SITE_CONFIG.priceDisplay}.00 · Transmitted
+                                to IRS MeF (Demo Simulation)
                               </p>
                               <p className="font-mono text-[10px] text-inkMuted">
-                                Submission ID: {msg.checkoutCard.filing.submissionId}
+                                Submission ID:{" "}
+                                {msg.checkoutCard.filing.submissionId}
                               </p>
                             </div>
                           </div>
@@ -897,10 +976,10 @@ export function InteractiveTaxChat() {
         </div>
 
         {/* Bottom Interactive Composer */}
-        <div className="border-t border-white/10 bg-black/45 p-3.5 sm:p-4">
+        <div className="border-t border-white/10 bg-black/50 p-3.5 sm:p-4">
           <form
             onSubmit={handleSubmit}
-            className="rounded-xl border border-white/15 bg-[#181b18] p-2 transition focus-within:border-volt/50"
+            className="rounded-xl border border-white/20 bg-[#181c18] p-2 transition focus-within:border-volt/60"
           >
             <div className="flex items-center gap-2">
               <label htmlFor="live-chat-composer" className="sr-only">
@@ -913,7 +992,7 @@ export function InteractiveTaxChat() {
                 onChange={(e) => setInputValue(e.target.value)}
                 disabled={isBusy}
                 placeholder='Type your LLC & EIN, or ask "How much does it cost?" / "Do I need a signature?"'
-                className="min-h-[38px] flex-1 bg-transparent px-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none disabled:opacity-50"
+                className="min-h-[38px] flex-1 bg-transparent px-2.5 text-sm text-white placeholder:text-white/55 focus:outline-none disabled:opacity-50"
               />
               <button
                 type="submit"
@@ -924,8 +1003,10 @@ export function InteractiveTaxChat() {
                 ↑
               </button>
             </div>
-            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/5 px-2.5 pt-1.5 font-mono text-[10px] text-white/40">
-              <span>Interactive pre-launch simulation · Nothing leaves your browser</span>
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-2.5 pt-1.5 font-mono text-[10px] text-white/60">
+              <span>
+                Interactive pre-launch simulation · Nothing leaves your browser
+              </span>
               <span>Click any tool pill to inspect MCP JSON</span>
             </div>
           </form>
