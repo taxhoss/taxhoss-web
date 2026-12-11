@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { TaxHossLogo } from "@/components/TaxHossLogo";
 
 export function TransmissionFlowDiagram({
   className = "",
@@ -91,13 +92,7 @@ export function TransmissionFlowDiagram({
         {/* Stage 3: TaxHoss Transmits */}
         <div className="flex flex-col rounded-[12px] border border-accent/35 bg-card p-5 ring-1 ring-accent/10 sm:p-6">
           <div className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-ink text-[12px] font-semibold tracking-[-0.05em] text-card"
-            >
-              TH
-              <span className="absolute right-[4px] top-[4px] h-[5px] w-[5px] rounded-full bg-accent" />
-            </span>
+            <TaxHossLogo size="md" />
             <div>
               <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-accent">
                 Step 03

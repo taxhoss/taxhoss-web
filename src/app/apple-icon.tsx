@@ -14,29 +14,49 @@ export default function AppleIcon() {
           width: "100%",
           height: "100%",
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#111111",
+          backgroundColor: "#FFFFFF",
+          border: "8px solid #141413",
           borderRadius: 38,
-          color: "#FFFFFF",
-          fontSize: 82,
-          fontWeight: 700,
-          letterSpacing: "-0.06em",
-          position: "relative",
         }}
       >
-        <span>TH</span>
         <div
           style={{
-            position: "absolute",
-            right: 22,
-            top: 22,
-            width: 24,
-            height: 24,
-            borderRadius: 999,
-            backgroundColor: "#1F6B4E",
+            display: "flex",
+            fontSize: 38,
+            fontWeight: 700,
+            letterSpacing: "0.28em",
+            paddingLeft: "0.28em",
+            lineHeight: 1,
+            color: "#141413",
+          }}
+        >
+          TAX
+        </div>
+        <div
+          style={{
+            width: 108,
+            height: 4,
+            backgroundColor: "#E5E4DF",
+            marginTop: 12,
+            marginBottom: 12,
           }}
         />
+        <div
+          style={{
+            display: "flex",
+            fontSize: 35,
+            fontWeight: 700,
+            letterSpacing: "0.12em",
+            paddingLeft: "0.12em",
+            lineHeight: 1,
+            color: "#1F6B4E",
+          }}
+        >
+          HOSS
+        </div>
       </div>
     ),
     {

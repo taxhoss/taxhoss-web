@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { TaxHossLogo } from "@/components/TaxHossLogo";
 import {
   NAV_SECTIONS,
   REFERENCE_GUIDES,
@@ -155,13 +156,10 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
             animateEntrance ? "th-arrive-down" : ""
           }`}
         >
-          <span
-            aria-hidden="true"
-            className="relative inline-flex h-[26px] w-[26px] items-center justify-center rounded-[7px] bg-ink text-[11px] font-semibold tracking-[-0.06em] text-canvas transition-transform duration-200 group-hover:scale-[1.04]"
-          >
-            TH
-            <span className="absolute right-[3px] top-[3px] h-[4.5px] w-[4.5px] rounded-full bg-accent" />
-          </span>
+          <TaxHossLogo
+            size="sm"
+            className="transition-transform duration-200 group-hover:scale-[1.04]"
+          />
           <span>TaxHoss</span>
         </Link>
 
