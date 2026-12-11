@@ -49,7 +49,7 @@ export default function HowItWorksPage() {
 
       <main className="mx-auto w-full max-w-[920px] flex-1 px-6 py-14 sm:py-20">
         <header className="mb-10 text-center">
-          <h1 className="font-serif text-balance text-[clamp(34px,4.8vw,50px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
+          <h1 className="font-serif text-[clamp(28px,4vw,46px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink md:whitespace-nowrap">
             AI prepares. You review. TaxHoss transmits.
           </h1>
         </header>

@@ -104,24 +104,24 @@ export default function HomePage() {
               className="th-arrive-up mt-7 flex flex-wrap items-center justify-center gap-3"
               style={{ animationDelay: "560ms" }}
             >
-              <Link
-                href="/how-it-works"
+              <a
+                href="#how-it-works"
                 className="group inline-flex items-center gap-2 rounded-[10px] bg-ink px-5 py-2.5 text-[14px] font-medium text-card shadow-[0_1px_2px_rgba(20,20,19,0.12)] transition hover:bg-ink/90"
               >
                 <span>How it Works</span>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.7"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" />
+                  <path d="M8 3.5V12.5M4.5 9L8 12.5L11.5 9" />
                 </svg>
-              </Link>
+              </a>
 
               <Link
                 href="/information-hub/extensions"
@@ -135,13 +135,13 @@ export default function HomePage() {
 
         {/* Below-the-Fold Strategy Sections (Items 2, 3, 4) */}
         <div className="mx-auto max-w-[920px] space-y-24 border-t border-line px-6 pt-16 sm:pt-20">
-          {/* 2. The Frictionless Flow — AI Prepares. TaxHoss Transmits. */}
-          <section>
-            <div className="mx-auto max-w-[760px] text-center">
-              <h2 className="font-serif text-[clamp(28px,4vw,40px)] font-medium leading-[1.12] tracking-[-0.025em] text-ink">
+          {/* 2. The Frictionless Flow — AI Prepares. You Review. TaxHoss Transmits. */}
+          <section id="how-it-works" className="scroll-mt-12">
+            <div className="mx-auto text-center">
+              <h2 className="font-serif text-[clamp(26px,3.6vw,40px)] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:whitespace-nowrap">
                 AI prepares. You review. TaxHoss transmits.
               </h2>
-              <p className="mt-3 text-[15.5px] leading-[1.65] text-muted">
+              <p className="mx-auto mt-3 max-w-[660px] text-[15.5px] leading-[1.65] text-muted">
                 Platform-neutral IRS transmission infrastructure built to work
                 with ChatGPT, Claude, Gemini, Cursor, or any accounting
                 workflow&mdash;without repeating preparation inside bloated tax
