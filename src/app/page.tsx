@@ -141,12 +141,22 @@ export default function HomePage() {
               <h2 className="font-serif text-[clamp(26px,3.6vw,40px)] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:whitespace-nowrap">
                 AI prepares. You review. TaxHoss transmits.
               </h2>
-              <p className="mx-auto mt-3 max-w-[660px] text-[15.5px] leading-[1.65] text-muted">
-                Platform-neutral IRS transmission infrastructure built to work
-                with ChatGPT, Claude, Gemini, Cursor, or any accounting
-                workflow&mdash;without repeating preparation inside bloated tax
-                software.
-              </p>
+              <figure className="mx-auto mt-3.5 max-w-[660px] text-center">
+                <blockquote className="font-serif text-[17.5px] italic leading-[1.55] text-ink/85 sm:text-[18.5px]">
+                  &ldquo;If your AI already helped you pull the numbers
+                  together, don&apos;t re-type them into bloated tax software
+                  just to hit send. Send it with TaxHoss.&rdquo;
+                </blockquote>
+                <figcaption className="mt-2 text-[13px] text-muted">
+                  &mdash;{" "}
+                  <Link
+                    href="/about"
+                    className="font-medium text-ink/80 transition hover:text-accent"
+                  >
+                    {SITE_CONFIG.reviewer.displayTitle}
+                  </Link>
+                </figcaption>
+              </figure>
             </div>
 
             <TransmissionFlowDiagram className="mt-8" />
