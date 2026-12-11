@@ -11,7 +11,6 @@
     background-color: #ffffff;
     color: #111111;
     line-height: 1.5;
-    font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
   }
 }
@@ -216,14 +215,15 @@
 }
 
 @keyframes th-word-shimmer {
-  0% {
-    background-position: 100% 0;
-  }
-  14% {
-    background-position: 0% 0;
-  }
+  0%,
   100% {
-    background-position: 0% 0;
+    color: #111111;
+  }
+  7% {
+    color: #1f6b4e;
+  }
+  16% {
+    color: #111111;
   }
 }
 
@@ -297,18 +297,6 @@
     th-box-trail-inner 8s linear 880ms infinite;
 }
 
-@keyframes th-status-ping {
-  0% {
-    opacity: 0.75;
-    transform: scale(0.9);
-  }
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(2.4);
-  }
-}
-
 @keyframes th-corner-fade {
   from {
     opacity: 0;
@@ -318,10 +306,6 @@
     opacity: 1;
     transform: none;
   }
-}
-
-.th-status-ping {
-  animation: th-status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 .th-corner-tick {
@@ -338,33 +322,7 @@
 
 .th-hero-word-ink {
   color: #111111;
-}
-
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .th-hero-word-ink {
-    background-image: linear-gradient(
-      105deg,
-      #111111 0%,
-      #111111 36%,
-      #1f6b4e 45%,
-      #34a478 50%,
-      #1f6b4e 55%,
-      #111111 64%,
-      #111111 100%
-    );
-    background-size: 320% 100%;
-    background-position: 100% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    animation: th-word-shimmer 8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-  }
-
-  .th-hero-word-ink::selection {
-    background-color: rgba(31, 107, 78, 0.16);
-    -webkit-text-fill-color: #111111;
-  }
+  animation: th-word-shimmer 8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -399,16 +357,13 @@
 
   .th-box-trail-outer,
   .th-box-trail-inner,
-  .th-hub-ring-initial,
-  .th-status-ping {
+  .th-hub-ring-initial {
     animation: none;
     opacity: 0;
   }
 
   .th-hero-word-ink {
     animation: none;
-    background-image: none;
     color: #111111;
-    -webkit-text-fill-color: currentColor;
   }
 }
