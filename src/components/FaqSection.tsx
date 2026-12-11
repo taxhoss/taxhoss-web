@@ -1,12 +1,12 @@
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
+import { FaqAccordion, type FaqItem } from "@/components/FaqAccordion";
+
+export type { FaqItem, FaqLink } from "@/components/FaqAccordion";
 
 interface FaqSectionProps {
   id?: string;
   heading?: string;
   items: FaqItem[];
+  defaultOpenIndices?: number[];
   className?: string;
 }
 
@@ -14,6 +14,7 @@ export function FaqSection({
   id = "faq",
   heading = "Frequently asked questions",
   items,
+  defaultOpenIndices = [],
   className = "",
 }: FaqSectionProps) {
   const faqJsonLd = {
@@ -36,26 +37,9 @@ export function FaqSection({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       {heading ? (
-        <h2 className="text-[13px] font-medium text-muted">{heading}</h2>
+        <h2 className="mb-4 text-[14px] font-medium text-muted">{heading}</h2>
       ) : null}
-      <dl
-        className={
-          heading
-            ? "mt-4 divide-y divide-line border-t border-line"
-            : "divide-y divide-line"
-        }
-      >
-        {items.map((item) => (
-          <div key={item.question} className="py-5">
-            <dt className="text-[15px] font-medium leading-[1.45] text-ink">
-              {item.question}
-            </dt>
-            <dd className="mt-2 text-[14.5px] leading-[1.65] text-muted">
-              {item.answer}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <FaqAccordion items={items} defaultOpenIndices={defaultOpenIndices} />
     </section>
   );
 }
