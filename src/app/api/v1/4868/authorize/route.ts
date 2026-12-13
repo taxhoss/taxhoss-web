@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { CONSENT_VERSION } from "@/lib/draftStore";
 import {
   buildForm4868MaskedXmlPreview,
-  openForm4868DraftToken,
+  resolveHosted4868DraftToken,
 } from "@/lib/draftStore4868";
 import { CORS_HEADERS } from "@/lib/form7004";
 import {
@@ -11,9 +11,18 @@ import {
   validateHostedSsnOrItin,
 } from "@/lib/form4868";
 import {
+  generateForm4868MefXml,
+  maskSsnsInForm4868Xml,
+} from "@/lib/mef4868Xml";
+import {
   createForm7004CheckoutSession,
   getStripeCheckoutMode,
 } from "@/lib/stripeCheckout";
+import {
+  isDbPersistenceEnabled,
+  persistAuthorizedForm4868ToDb,
+  recordStripePaymentInDb,
+} from "@/lib/supabaseFilings";
 
 interface Authorize4868Payload {
   token?: unknown;
@@ -40,7 +49,7 @@ export async function POST(request: NextRequest) {
   }
 
   const token = typeof body.token === "string" ? body.token.trim() : "";
-  const verified = openForm4868DraftToken(token);
+  const verified = await resolveHosted4868DraftToken(token);
   if (!verified.ok) {
     return NextResponse.json(
       {
@@ -77,6 +86,7 @@ export async function POST(request: NextRequest) {
   }
 
   let spouseSsnMasked: string | null = null;
+  let spouseSsnDigits: string | undefined;
   if (draft.filing_status === "married_filing_jointly") {
     const spCheck = validateHostedSsnOrItin(
       typeof body.spouse_ssn === "string" ? body.spouse_ssn : ""
@@ -94,6 +104,7 @@ export async function POST(request: NextRequest) {
       );
     }
     spouseSsnMasked = spCheck.masked;
+    spouseSsnDigits = spCheck.formatted.replace(/\D/g, "");
   }
 
   if (
@@ -120,13 +131,78 @@ export async function POST(request: NextRequest) {
     .filter(Boolean)
     .join(" ");
 
+  // Generate XSD-validated IRS MeF Form 4868 XML in memory (SSN stays strictly encrypted at rest)
+  const mefPkg = generateForm4868MefXml(
+    {
+      filing_status: draft.filing_status,
+      first_name: draft.first_name,
+      middle_initial: draft.middle_initial,
+      last_name: draft.last_name,
+      spouse_first_name: draft.spouse_first_name,
+      spouse_middle_initial: draft.spouse_middle_initial,
+      spouse_last_name: draft.spouse_last_name,
+      is_single_member_llc: draft.is_single_member_llc,
+      tax_year: draft.tax_year,
+      address: draft.address,
+      estimated_total_tax_usd: draft.estimated_total_tax_usd,
+      total_payments_usd: draft.total_payments_usd,
+      amount_paying_usd: draft.amount_paying_usd,
+      is_out_of_country: draft.is_out_of_country,
+      is_form_1040nr_no_wages: draft.is_form_1040nr_no_wages,
+    },
+    {
+      primarySsn: ssnCheck.formatted.replace(/\D/g, ""),
+      spouseSsn: spouseSsnDigits,
+    }
+  );
+
+  // Raw SSN is NEVER echoed back or placed in Stripe metadata; only masked form is returned
+  const maskedXmlPreview = mefPkg.ok
+    ? maskSsnsInForm4868Xml(mefPkg.submission_xml)
+    : buildForm4868MaskedXmlPreview(draft, ssnCheck.masked);
+
+  const clientIp =
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    null;
+  const userAgent = request.headers.get("user-agent");
+
+  if (isDbPersistenceEnabled() && mefPkg.ok) {
+    try {
+      await persistAuthorizedForm4868ToDb({
+        token,
+        draft,
+        authorizationId,
+        consentVersion: CONSENT_VERSION,
+        signerName: fullName,
+        ssnMasked: ssnCheck.masked,
+        spouseSsnMasked,
+        consentedAt,
+        initialStatus:
+          stripeMode !== "disabled" ? "authorized_unpaid" : "paid_queued",
+        mefSubmissionXml: mefPkg.submission_xml,
+        clientIp,
+        userAgent,
+      });
+    } catch (err) {
+      console.error("[4868-authorize] Failed to persist authorized filing:", err);
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "FILING_PERSISTENCE_FAILED",
+          message:
+            "Could not record your encrypted IRC §7216 authorization right now. Please retry.",
+        },
+        { status: 502, headers: { ...CORS_HEADERS, "Cache-Control": "no-store" } }
+      );
+    }
+  }
+
   const statusSnapshot = buildSandbox4868Status(draft.filing_id);
   if (statusSnapshot.status === "irs_accepted" && draft.extended_due_date) {
     statusSnapshot.extended_due_date = draft.extended_due_date;
   }
-
-  // Raw SSN is NEVER echoed back or placed in Stripe metadata; only masked form is returned
-  const maskedXmlPreview = buildForm4868MaskedXmlPreview(draft, ssnCheck.masked);
 
   if (stripeMode !== "disabled") {
     try {
@@ -144,6 +220,16 @@ export async function POST(request: NextRequest) {
         originUrl: request.nextUrl.origin,
       });
 
+      if (isDbPersistenceEnabled()) {
+        await recordStripePaymentInDb({
+          filingId: draft.filing_id,
+          stripeCheckoutSessionId: session.id,
+          amountUsd: draft.price_usd,
+          currency: "usd",
+          paymentStatus: "pending",
+        });
+      }
+
       return NextResponse.json(
         {
           ok: true,
@@ -160,6 +246,7 @@ export async function POST(request: NextRequest) {
           spouse_ssn_masked: spouseSsnMasked,
           price_usd_scheduled: draft.price_usd,
           amount_charged_usd: 0,
+          xsd_valid: mefPkg.ok ? mefPkg.xsd_validation.valid : false,
           masked_xml_preview: maskedXmlPreview,
           status_snapshot: statusSnapshot,
         },
@@ -194,6 +281,7 @@ export async function POST(request: NextRequest) {
       spouse_ssn_masked: spouseSsnMasked,
       price_usd_scheduled: draft.price_usd,
       amount_charged_usd: 0,
+      xsd_valid: mefPkg.ok ? mefPkg.xsd_validation.valid : false,
       masked_xml_preview: maskedXmlPreview,
       status_snapshot: statusSnapshot,
     },

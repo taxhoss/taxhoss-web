@@ -1,16 +1,22 @@
 import { maskEin } from "@/lib/draftStore";
 import { generateSandboxReceiptPdf } from "@/lib/form7004Ingest";
+import { generateForm4868ReceiptPdf } from "@/lib/form4868Ingest";
 import {
   MEF_7004_ATS_SCENARIOS,
   generateForm7004MefXml,
+  generateMefSubmissionId,
 } from "@/lib/mef7004Xml";
+import {
+  buildManifestForForm4868SubmissionXml,
+  validateForm4868MefXml,
+} from "@/lib/mef4868Xml";
 import {
   fetchAckFromMef,
   getMefA2aConfig,
   sendSubmissionToMef,
 } from "@/lib/mefA2aClient";
 import { packageMefSubmissionZip } from "@/lib/mefZip";
-import { sendForm7004ConfirmationEmail } from "@/lib/resendReceipts";
+import { sendFilingConfirmationEmail } from "@/lib/resendReceipts";
 import {
   listFilingsForWorkerFromDb,
   markFilingAcknowledgedInDb,
@@ -67,49 +73,104 @@ export async function runMefTransmissionBatch(
   };
 
   for (const record of queued) {
-    const d = record.draft;
-    const xmlPkg = generateForm7004MefXml(
-      {
-        entity_name: d.entity_name,
-        ein: d.ein,
-        name_control: d.derived_name_control,
-        form_code: d.form_code,
-        tax_year: d.tax_year,
-        is_fiscal_year: d.is_fiscal_year,
-        tax_year_start: d.tax_year_start,
-        tax_year_end: d.tax_year_end,
-        address: d.address,
-        tentative_tax_usd: d.tentative_tax_usd,
-        payments_and_credits_usd: d.payments_and_credits_usd,
-      },
-      {
-        efin: config.efin,
-        softwareId: config.softwareId,
-        sequenceHint: record.filing_id.replace(/[^a-z0-9]/gi, "").slice(-7),
-      }
-    );
+    let submissionId = "";
+    let manifestXml = "";
+    let submissionXml = "";
 
-    if (!xmlPkg.ok || !xmlPkg.xsd_validation.valid) {
-      report.failed++;
-      report.items.push({
-        filing_id: record.filing_id,
-        outcome: "xsd_failed",
-        error: !xmlPkg.ok
-          ? xmlPkg.errors[0]?.message || "Pre-flight validation failed."
-          : xmlPkg.xsd_validation.errors[0]?.message ||
-            "MeF XSD validation failed.",
-      });
-      continue;
+    if (record.form_type === "4868") {
+      if (!record.mef_submission_xml) {
+        report.failed++;
+        report.items.push({
+          filing_id: record.filing_id,
+          outcome: "xsd_failed",
+          error: "Missing encrypted Form 4868 MeF XML archive.",
+        });
+        continue;
+      }
+
+      submissionId = generateMefSubmissionId(
+        config.efin,
+        new Date(),
+        record.filing_id.replace(/[^a-z0-9]/gi, "").slice(-7)
+      );
+      submissionXml = record.mef_submission_xml;
+      const builtManifest = buildManifestForForm4868SubmissionXml(
+        submissionXml,
+        submissionId,
+        config.efin
+      );
+      if (!builtManifest) {
+        report.failed++;
+        report.items.push({
+          filing_id: record.filing_id,
+          outcome: "xsd_failed",
+          error: "Could not derive Form 4868 manifest from encrypted submission XML.",
+        });
+        continue;
+      }
+      manifestXml = builtManifest;
+
+      const xsdCheck = validateForm4868MefXml(manifestXml, submissionXml);
+      if (!xsdCheck.valid) {
+        report.failed++;
+        report.items.push({
+          filing_id: record.filing_id,
+          outcome: "xsd_failed",
+          error:
+            xsdCheck.errors[0]?.message ||
+            "Form 4868 MeF XSD validation failed.",
+        });
+        continue;
+      }
+    } else {
+      const d = record.draft;
+      const xmlPkg = generateForm7004MefXml(
+        {
+          entity_name: d.entity_name,
+          ein: d.ein,
+          name_control: d.derived_name_control,
+          form_code: d.form_code,
+          tax_year: d.tax_year,
+          is_fiscal_year: d.is_fiscal_year,
+          tax_year_start: d.tax_year_start,
+          tax_year_end: d.tax_year_end,
+          address: d.address,
+          tentative_tax_usd: d.tentative_tax_usd,
+          payments_and_credits_usd: d.payments_and_credits_usd,
+        },
+        {
+          efin: config.efin,
+          softwareId: config.softwareId,
+          sequenceHint: record.filing_id.replace(/[^a-z0-9]/gi, "").slice(-7),
+        }
+      );
+
+      if (!xmlPkg.ok || !xmlPkg.xsd_validation.valid) {
+        report.failed++;
+        report.items.push({
+          filing_id: record.filing_id,
+          outcome: "xsd_failed",
+          error: !xmlPkg.ok
+            ? xmlPkg.errors[0]?.message || "Pre-flight validation failed."
+            : xmlPkg.xsd_validation.errors[0]?.message ||
+              "MeF XSD validation failed.",
+        });
+        continue;
+      }
+
+      submissionId = xmlPkg.submission_id;
+      manifestXml = xmlPkg.manifest_xml;
+      submissionXml = xmlPkg.submission_xml;
     }
 
     const packaged = packageMefSubmissionZip(
-      xmlPkg.submission_id,
-      xmlPkg.manifest_xml,
-      xmlPkg.submission_xml
+      submissionId,
+      manifestXml,
+      submissionXml
     );
 
     const sendRes = await sendSubmissionToMef({
-      submissionId: xmlPkg.submission_id,
+      submissionId,
       zipBuffer: packaged.zipBuffer,
       config,
     });
@@ -119,7 +180,7 @@ export async function runMefTransmissionBatch(
       report.items.push({
         filing_id: record.filing_id,
         outcome: "mef_fault",
-        irs_submission_id: xmlPkg.submission_id,
+        irs_submission_id: submissionId,
         message_id: sendRes.messageId,
         error: `${sendRes.faultCode ?? "FAULT"}: ${sendRes.faultMessage ?? "SendSubmissions failed"}`,
       });
@@ -129,7 +190,7 @@ export async function runMefTransmissionBatch(
     await markFilingTransmittedInDb({
       filingId: record.filing_id,
       irsSubmissionId: sendRes.submissionId,
-      submissionXml: xmlPkg.submission_xml,
+      submissionXml,
     });
 
     report.transmitted++;
@@ -177,9 +238,18 @@ export async function runMefAckPollBatch(
       continue;
     }
 
+    const ackScenario =
+      record.form_type === "4868"
+        ? record.draft.sandbox_scenario === "reject_ssn_name_control"
+          ? "reject_name_control"
+          : record.draft.sandbox_scenario === "reject_duplicate_ssn"
+            ? "reject_duplicate_ein"
+            : "accepted"
+        : record.draft.sandbox_scenario;
+
     const ackRes = await fetchAckFromMef({
       submissionId: record.irs_submission_id,
-      sandboxScenario: record.draft.sandbox_scenario,
+      sandboxScenario: ackScenario,
       config,
     });
 
@@ -224,54 +294,118 @@ export async function runMefAckPollBatch(
     let emailSent = false;
     if (record.draft.receipt_email) {
       try {
-        const d = record.draft;
-        const addressLine = [
-          d.address.street,
-          d.address.street2,
-          `${d.address.city}, ${d.address.state} ${d.address.zip}`,
-        ]
-          .filter(Boolean)
-          .join(", ");
+        if (record.form_type === "4868") {
+          const d = record.draft;
+          const fullName = [d.first_name, d.middle_initial, d.last_name]
+            .filter(Boolean)
+            .join(" ");
+          const addressLine = [
+            d.address.street,
+            d.address.street2,
+            `${d.address.city}, ${d.address.state} ${d.address.zip}`,
+          ]
+            .filter(Boolean)
+            .join(", ");
 
-        const pdfBytes =
-          nextStatus === "irs_accepted"
-            ? await generateSandboxReceiptPdf({
-                filingId: record.filing_id,
-                authorizationId: record.irs_submission_id,
-                consentedAt: nowIso,
-                signerName: "Authorized Representative",
-                entityName: d.entity_name,
-                einMasked: maskEin(d.ein),
-                derivedNameControl: d.derived_name_control,
-                formCode: d.form_code,
-                formLabel: d.form_label,
-                taxYear: d.tax_year,
-                originalDueDate: d.original_due_date,
-                extendedDueDate: d.extended_due_date,
-                addressLine,
-                receiptEmail: d.receipt_email,
-                irsSubmissionId: record.irs_submission_id,
-                status: nextStatus,
-              })
-            : undefined;
-
-        const mail = await sendForm7004ConfirmationEmail({
-          to: d.receipt_email,
-          filingId: record.filing_id,
-          entityName: d.entity_name,
-          formCode: d.form_code,
-          taxYear: d.tax_year,
-          extendedDueDate: d.extended_due_date,
-          statusLabel:
+          const pdfBytes =
             nextStatus === "irs_accepted"
-              ? "IRS Accepted Confirmation"
-              : `IRS Rejected (${rejectionErrors[0]?.rule_number ?? "Action Required"})`,
-          amountPaidUsd: d.price_usd,
-          mode: config.env === "production" ? "production" : "sandbox",
-          pdfBytes,
-          pdfFilename: `taxhoss-7004-accepted-${record.filing_id}.pdf`,
-        });
-        emailSent = mail.sent;
+              ? await generateForm4868ReceiptPdf({
+                  filingId: record.filing_id,
+                  authorizationId: record.irs_submission_id,
+                  consentedAt: nowIso,
+                  taxpayerFullName: fullName,
+                  ssnMasked: record.ssn_masked,
+                  derivedNameControl: d.derived_name_control,
+                  taxYear: d.tax_year,
+                  originalDueDate: d.original_due_date,
+                  extendedDueDate: d.extended_due_date,
+                  addressLine,
+                  estimatedTotalTaxUsd: d.estimated_total_tax_usd,
+                  totalPaymentsUsd: d.total_payments_usd,
+                  balanceDueUsd: d.balance_due_usd,
+                  receiptEmail: d.receipt_email,
+                  irsSubmissionId: record.irs_submission_id,
+                  status: nextStatus,
+                  unitPriceUsd: d.price_usd,
+                  amountPaidUsd: d.price_usd,
+                  paymentMode:
+                    config.env === "production" ? "production" : "stripe_test",
+                })
+              : undefined;
+
+          const mail = await sendFilingConfirmationEmail({
+            to: d.receipt_email,
+            formNumber: "4868",
+            filingId: record.filing_id,
+            entityName: fullName,
+            formCode: "4868",
+            taxYear: d.tax_year,
+            extendedDueDate: d.extended_due_date,
+            statusLabel:
+              nextStatus === "irs_accepted"
+                ? "IRS Accepted Confirmation"
+                : `IRS Rejected (${rejectionErrors[0]?.rule_number ?? "Action Required"})`,
+            amountPaidUsd: d.price_usd,
+            mode: config.env === "production" ? "production" : "sandbox",
+            pdfBytes,
+            pdfFilename: `taxhoss-4868-accepted-${record.filing_id}.pdf`,
+          });
+          emailSent = mail.sent;
+        } else {
+          const d = record.draft;
+          const addressLine = [
+            d.address.street,
+            d.address.street2,
+            `${d.address.city}, ${d.address.state} ${d.address.zip}`,
+          ]
+            .filter(Boolean)
+            .join(", ");
+
+          const pdfBytes =
+            nextStatus === "irs_accepted"
+              ? await generateSandboxReceiptPdf({
+                  filingId: record.filing_id,
+                  authorizationId: record.irs_submission_id,
+                  consentedAt: nowIso,
+                  signerName: "Authorized Representative",
+                  entityName: d.entity_name,
+                  einMasked: maskEin(d.ein),
+                  derivedNameControl: d.derived_name_control,
+                  formCode: d.form_code,
+                  formLabel: d.form_label,
+                  taxYear: d.tax_year,
+                  originalDueDate: d.original_due_date,
+                  extendedDueDate: d.extended_due_date,
+                  addressLine,
+                  receiptEmail: d.receipt_email,
+                  irsSubmissionId: record.irs_submission_id,
+                  status: nextStatus,
+                  unitPriceUsd: d.price_usd,
+                  amountPaidUsd: d.price_usd,
+                  paymentMode:
+                    config.env === "production" ? "production" : "stripe_test",
+                })
+              : undefined;
+
+          const mail = await sendFilingConfirmationEmail({
+            to: d.receipt_email,
+            formNumber: "7004",
+            filingId: record.filing_id,
+            entityName: d.entity_name,
+            formCode: d.form_code,
+            taxYear: d.tax_year,
+            extendedDueDate: d.extended_due_date,
+            statusLabel:
+              nextStatus === "irs_accepted"
+                ? "IRS Accepted Confirmation"
+                : `IRS Rejected (${rejectionErrors[0]?.rule_number ?? "Action Required"})`,
+            amountPaidUsd: d.price_usd,
+            mode: config.env === "production" ? "production" : "sandbox",
+            pdfBytes,
+            pdfFilename: `taxhoss-7004-accepted-${record.filing_id}.pdf`,
+          });
+          emailSent = mail.sent;
+        }
       } catch {
         emailSent = false;
       }

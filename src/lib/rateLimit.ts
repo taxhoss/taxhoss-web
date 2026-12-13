@@ -124,7 +124,8 @@ export function resolveRateLimitPolicy(
     pathname === "/api/v1/4868/draft" ||
     pathname === "/api/v1/7004/parse" ||
     pathname === "/api/v1/4868/parse" ||
-    pathname === "/api/v1/7004/xml"
+    pathname === "/api/v1/7004/xml" ||
+    pathname === "/api/v1/4868/xml"
   ) {
     return {
       bucket: "write",

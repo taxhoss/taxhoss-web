@@ -1,6 +1,10 @@
 import crypto from "crypto";
 import zlib from "zlib";
 import { HostedForm7004Draft, VerifyDraftResult } from "@/lib/draftStore";
+import {
+  HostedForm4868Draft,
+  Verify4868DraftResult,
+} from "@/lib/draftStore4868";
 
 const DB_TOKEN_REGEX = /^tok_[a-f0-9]{48,64}$/;
 
@@ -97,6 +101,7 @@ export async function saveFilingDraftToDb(
       source_channel: draft.source_channel,
       encrypted_payload: encryptToPgBytea(JSON.stringify(draft)),
       encryption_key_version: "v1",
+      form_type: "7004",
       form_code: draft.form_code,
       tax_year: draft.tax_year,
       price_usd: draft.price_usd,
@@ -141,7 +146,83 @@ export async function loadFilingDraftFromDb(
 
     const draft = JSON.parse(
       decryptFromPgBytea(row.encrypted_payload)
-    ) as HostedForm7004Draft;
+    ) as HostedForm7004Draft & { form?: string };
+    if (draft.form === "4868") {
+      return { ok: false, reason: "invalid" };
+    }
+    return { ok: true, draft };
+  } catch {
+    return { ok: false, reason: "invalid" };
+  }
+}
+
+export async function saveForm4868DraftToDb(
+  draft: HostedForm4868Draft
+): Promise<{ token: string }> {
+  const token = `tok_${crypto.randomBytes(24).toString("hex")}`;
+  const { baseUrl, headers } = getSupabaseRestConfig();
+
+  const res = await fetch(`${baseUrl}/filing_drafts`, {
+    method: "POST",
+    headers: { ...headers, Prefer: "return=minimal" },
+    body: JSON.stringify({
+      filing_id: draft.filing_id,
+      token_hash: hashToken(token),
+      mode: draft.mode,
+      source_channel: draft.source_channel,
+      encrypted_payload: encryptToPgBytea(JSON.stringify(draft)),
+      encryption_key_version: "v1",
+      form_type: "4868",
+      form_code: "4868",
+      tax_year: draft.tax_year,
+      price_usd: draft.price_usd,
+      expires_at: draft.expires_at,
+    }),
+  });
+
+  if (!res.ok) {
+    const detail = await res.text();
+    throw new Error(
+      `Supabase filing_drafts (4868) insert failed (${res.status}): ${detail}`
+    );
+  }
+
+  return { token };
+}
+
+export async function loadForm4868DraftFromDb(
+  token: string
+): Promise<Verify4868DraftResult> {
+  if (!isDbDraftToken(token) || !isDbPersistenceEnabled()) {
+    return { ok: false, reason: "invalid" };
+  }
+
+  try {
+    const { baseUrl, headers } = getSupabaseRestConfig();
+    const tokenHash = hashToken(token);
+    const res = await fetch(
+      `${baseUrl}/filing_drafts?token_hash=eq.${encodeURIComponent(tokenHash)}&select=encrypted_payload,expires_at,consumed_at&limit=1`,
+      { headers, cache: "no-store" }
+    );
+    if (!res.ok) return { ok: false, reason: "invalid" };
+    const rows = (await res.json()) as Array<{
+      encrypted_payload: string;
+      expires_at: string;
+      consumed_at: string | null;
+    }>;
+    const row = rows[0];
+    if (!row) return { ok: false, reason: "invalid" };
+
+    if (!row.consumed_at && Date.now() > Date.parse(row.expires_at)) {
+      return { ok: false, reason: "expired", expiredAt: row.expires_at };
+    }
+
+    const draft = JSON.parse(
+      decryptFromPgBytea(row.encrypted_payload)
+    ) as HostedForm4868Draft;
+    if (!draft || draft.form !== "4868") {
+      return { ok: false, reason: "invalid" };
+    }
     return { ok: true, draft };
   } catch {
     return { ok: false, reason: "invalid" };
@@ -178,6 +259,7 @@ export async function persistAuthorizedFilingToDb(params: {
       price_usd: Math.round(params.draft.price_usd),
       receipt_email: params.draft.receipt_email,
       status: params.initialStatus,
+      form_type: "7004",
       form_code: params.draft.form_code,
       tax_year: params.draft.tax_year,
       derived_name_control: params.draft.derived_name_control,
@@ -233,6 +315,123 @@ export async function persistAuthorizedFilingToDb(params: {
   }
 
   // 3. Mark DB draft as consumed (if DB-backed tok_ token)
+  if (isDbDraftToken(params.token)) {
+    await fetch(
+      `${baseUrl}/filing_drafts?token_hash=eq.${encodeURIComponent(hashToken(params.token))}`,
+      {
+        method: "PATCH",
+        headers: { ...headers, Prefer: "return=minimal" },
+        body: JSON.stringify({ consumed_at: params.consentedAt }),
+      }
+    );
+  }
+}
+
+export interface PersistedForm4868Payload {
+  draft: HostedForm4868Draft;
+  ssn_masked: string;
+  spouse_ssn_masked: string | null;
+}
+
+/**
+ * Persists an authorized Form 4868 filing with strict IRS Pub. 4557 SSN isolation:
+ * - `encrypted_filing_payload` stores ONLY the non-SSN draft + masked SSNs.
+ * - Full IRS MeF Form 4868 XML lives strictly inside AES-256-GCM `encrypted_mef_xml`.
+ */
+export async function persistAuthorizedForm4868ToDb(params: {
+  token: string;
+  draft: HostedForm4868Draft;
+  authorizationId: string;
+  consentVersion: string;
+  signerName: string;
+  ssnMasked: string;
+  spouseSsnMasked: string | null;
+  consentedAt: string;
+  initialStatus: "authorized_unpaid" | "paid_queued";
+  mefSubmissionXml: string;
+  clientIp: string | null;
+  userAgent: string | null;
+}): Promise<void> {
+  if (!isDbPersistenceEnabled()) return;
+  const { baseUrl, headers } = getSupabaseRestConfig();
+
+  const storedPayload: PersistedForm4868Payload = {
+    draft: params.draft,
+    ssn_masked: params.ssnMasked,
+    spouse_ssn_masked: params.spouseSsnMasked,
+  };
+
+  const filingRes = await fetch(`${baseUrl}/filings?on_conflict=filing_id`, {
+    method: "POST",
+    headers: {
+      ...headers,
+      Prefer: "resolution=merge-duplicates,return=minimal",
+    },
+    body: JSON.stringify({
+      filing_id: params.draft.filing_id,
+      checkout_token: hashToken(params.token),
+      mode: params.draft.mode,
+      sandbox_mode: String(params.draft.mode) !== "production",
+      price_usd: Math.round(params.draft.price_usd),
+      receipt_email: params.draft.receipt_email,
+      status: params.initialStatus,
+      form_type: "4868",
+      form_code: "4868",
+      tax_year: params.draft.tax_year,
+      derived_name_control: params.draft.derived_name_control,
+      effective_name_control: params.draft.derived_name_control,
+      original_due_date: params.draft.original_due_date,
+      extended_due_date: params.draft.extended_due_date,
+      request_payload: {
+        redacted: true,
+        form: "4868",
+        source_channel: params.draft.source_channel,
+        ssn_isolated: true,
+        encrypted_column: "encrypted_filing_payload",
+      },
+      validation_result: {
+        valid: true,
+        form: "4868",
+        derived_name_control: params.draft.derived_name_control,
+      },
+      consent_accepted_at: params.consentedAt,
+      tos_version: params.consentVersion,
+      expires_at: params.draft.expires_at,
+      encrypted_filing_payload: encryptToPgBytea(JSON.stringify(storedPayload)),
+      encrypted_mef_xml: encryptToPgBytea(params.mefSubmissionXml),
+      updated_at: params.consentedAt,
+    }),
+  });
+  if (!filingRes.ok) {
+    const detail = await filingRes.text();
+    throw new Error(
+      `Supabase filings (4868) upsert failed (${filingRes.status}): ${detail}`
+    );
+  }
+
+  const consentRes = await fetch(`${baseUrl}/consent_audit_logs`, {
+    method: "POST",
+    headers: { ...headers, Prefer: "return=minimal" },
+    body: JSON.stringify({
+      authorization_id: params.authorizationId,
+      filing_id: params.draft.filing_id,
+      consent_version: params.consentVersion,
+      signer_name: params.signerName,
+      accuracy_attested: true,
+      irc_7216_consent: true,
+      extension_scope_acknowledged: true,
+      ip_hash: hashClientIp(params.clientIp),
+      user_agent: (params.userAgent ?? "").slice(0, 240) || null,
+      consented_at: params.consentedAt,
+    }),
+  });
+  if (!consentRes.ok) {
+    const detail = await consentRes.text();
+    throw new Error(
+      `Supabase consent_audit_logs (4868) insert failed (${consentRes.status}): ${detail}`
+    );
+  }
+
   if (isDbDraftToken(params.token)) {
     await fetch(
       `${baseUrl}/filing_drafts?token_hash=eq.${encodeURIComponent(hashToken(params.token))}`,
@@ -363,17 +562,30 @@ export async function getFilingStatusFromDb(
   }
 }
 
-export interface WorkerFilingRecord {
-  filing_id: string;
-  mode: "sandbox" | "production";
-  status: "paid_queued" | "transmitted_to_irs";
-  irs_submission_id: string | null;
-  draft: HostedForm7004Draft;
-}
+export type WorkerFilingRecord =
+  | {
+      form_type: "7004";
+      filing_id: string;
+      mode: "sandbox" | "production";
+      status: "paid_queued" | "transmitted_to_irs";
+      irs_submission_id: string | null;
+      draft: HostedForm7004Draft;
+    }
+  | {
+      form_type: "4868";
+      filing_id: string;
+      mode: "sandbox" | "production";
+      status: "paid_queued" | "transmitted_to_irs";
+      irs_submission_id: string | null;
+      draft: HostedForm4868Draft;
+      ssn_masked: string;
+      spouse_ssn_masked: string | null;
+      mef_submission_xml: string | null;
+    };
 
 /**
- * Fetches queued or in-flight filings for the MeF A2A worker, decrypting the
- * Form 7004 payload strictly in memory for XML generation or receipt delivery.
+ * Fetches queued or in-flight Form 7004 and Form 4868 filings for the MeF A2A worker,
+ * decrypting payloads strictly in memory for XML/ZIP transmission or receipt delivery.
  */
 export async function listFilingsForWorkerFromDb(
   status: "paid_queued" | "transmitted_to_irs",
@@ -383,7 +595,7 @@ export async function listFilingsForWorkerFromDb(
   const { baseUrl, headers } = getSupabaseRestConfig();
   const safeLimit = Math.max(1, Math.min(50, Math.floor(limit)));
   const res = await fetch(
-    `${baseUrl}/filings?status=eq.${encodeURIComponent(status)}&order=updated_at.asc&limit=${safeLimit}&select=filing_id,mode,status,irs_submission_id,encrypted_filing_payload`,
+    `${baseUrl}/filings?status=eq.${encodeURIComponent(status)}&order=updated_at.asc&limit=${safeLimit}&select=filing_id,form_type,form_code,mode,status,irs_submission_id,encrypted_filing_payload,encrypted_mef_xml`,
     { headers, cache: "no-store" }
   );
   if (!res.ok) {
@@ -395,25 +607,48 @@ export async function listFilingsForWorkerFromDb(
 
   const rows = (await res.json()) as Array<{
     filing_id: string;
+    form_type?: "7004" | "4868" | null;
+    form_code?: string | null;
     mode: "sandbox" | "production";
     status: "paid_queued" | "transmitted_to_irs";
     irs_submission_id: string | null;
     encrypted_filing_payload: string;
+    encrypted_mef_xml?: string | null;
   }>;
 
   const records: WorkerFilingRecord[] = [];
   for (const row of rows) {
     try {
-      const draft = JSON.parse(
+      const is4868 = row.form_type === "4868" || row.form_code === "4868";
+      const decrypted = JSON.parse(
         decryptFromPgBytea(row.encrypted_filing_payload)
-      ) as HostedForm7004Draft;
-      records.push({
-        filing_id: row.filing_id,
-        mode: row.mode,
-        status: row.status,
-        irs_submission_id: row.irs_submission_id,
-        draft,
-      });
+      ) as HostedForm7004Draft | PersistedForm4868Payload;
+
+      if (is4868 && "draft" in decrypted && decrypted.draft?.form === "4868") {
+        const mefXml = row.encrypted_mef_xml
+          ? decryptFromPgBytea(row.encrypted_mef_xml)
+          : null;
+        records.push({
+          form_type: "4868",
+          filing_id: row.filing_id,
+          mode: row.mode,
+          status: row.status,
+          irs_submission_id: row.irs_submission_id,
+          draft: decrypted.draft,
+          ssn_masked: decrypted.ssn_masked,
+          spouse_ssn_masked: decrypted.spouse_ssn_masked,
+          mef_submission_xml: mefXml,
+        });
+      } else {
+        records.push({
+          form_type: "7004",
+          filing_id: row.filing_id,
+          mode: row.mode,
+          status: row.status,
+          irs_submission_id: row.irs_submission_id,
+          draft: decrypted as HostedForm7004Draft,
+        });
+      }
     } catch {
       // Skip unreadable ciphertext without crashing entire batch
     }

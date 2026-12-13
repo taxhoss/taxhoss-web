@@ -11,6 +11,12 @@ import {
   validateForm4868,
 } from "@/lib/form4868";
 import { IRS_MEF_NAMESPACE, escapeXml } from "@/lib/mef7004Xml";
+import {
+  isDbDraftToken,
+  isDbPersistenceEnabled,
+  loadForm4868DraftFromDb,
+  saveForm4868DraftToDb,
+} from "@/lib/supabaseFilings";
 
 const DRAFT_TTL_MS = 30 * 60 * 1000;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -297,6 +303,54 @@ export function createHosted4868Draft(
       sandbox_scenario: scenario,
       sandbox_notice:
         "Sandbox mode active (Form 4868 — $5 flat at launch). Open review_url in the taxpayer's browser to enter SSN securely inside TLS, grant IRC §7216 consent, and complete filing. Zero SSN was stored.",
+    },
+  };
+}
+
+/**
+ * Resolves a hosted Form 4868 draft token from Supabase (short `tok_...`) when
+ * encrypted DB persistence is active, or falls back to stateless `sbx4868_...` tokens.
+ */
+export async function resolveHosted4868DraftToken(
+  token: string
+): Promise<Verify4868DraftResult> {
+  if (isDbDraftToken(token)) {
+    return loadForm4868DraftFromDb(token);
+  }
+  return openForm4868DraftToken(token);
+}
+
+/**
+ * Creates a hosted Form 4868 draft (ZERO SSN stored), persisting an encrypted 30-minute
+ * DB draft with a short `tok_...` URL when Supabase persistence is enabled.
+ */
+export async function createHosted4868DraftAsync(
+  input: Create4868DraftInput,
+  defaultChannel: Form4868SourceChannel = "api"
+): Promise<
+  | { ok: true; draft: HostedForm4868DraftResponse }
+  | { ok: false; validation: Form4868ValidationResult }
+> {
+  const base = createHosted4868Draft(input, defaultChannel);
+  if (!base.ok || !isDbPersistenceEnabled()) {
+    return base;
+  }
+
+  const opened = openForm4868DraftToken(base.draft.token);
+  if (!opened.ok) {
+    return base;
+  }
+
+  const { token } = await saveForm4868DraftToDb(opened.draft);
+  const reviewPath = `/4868/${token}`;
+
+  return {
+    ok: true,
+    draft: {
+      ...base.draft,
+      token,
+      review_path: reviewPath,
+      review_url: `${SITE_CONFIG.url}${reviewPath}`,
     },
   };
 }

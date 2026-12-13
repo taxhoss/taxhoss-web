@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { CORS_HEADERS } from "@/lib/form7004";
 import {
   Create4868DraftInput,
-  createHosted4868Draft,
+  createHosted4868DraftAsync,
 } from "@/lib/draftStore4868";
 
 export async function OPTIONS() {
@@ -35,16 +35,27 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const outcome = createHosted4868Draft(body, "api");
-  if (!outcome.ok) {
-    return NextResponse.json(outcome.validation, {
-      status: 422,
+  try {
+    const outcome = await createHosted4868DraftAsync(body, "api");
+    if (!outcome.ok) {
+      return NextResponse.json(outcome.validation, {
+        status: 422,
+        headers: { ...CORS_HEADERS, "Cache-Control": "no-store" },
+      });
+    }
+
+    return NextResponse.json(outcome.draft, {
+      status: 200,
       headers: { ...CORS_HEADERS, "Cache-Control": "no-store" },
     });
+  } catch (err) {
+    console.error("[4868-draft] Failed to persist hosted draft:", err);
+    return NextResponse.json(
+      {
+        error: "DRAFT_CREATION_FAILED",
+        message: "Could not create hosted Form 4868 draft right now. Please retry.",
+      },
+      { status: 502, headers: CORS_HEADERS }
+    );
   }
-
-  return NextResponse.json(outcome.draft, {
-    status: 200,
-    headers: { ...CORS_HEADERS, "Cache-Control": "no-store" },
-  });
 }

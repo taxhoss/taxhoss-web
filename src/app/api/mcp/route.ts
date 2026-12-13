@@ -14,7 +14,7 @@ import { createHostedDraftAsync } from "@/lib/draftStore";
 import { getFilingStatusFromDb } from "@/lib/supabaseFilings";
 import {
   Create4868DraftInput,
-  createHosted4868Draft,
+  createHosted4868DraftAsync,
 } from "@/lib/draftStore4868";
 import {
   COMMON_4868_REJECT_CODES,
@@ -555,11 +555,25 @@ async function handleToolCall(
     }
 
     case "prepare_4868_draft": {
-      const outcome = createHosted4868Draft(args as Create4868DraftInput, "mcp");
-      if (!outcome.ok) {
-        return toolErr(outcome.validation as unknown as Record<string, unknown>);
+      try {
+        const outcome = await createHosted4868DraftAsync(
+          args as Create4868DraftInput,
+          "mcp"
+        );
+        if (!outcome.ok) {
+          return toolErr(
+            outcome.validation as unknown as Record<string, unknown>
+          );
+        }
+        return toolOk(outcome.draft as unknown as Record<string, unknown>);
+      } catch (err) {
+        console.error("[mcp] prepare_4868_draft failed:", err);
+        return toolErr({
+          error: "DRAFT_CREATION_FAILED",
+          message:
+            "Could not create hosted Form 4868 draft right now. Please retry.",
+        });
       }
-      return toolOk(outcome.draft as unknown as Record<string, unknown>);
     }
 
     case "check_4868_status": {
@@ -572,11 +586,18 @@ async function handleToolCall(
             "filing_id must be 8 to 64 alphanumeric, underscore, or hyphen characters.",
         });
       }
+      const persisted = await getFilingStatusFromDb(filingId);
+      if (persisted) {
+        return toolOk({
+          ...persisted,
+          form: "4868",
+        } as unknown as Record<string, unknown>);
+      }
       if (!filingId.startsWith("sbx4868_")) {
         return toolErr({
           error: "FILING_NOT_FOUND",
           message:
-            "Production Form 4868 filings are not active yet (pending IRS MeF certification). Pass a sandbox filing_id returned by prepare_4868_draft (prefix 'sbx4868_').",
+            "Filing ID not found. Pass a sandbox filing_id returned by prepare_4868_draft (prefix 'sbx4868_') or an authorized persisted filing_id.",
         });
       }
       return toolOk(buildSandbox4868Status(filingId));

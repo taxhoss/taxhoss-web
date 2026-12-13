@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Form4868ReviewAuth } from "@/components/Form4868ReviewAuth";
-import { openForm4868DraftToken } from "@/lib/draftStore4868";
+import { resolveHosted4868DraftToken } from "@/lib/draftStore4868";
 import {
   getStripeCheckoutMode,
   retrieveStripeCheckoutSession,
@@ -27,7 +27,7 @@ export default async function Form4868TokenReviewPage(props: {
 }) {
   const { token } = await props.params;
   const search = await props.searchParams;
-  const verified = openForm4868DraftToken(token);
+  const verified = await resolveHosted4868DraftToken(token);
   const stripeMode = getStripeCheckoutMode();
 
   let checkoutReturn:
