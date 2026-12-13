@@ -6,7 +6,10 @@ import {
   runMefAckPollBatch,
   runMefTransmissionBatch,
 } from "@/lib/mefWorker";
-import { purgeExpiredFilingDraftsInDb } from "@/lib/supabaseFilings";
+import {
+  purgeExpiredFilingDraftsInDb,
+  purgeExpiredFilingPiiInDb,
+} from "@/lib/supabaseFilings";
 
 function verifyWorkerAuth(request: NextRequest):
   | { ok: true }
@@ -56,10 +59,11 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const [transmission, ackPoll, draftPurge] = await Promise.all([
+    const [transmission, ackPoll, draftPurge, piiPurge] = await Promise.all([
       runMefTransmissionBatch(10),
       runMefAckPollBatch(20),
       purgeExpiredFilingDraftsInDb(),
+      purgeExpiredFilingPiiInDb(),
     ]);
     return NextResponse.json(
       {
@@ -69,6 +73,7 @@ export async function GET(request: NextRequest) {
         transmission,
         ack_poll: ackPoll,
         draft_purge: draftPurge,
+        pii_purge: piiPurge,
       },
       { status: 200, headers: { "Cache-Control": "no-store" } }
     );
@@ -94,7 +99,13 @@ export async function POST(request: NextRequest) {
   }
 
   let body: {
-    action?: "transmit" | "poll_acks" | "purge_drafts" | "run_all" | "dry_run_ats";
+    action?:
+      | "transmit"
+      | "poll_acks"
+      | "purge_drafts"
+      | "purge_pii"
+      | "run_all"
+      | "dry_run_ats";
     limit?: number;
     ats_scenario_id?: string;
     ack_scenario?: "accepted" | "reject_name_control" | "reject_duplicate_ein";
@@ -145,9 +156,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (action === "purge_pii") {
+      const pii_purge = await purgeExpiredFilingPiiInDb();
+      return NextResponse.json(
+        { ok: true, action, pii_purge },
+        { status: 200, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     const transmission = await runMefTransmissionBatch(limit ?? 10);
     const ack_poll = await runMefAckPollBatch(limit ?? 20);
     const draft_purge = await purgeExpiredFilingDraftsInDb();
+    const pii_purge = await purgeExpiredFilingPiiInDb();
     return NextResponse.json(
       {
         ok: true,
@@ -156,6 +176,7 @@ export async function POST(request: NextRequest) {
         transmission,
         ack_poll,
         draft_purge,
+        pii_purge,
       },
       { status: 200, headers: { "Cache-Control": "no-store" } }
     );

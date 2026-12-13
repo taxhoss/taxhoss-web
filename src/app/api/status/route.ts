@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 import { SITE_CONFIG } from "@/lib/config";
+import { hasDedicatedFilingEncryptionKey } from "@/lib/cryptoEnvelope";
 import { FORM_4868_PRICE_USD } from "@/lib/form4868";
 import { CORS_HEADERS } from "@/lib/form7004";
 import { getMefA2aConfig } from "@/lib/mefA2aClient";
 import { getStripeCheckoutMode } from "@/lib/stripeCheckout";
-import { isDbPersistenceEnabled } from "@/lib/supabaseFilings";
+import {
+  getPiiRetentionDays,
+  isDbPersistenceEnabled,
+} from "@/lib/supabaseFilings";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +35,8 @@ export async function GET() {
         mef_environment: mefConfig.env,
         stripe_checkout_mode: stripeMode,
         encrypted_db_persistence: dbEnabled,
+        dedicated_filing_encryption_key: hasDedicatedFilingEncryptionKey(),
+        pii_retention_days: getPiiRetentionDays(),
         not_a_paid_preparer_statute: "IRC §7701(a)(36)",
         consent_statute: "IRC §7216",
         data_safeguards: "IRS Pub. 4557",

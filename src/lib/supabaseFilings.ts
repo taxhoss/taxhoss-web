@@ -1,5 +1,10 @@
 import crypto from "crypto";
-import zlib from "zlib";
+import {
+  CryptoDomain,
+  decryptEnvelopeFromPgBytea,
+  encryptEnvelopeToPgBytea,
+  getActiveEncryptionKeyVersion,
+} from "@/lib/cryptoEnvelope";
 import { HostedForm7004Draft, VerifyDraftResult } from "@/lib/draftStore";
 import {
   HostedForm4868Draft,
@@ -20,16 +25,6 @@ export function isDbDraftToken(token: string): boolean {
   return DB_TOKEN_REGEX.test(token);
 }
 
-function getDbEncryptionKey(): Buffer {
-  const secret = process.env.TAXHOSS_DRAFT_SECRET;
-  if (!secret || secret.length < 16) {
-    throw new Error(
-      "TAXHOSS_DRAFT_SECRET (min 16 chars) is required when TAXHOSS_ENABLE_DB_DRAFTS=true."
-    );
-  }
-  return crypto.createHash("sha256").update(secret).digest();
-}
-
 export function hashToken(token: string): string {
   return crypto.createHash("sha256").update(token).digest("hex");
 }
@@ -40,33 +35,18 @@ export function hashClientIp(ip: string | null): string | null {
   return crypto.createHash("sha256").update(`${salt}:${ip}`).digest("hex");
 }
 
-export function encryptToPgBytea(plaintext: string): string {
-  const key = getDbEncryptionKey();
-  const iv = crypto.randomBytes(12);
-  const compressed = zlib.deflateRawSync(Buffer.from(plaintext, "utf8"));
-  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
-  const encrypted = Buffer.concat([cipher.update(compressed), cipher.final()]);
-  const authTag = cipher.getAuthTag();
-  return `\\x${Buffer.concat([iv, authTag, encrypted]).toString("hex")}`;
+export function encryptToPgBytea(
+  plaintext: string,
+  domain: CryptoDomain = "filing"
+): string {
+  return encryptEnvelopeToPgBytea(plaintext, domain);
 }
 
-export function decryptFromPgBytea(byteaValue: string): string {
-  const hex = byteaValue.startsWith("\\x") ? byteaValue.slice(2) : byteaValue;
-  const raw = Buffer.from(hex, "hex");
-  if (raw.length < 12 + 16 + 2) {
-    throw new Error("Encrypted payload is truncated.");
-  }
-  const iv = raw.subarray(0, 12);
-  const authTag = raw.subarray(12, 28);
-  const ciphertext = raw.subarray(28);
-  const key = getDbEncryptionKey();
-  const decipher = crypto.createDecipheriv("aes-256-gcm", key, iv);
-  decipher.setAuthTag(authTag);
-  const compressed = Buffer.concat([
-    decipher.update(ciphertext),
-    decipher.final(),
-  ]);
-  return zlib.inflateRawSync(compressed).toString("utf8");
+export function decryptFromPgBytea(
+  byteaValue: string,
+  domain: CryptoDomain = "filing"
+): string {
+  return decryptEnvelopeFromPgBytea(byteaValue, domain);
 }
 
 function getSupabaseRestConfig(): {
@@ -99,8 +79,8 @@ export async function saveFilingDraftToDb(
       token_hash: hashToken(token),
       mode: draft.mode,
       source_channel: draft.source_channel,
-      encrypted_payload: encryptToPgBytea(JSON.stringify(draft)),
-      encryption_key_version: "v1",
+      encrypted_payload: encryptToPgBytea(JSON.stringify(draft), "draft"),
+      encryption_key_version: getActiveEncryptionKeyVersion("draft"),
       form_type: "7004",
       form_code: draft.form_code,
       tax_year: draft.tax_year,
@@ -146,7 +126,7 @@ export async function loadFilingDraftFromDb(
     }
 
     const draft = JSON.parse(
-      decryptFromPgBytea(row.encrypted_payload)
+      decryptFromPgBytea(row.encrypted_payload, "draft")
     ) as HostedForm7004Draft & { form?: string };
     if (draft.form === "4868") {
       return { ok: false, reason: "invalid" };
@@ -171,8 +151,8 @@ export async function saveForm4868DraftToDb(
       token_hash: hashToken(token),
       mode: draft.mode,
       source_channel: draft.source_channel,
-      encrypted_payload: encryptToPgBytea(JSON.stringify(draft)),
-      encryption_key_version: "v1",
+      encrypted_payload: encryptToPgBytea(JSON.stringify(draft), "draft"),
+      encryption_key_version: getActiveEncryptionKeyVersion("draft"),
       form_type: "4868",
       form_code: "4868",
       tax_year: draft.tax_year,
@@ -220,7 +200,7 @@ export async function loadForm4868DraftFromDb(
     }
 
     const draft = JSON.parse(
-      decryptFromPgBytea(row.encrypted_payload)
+      decryptFromPgBytea(row.encrypted_payload, "draft")
     ) as HostedForm4868Draft;
     if (!draft || draft.form !== "4868") {
       return { ok: false, reason: "invalid" };
@@ -766,6 +746,144 @@ export async function purgeExpiredFilingDraftsInDb(): Promise<{
   const purged = typeof raw === "number" ? raw : Number(raw ?? 0);
   return {
     purged: Number.isFinite(purged) ? purged : 0,
+    skipped: false,
+  };
+}
+
+export function getPiiRetentionDays(): number {
+  const parsed = Number(process.env.TAXHOSS_PII_RETENTION_DAYS ?? 30);
+  if (!Number.isFinite(parsed)) return 30;
+  return Math.max(1, Math.min(365, Math.floor(parsed)));
+}
+
+/**
+ * Redacts raw TINs & street addresses from an archived filing payload JSON
+ * while preserving accounting, due-date, and IRS Name Control audit fields.
+ */
+export function redactPayloadForPostRetention(
+  decryptedPayload: Record<string, unknown>
+): Record<string, unknown> {
+  const copy: Record<string, unknown> = { ...decryptedPayload, pii_redacted: true };
+  if (typeof copy.ein === "string") {
+    const digits = copy.ein.replace(/\D/g, "");
+    copy.ein = digits.length === 9 ? `**-***${digits.slice(-4)}` : "**-*******";
+  }
+  if (copy.address && typeof copy.address === "object") {
+    const addr = copy.address as Record<string, unknown>;
+    copy.address = {
+      ...addr,
+      street: "[REDACTED]",
+      street2: undefined,
+    };
+  }
+  if (copy.draft && typeof copy.draft === "object") {
+    const inner = { ...(copy.draft as Record<string, unknown>) };
+    if (inner.address && typeof inner.address === "object") {
+      const addr = inner.address as Record<string, unknown>;
+      inner.address = {
+        ...addr,
+        street: "[REDACTED]",
+        street2: undefined,
+      };
+    }
+    copy.draft = inner;
+  }
+  return copy;
+}
+
+/**
+ * Enforces IRS Pub. 4557 post-acceptance data minimization:
+ * 1. Masks raw EINs & street lines inside `encrypted_filing_payload` for aged terminal filings.
+ * 2. Nulls `encrypted_mef_xml` (which contains raw SSNs/EINs) & `encrypted_irs_ack` via
+ *    the `public.purge_expired_filing_xml()` RPC while preserving Submission IDs & consent logs.
+ */
+export async function purgeExpiredFilingPiiInDb(
+  retentionDays: number = getPiiRetentionDays(),
+  abandonedUnpaidDays: number = 7
+): Promise<{
+  payloads_redacted: number;
+  xml_records_purged: number;
+  retention_days: number;
+  skipped: boolean;
+}> {
+  if (!isDbPersistenceEnabled()) {
+    return {
+      payloads_redacted: 0,
+      xml_records_purged: 0,
+      retention_days: retentionDays,
+      skipped: true,
+    };
+  }
+
+  const { baseUrl, headers } = getSupabaseRestConfig();
+  const cutoffIso = new Date(
+    Date.now() - retentionDays * 86_400_000
+  ).toISOString();
+  let payloadsRedacted = 0;
+
+  // 1. Redact raw EIN & street address inside encrypted_filing_payload for up to 50 aged terminal filings
+  try {
+    const listRes = await fetch(
+      `${baseUrl}/filings?pii_purged_at=is.null&status=in.(irs_accepted,irs_rejected,expired)&updated_at=lt.${encodeURIComponent(cutoffIso)}&limit=50&select=filing_id,encrypted_filing_payload`,
+      { headers, cache: "no-store" }
+    );
+    if (listRes.ok) {
+      const rows = (await listRes.json()) as Array<{
+        filing_id: string;
+        encrypted_filing_payload: string;
+      }>;
+      for (const row of rows) {
+        try {
+          const parsed = JSON.parse(
+            decryptFromPgBytea(row.encrypted_filing_payload, "filing")
+          ) as Record<string, unknown>;
+          const redacted = redactPayloadForPostRetention(parsed);
+          const patchRes = await fetch(
+            `${baseUrl}/filings?filing_id=eq.${encodeURIComponent(row.filing_id)}&pii_purged_at=is.null`,
+            {
+              method: "PATCH",
+              headers: { ...headers, Prefer: "return=minimal" },
+              body: JSON.stringify({
+                encrypted_filing_payload: encryptToPgBytea(
+                  JSON.stringify(redacted),
+                  "filing"
+                ),
+              }),
+            }
+          );
+          if (patchRes.ok) payloadsRedacted++;
+        } catch {
+          // Proceed to SQL XML purge even if individual payload decrypt fails
+        }
+      }
+    }
+  } catch {
+    // Non-fatal: SQL backstop below still guarantees raw XML wipe
+  }
+
+  // 2. Atomically NULL encrypted_mef_xml & encrypted_irs_ack and stamp pii_purged_at
+  const rpcRes = await fetch(`${baseUrl}/rpc/purge_expired_filing_xml`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      p_retention_days: retentionDays,
+      p_abandoned_unpaid_days: abandonedUnpaidDays,
+    }),
+    cache: "no-store",
+  });
+  if (!rpcRes.ok) {
+    const detail = await rpcRes.text();
+    throw new Error(
+      `Supabase purge_expired_filing_xml RPC failed (${rpcRes.status}): ${detail}`
+    );
+  }
+  const rawCount = await rpcRes.json();
+  const xmlPurged = typeof rawCount === "number" ? rawCount : Number(rawCount ?? 0);
+
+  return {
+    payloads_redacted: payloadsRedacted,
+    xml_records_purged: Number.isFinite(xmlPurged) ? xmlPurged : 0,
+    retention_days: retentionDays,
     skipped: false,
   };
 }
