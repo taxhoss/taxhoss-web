@@ -1,6 +1,6 @@
 /**
  * Canonical HTTP security header policy for TaxHoss.com (IRS Pub. 4557 defense-in-depth).
- * Imported by next.config.ts and verified by tests/security-headers.test.ts.
+ * Imported by next.config.ts, src/middleware.ts, and verified by tests/security-headers.test.ts.
  */
 
 export interface SecurityHeaderEntry {
@@ -9,27 +9,47 @@ export interface SecurityHeaderEntry {
 }
 
 /**
- * Strict Content-Security-Policy tailored for a zero-tracker, zero-cookie tax transmission hub:
- * - `connect-src 'self'` prevents browser-side exfiltration of EINs/SSNs to any external origin.
- * - `frame-ancestors 'none'` and `frame-src 'none'` prevent clickjacking and third-party iframes.
- * - `form-action 'self' https://checkout.stripe.com` locks form targets to TaxHoss & Stripe Checkout.
+ * Generates a cryptographically strong 128-bit base64 CSP nonce (Edge & Node compatible).
  */
-export const TAXHOSS_CSP_DIRECTIVES = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
-  "connect-src 'self'",
-  "frame-src 'none'",
-  "frame-ancestors 'none'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self' https://checkout.stripe.com",
-  "upgrade-insecure-requests",
-] as const;
+export function generateCspNonce(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
 
-export const TAXHOSS_CSP_HEADER = TAXHOSS_CSP_DIRECTIVES.join("; ");
+/**
+ * Builds TaxHoss's strict Content-Security-Policy (zero 'unsafe-inline' in script-src):
+ * - With a per-request nonce (HTML pages via middleware): `script-src 'self' 'nonce-...' 'strict-dynamic'`
+ * - Without a nonce (non-HTML / API fallback): `script-src 'self'`
+ * - `connect-src 'self'` blocks browser-side SSN/EIN exfiltration to any third-party domain.
+ * - `frame-ancestors 'none'` and `frame-src 'none'` prevent clickjacking and third-party iframes.
+ */
+export function buildCspHeader(nonce?: string): string {
+  const scriptSrc = nonce
+    ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
+    : "script-src 'self'";
+
+  return [
+    "default-src 'self'",
+    scriptSrc,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    "connect-src 'self'",
+    "frame-src 'none'",
+    "frame-ancestors 'none'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self' https://checkout.stripe.com",
+    "upgrade-insecure-requests",
+  ].join("; ");
+}
+
+export const TAXHOSS_CSP_HEADER = buildCspHeader();
 
 export const GLOBAL_SECURITY_HEADERS: SecurityHeaderEntry[] = [
   { key: "Content-Security-Policy", value: TAXHOSS_CSP_HEADER },

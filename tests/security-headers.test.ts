@@ -6,21 +6,33 @@ import {
   GLOBAL_SECURITY_HEADERS,
   SENSITIVE_TOKEN_ROUTE_HEADERS,
   TAXHOSS_CSP_HEADER,
+  buildCspHeader,
+  generateCspNonce,
 } from "@/lib/securityHeaders";
 
-test("Global HTTP security headers enforce CSP, clickjacking, HSTS preload, and MIME protections", () => {
+test("Global HTTP security headers enforce strict nonce CSP (zero unsafe-inline in script-src), clickjacking, HSTS preload, and MIME protections", () => {
   const map = new Map(GLOBAL_SECURITY_HEADERS.map((h) => [h.key, h.value]));
 
-  // CSP invariants
-  const csp = map.get("Content-Security-Policy") ?? "";
-  assert.equal(csp, TAXHOSS_CSP_HEADER);
-  assert.match(csp, /default-src 'self'/);
-  assert.match(csp, /connect-src 'self'/); // Blocks exfiltration of SSNs/EINs to third-party origins
-  assert.match(csp, /frame-ancestors 'none'/);
-  assert.match(csp, /frame-src 'none'/);
-  assert.match(csp, /object-src 'none'/);
-  assert.match(csp, /form-action 'self' https:\/\/checkout\.stripe\.com/);
-  assert.match(csp, /upgrade-insecure-requests/);
+  // Fallback CSP never allows 'unsafe-inline' in script-src
+  const fallbackCsp = map.get("Content-Security-Policy") ?? "";
+  assert.equal(fallbackCsp, TAXHOSS_CSP_HEADER);
+  assert.match(fallbackCsp, /script-src 'self';/);
+  assert.doesNotMatch(fallbackCsp, /script-src[^;]*'unsafe-inline'/);
+
+  // Per-request nonce CSP uses cryptographic nonce + strict-dynamic (zero unsafe-inline)
+  const nonce1 = generateCspNonce();
+  const nonce2 = generateCspNonce();
+  assert.notEqual(nonce1, nonce2);
+  const nonceCsp = buildCspHeader(nonce1);
+  assert.match(nonceCsp, /default-src 'self'/);
+  assert.match(nonceCsp, new RegExp(`script-src 'self' 'nonce-${nonce1.replace(/[+/=]/g, "\\$&")}' 'strict-dynamic'`));
+  assert.doesNotMatch(nonceCsp, /script-src[^;]*'unsafe-inline'/);
+  assert.match(nonceCsp, /connect-src 'self'/); // Blocks exfiltration of SSNs/EINs to third-party origins
+  assert.match(nonceCsp, /frame-ancestors 'none'/);
+  assert.match(nonceCsp, /frame-src 'none'/);
+  assert.match(nonceCsp, /object-src 'none'/);
+  assert.match(nonceCsp, /form-action 'self' https:\/\/checkout\.stripe\.com/);
+  assert.match(nonceCsp, /upgrade-insecure-requests/);
 
   // Core transport & browser protections
   assert.match(

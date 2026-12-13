@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Geist, JetBrains_Mono, Newsreader } from "next/font/google";
 import { SITE_CONFIG } from "@/lib/config";
 import "./globals.css";
@@ -73,11 +74,12 @@ export const metadata: Metadata = {
   ...(Object.keys(verification).length > 0 ? { verification } : {}),
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -138,6 +140,7 @@ export default function RootLayout({
       <body className="bg-canvas font-sans text-ink antialiased">
         <script
           type="application/ld+json"
+          nonce={nonce}
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
