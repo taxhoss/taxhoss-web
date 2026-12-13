@@ -106,6 +106,7 @@ export async function saveFilingDraftToDb(
       tax_year: draft.tax_year,
       price_usd: draft.price_usd,
       expires_at: draft.expires_at,
+      platform_org_id: draft.platform_org_id ?? null,
     }),
   });
 
@@ -177,6 +178,7 @@ export async function saveForm4868DraftToDb(
       tax_year: draft.tax_year,
       price_usd: draft.price_usd,
       expires_at: draft.expires_at,
+      platform_org_id: draft.platform_org_id ?? null,
     }),
   });
 
@@ -282,6 +284,7 @@ export async function persistAuthorizedFilingToDb(params: {
       encrypted_mef_xml: params.mefSubmissionXml
         ? encryptToPgBytea(params.mefSubmissionXml)
         : null,
+      platform_org_id: params.draft.platform_org_id ?? null,
       updated_at: params.consentedAt,
     }),
   });
@@ -399,6 +402,7 @@ export async function persistAuthorizedForm4868ToDb(params: {
       expires_at: params.draft.expires_at,
       encrypted_filing_payload: encryptToPgBytea(JSON.stringify(storedPayload)),
       encrypted_mef_xml: encryptToPgBytea(params.mefSubmissionXml),
+      platform_org_id: params.draft.platform_org_id ?? null,
       updated_at: params.consentedAt,
     }),
   });
@@ -566,6 +570,7 @@ export type WorkerFilingRecord =
   | {
       form_type: "7004";
       filing_id: string;
+      platform_org_id: string | null;
       mode: "sandbox" | "production";
       status: "paid_queued" | "transmitted_to_irs";
       irs_submission_id: string | null;
@@ -574,6 +579,7 @@ export type WorkerFilingRecord =
   | {
       form_type: "4868";
       filing_id: string;
+      platform_org_id: string | null;
       mode: "sandbox" | "production";
       status: "paid_queued" | "transmitted_to_irs";
       irs_submission_id: string | null;
@@ -595,7 +601,7 @@ export async function listFilingsForWorkerFromDb(
   const { baseUrl, headers } = getSupabaseRestConfig();
   const safeLimit = Math.max(1, Math.min(50, Math.floor(limit)));
   const res = await fetch(
-    `${baseUrl}/filings?status=eq.${encodeURIComponent(status)}&order=updated_at.asc&limit=${safeLimit}&select=filing_id,form_type,form_code,mode,status,irs_submission_id,encrypted_filing_payload,encrypted_mef_xml`,
+    `${baseUrl}/filings?status=eq.${encodeURIComponent(status)}&order=updated_at.asc&limit=${safeLimit}&select=filing_id,platform_org_id,form_type,form_code,mode,status,irs_submission_id,encrypted_filing_payload,encrypted_mef_xml`,
     { headers, cache: "no-store" }
   );
   if (!res.ok) {
@@ -607,6 +613,7 @@ export async function listFilingsForWorkerFromDb(
 
   const rows = (await res.json()) as Array<{
     filing_id: string;
+    platform_org_id?: string | null;
     form_type?: "7004" | "4868" | null;
     form_code?: string | null;
     mode: "sandbox" | "production";
@@ -631,6 +638,7 @@ export async function listFilingsForWorkerFromDb(
         records.push({
           form_type: "4868",
           filing_id: row.filing_id,
+          platform_org_id: row.platform_org_id ?? null,
           mode: row.mode,
           status: row.status,
           irs_submission_id: row.irs_submission_id,
@@ -643,6 +651,7 @@ export async function listFilingsForWorkerFromDb(
         records.push({
           form_type: "7004",
           filing_id: row.filing_id,
+          platform_org_id: row.platform_org_id ?? null,
           mode: row.mode,
           status: row.status,
           irs_submission_id: row.irs_submission_id,

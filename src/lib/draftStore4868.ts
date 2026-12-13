@@ -78,6 +78,7 @@ export interface HostedForm4868Draft {
   is_form_1040nr_no_wages: boolean;
   receipt_email: string;
   warnings: string[];
+  platform_org_id?: string;
 }
 
 export interface HostedForm4868DraftResponse {
@@ -160,6 +161,7 @@ export interface Create4868DraftInput extends Form4868ValidationInput {
   receipt_email?: unknown;
   sandbox_scenario?: unknown;
   source_channel?: unknown;
+  platform_org_id?: string;
 }
 
 const ALLOWED_CHANNELS = new Set<Form4868SourceChannel>([
@@ -277,6 +279,7 @@ export function createHosted4868Draft(
     is_form_1040nr_no_wages: Boolean(input.is_form_1040nr_no_wages),
     receipt_email: receiptEmail,
     warnings: validation.warnings,
+    ...(input.platform_org_id ? { platform_org_id: input.platform_org_id } : {}),
   };
 
   const token = sealForm4868DraftToken(hostedDraft);

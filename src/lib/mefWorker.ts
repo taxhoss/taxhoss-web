@@ -16,6 +16,7 @@ import {
   sendSubmissionToMef,
 } from "@/lib/mefA2aClient";
 import { packageMefSubmissionZip } from "@/lib/mefZip";
+import { emitPlatformFilingWebhook } from "@/lib/platformWebhooks";
 import { sendFilingConfirmationEmail } from "@/lib/resendReceipts";
 import {
   listFilingsForWorkerFromDb,
@@ -193,6 +194,18 @@ export async function runMefTransmissionBatch(
       submissionXml,
     });
 
+    await emitPlatformFilingWebhook({
+      orgId: record.platform_org_id,
+      filingId: record.filing_id,
+      formNumber: record.form_type,
+      event: "filing.transmitted",
+      data: {
+        status: "transmitted_to_irs",
+        irs_submission_id: sendRes.submissionId,
+        mef_environment: config.env,
+      },
+    });
+
     report.transmitted++;
     report.items.push({
       filing_id: record.filing_id,
@@ -288,6 +301,20 @@ export async function runMefAckPollBatch(
       acceptedAt: nextStatus === "irs_accepted" ? nowIso : null,
       irsRejectionErrors: rejectionErrors,
       rawAckXml: ackRes.rawAckXml,
+    });
+
+    await emitPlatformFilingWebhook({
+      orgId: record.platform_org_id,
+      filingId: record.filing_id,
+      formNumber: record.form_type,
+      event: nextStatus === "irs_accepted" ? "filing.accepted" : "filing.rejected",
+      data: {
+        status: nextStatus,
+        irs_submission_id: record.irs_submission_id,
+        accepted_at: nextStatus === "irs_accepted" ? nowIso : null,
+        extended_due_date: record.draft.extended_due_date,
+        irs_rejection_errors: rejectionErrors,
+      },
     });
 
     // Deliver confirmation or rejection email via Resend when configured

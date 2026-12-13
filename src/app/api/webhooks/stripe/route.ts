@@ -3,6 +3,7 @@ import {
   buildTaxHossInvoiceNumber,
   generateTaxHossInvoiceReceiptPdf,
 } from "@/lib/invoiceReceiptPdf";
+import { emitPlatformFilingWebhook } from "@/lib/platformWebhooks";
 import { sendFilingConfirmationEmail } from "@/lib/resendReceipts";
 import {
   getStripeCheckoutMode,
@@ -200,6 +201,18 @@ export async function POST(request: NextRequest) {
         };
       }
 
+      const platformWebhooks = await emitPlatformFilingWebhook({
+        filingId,
+        formNumber,
+        event: "filing.paid",
+        data: {
+          status: "paid_queued",
+          invoice_number: invoiceNumber,
+          amount_paid_usd: amountUsd,
+          currency: (obj.currency ?? "usd").toLowerCase(),
+        },
+      });
+
       return NextResponse.json(
         {
           ok: true,
@@ -211,6 +224,14 @@ export async function POST(request: NextRequest) {
           invoice_number: invoiceNumber,
           next_status: "paid_queued",
           email_delivery: emailDelivery,
+          platform_webhooks:
+            platformWebhooks.matched > 0
+              ? {
+                  matched: platformWebhooks.matched,
+                  delivered: platformWebhooks.delivered,
+                  failed: platformWebhooks.failed,
+                }
+              : undefined,
         },
         { status: 200 }
       );

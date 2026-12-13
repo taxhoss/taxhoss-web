@@ -31,7 +31,9 @@ export async function GET(request: NextRequest) {
       ok: true,
       account: auth.org,
       webhook_signature_header: "X-TaxHoss-Signature: t=<unix>,v1=<hmac_sha256>",
+      webhooks_endpoint: "/api/v1/platform/webhooks",
       supported_webhook_events: [
+        "filing.paid",
         "filing.transmitted",
         "filing.accepted",
         "filing.rejected",

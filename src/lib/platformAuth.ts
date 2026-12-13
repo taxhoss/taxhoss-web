@@ -4,6 +4,7 @@ import { isDbPersistenceEnabled } from "@/lib/supabaseFilings";
 
 export type PlatformKeyEnv = "test" | "live";
 export type PlatformWebhookEvent =
+  | "filing.paid"
   | "filing.transmitted"
   | "filing.accepted"
   | "filing.rejected"

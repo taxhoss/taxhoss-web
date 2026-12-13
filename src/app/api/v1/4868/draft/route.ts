@@ -4,6 +4,7 @@ import {
   Create4868DraftInput,
   createHosted4868DraftAsync,
 } from "@/lib/draftStore4868";
+import { verifyPlatformBearerAuth } from "@/lib/platformAuth";
 
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
@@ -35,8 +36,26 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  // Optional B2B platform attribution when Authorization: Bearer th_... is provided
+  let platformOrgId: string | undefined;
+  if (request.headers.get("authorization")) {
+    const auth = await verifyPlatformBearerAuth(request);
+    if (!auth.ok) {
+      return NextResponse.json(
+        { ok: false, error: auth.code, message: auth.message },
+        { status: auth.status, headers: CORS_HEADERS }
+      );
+    }
+    if (auth.org.source === "supabase") {
+      platformOrgId = auth.org.org_id;
+    }
+  }
+
   try {
-    const outcome = await createHosted4868DraftAsync(body, "api");
+    const outcome = await createHosted4868DraftAsync(
+      { ...body, platform_org_id: platformOrgId },
+      "api"
+    );
     if (!outcome.ok) {
       return NextResponse.json(outcome.validation, {
         status: 422,

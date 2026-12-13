@@ -67,6 +67,7 @@ export interface HostedForm7004Draft {
   balance_due_usd: number;
   receipt_email: string;
   warnings: string[];
+  platform_org_id?: string;
 }
 
 export interface HostedDraftResponse {
@@ -155,6 +156,7 @@ export function maskEin(ein: string): string {
 
 export interface CreateHostedDraftInput extends PrepareDraftInput {
   source_channel?: unknown;
+  platform_org_id?: string;
 }
 
 const ALLOWED_CHANNELS = new Set<DraftSourceChannel>([
@@ -262,6 +264,7 @@ export function createHostedSandboxDraft(
     balance_due_usd: validation.balance_due_usd,
     receipt_email: receiptEmail,
     warnings: validation.warnings,
+    ...(input.platform_org_id ? { platform_org_id: input.platform_org_id } : {}),
   };
 
   const token = sealSandboxDraftToken(hostedDraft);
