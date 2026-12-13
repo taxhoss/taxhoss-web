@@ -728,3 +728,35 @@ export async function markFilingAcknowledgedInDb(params: {
     );
   }
 }
+
+/**
+ * Invokes the Supabase `public.purge_expired_filing_drafts()` RPC (service_role only)
+ * to permanently delete unconsumed hosted drafts past their 30-minute IRS Pub. 4557 TTL.
+ */
+export async function purgeExpiredFilingDraftsInDb(): Promise<{
+  purged: number;
+  skipped: boolean;
+}> {
+  if (!isDbPersistenceEnabled()) {
+    return { purged: 0, skipped: true };
+  }
+  const { baseUrl, headers } = getSupabaseRestConfig();
+  const res = await fetch(`${baseUrl}/rpc/purge_expired_filing_drafts`, {
+    method: "POST",
+    headers,
+    body: "{}",
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    const detail = await res.text();
+    throw new Error(
+      `Supabase purge_expired_filing_drafts RPC failed (${res.status}): ${detail}`
+    );
+  }
+  const raw = await res.json();
+  const purged = typeof raw === "number" ? raw : Number(raw ?? 0);
+  return {
+    purged: Number.isFinite(purged) ? purged : 0,
+    skipped: false,
+  };
+}

@@ -6,6 +6,7 @@ import {
   runMefAckPollBatch,
   runMefTransmissionBatch,
 } from "@/lib/mefWorker";
+import { purgeExpiredFilingDraftsInDb } from "@/lib/supabaseFilings";
 
 function verifyWorkerAuth(request: NextRequest):
   | { ok: true }
@@ -55,9 +56,10 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const [transmission, ackPoll] = await Promise.all([
+    const [transmission, ackPoll, draftPurge] = await Promise.all([
       runMefTransmissionBatch(10),
       runMefAckPollBatch(20),
+      purgeExpiredFilingDraftsInDb(),
     ]);
     return NextResponse.json(
       {
@@ -66,6 +68,7 @@ export async function GET(request: NextRequest) {
         ran_at: new Date().toISOString(),
         transmission,
         ack_poll: ackPoll,
+        draft_purge: draftPurge,
       },
       { status: 200, headers: { "Cache-Control": "no-store" } }
     );
@@ -91,7 +94,7 @@ export async function POST(request: NextRequest) {
   }
 
   let body: {
-    action?: "transmit" | "poll_acks" | "run_all" | "dry_run_ats";
+    action?: "transmit" | "poll_acks" | "purge_drafts" | "run_all" | "dry_run_ats";
     limit?: number;
     ats_scenario_id?: string;
     ack_scenario?: "accepted" | "reject_name_control" | "reject_duplicate_ein";
@@ -134,8 +137,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (action === "purge_drafts") {
+      const draft_purge = await purgeExpiredFilingDraftsInDb();
+      return NextResponse.json(
+        { ok: true, action, draft_purge },
+        { status: 200, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     const transmission = await runMefTransmissionBatch(limit ?? 10);
     const ack_poll = await runMefAckPollBatch(limit ?? 20);
+    const draft_purge = await purgeExpiredFilingDraftsInDb();
     return NextResponse.json(
       {
         ok: true,
@@ -143,6 +155,7 @@ export async function POST(request: NextRequest) {
         mef_env: getMefA2aConfig().env,
         transmission,
         ack_poll,
+        draft_purge,
       },
       { status: 200, headers: { "Cache-Control": "no-store" } }
     );
