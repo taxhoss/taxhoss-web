@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const HIGH_TRAP_HIGHLIGHTS = [
   {
     state: "California (CA)",
-    trap: "Automatic 6–7 month filing extension, but the $800 annual LLC/Corp minimum franchise tax and LLC fee are still due by the original deadline (FTB 3539 / 3538).",
+    trap: "Automatic 6–7 month paperless filing extension (if in good standing), but the $800 annual LLC/Corp minimum franchise tax and LLC fee are still due by the original deadline (FTB 3539 Corp, FTB 3537 LLC, FTB 3538 LP/LLP).",
   },
   {
     state: "New York (NY)",
@@ -35,7 +35,7 @@ const HIGH_TRAP_HIGHLIGHTS = [
   },
   {
     state: "New Jersey (NJ)",
-    trap: "Does NOT auto-honor Form 7004. File Form CBT-200-T or PART-200-T electronically with 90%+ estimated payment by original deadline.",
+    trap: "Does NOT auto-honor Form 7004. Corporations file Form CBT-200-T electronically with 90%+ tax paid (6-month extension); partnerships file Form PART-200-T with 80%+ paid (5-month extension).",
   },
   {
     state: "Florida (FL)",
@@ -72,7 +72,7 @@ export default function StateBusinessTaxExtensionsPage() {
       eyebrow="50-State Conformity Guide"
       title="50-State Business Tax Extension Conformity Guide (Form 7004)"
       summary="Complete, searchable 50-state + DC conformity matrix showing whether each state automatically honors a federal Form 7004 ($0 due), required state forms, and franchise tax payment traps."
-      lastUpdated="2026-12-11"
+      lastUpdated="2026-12-13"
       datePublished="2026-12-11"
       parentBreadcrumb={{
         label: "Information Hub — Extensions",

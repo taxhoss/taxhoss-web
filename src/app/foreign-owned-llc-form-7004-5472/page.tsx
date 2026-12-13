@@ -54,7 +54,7 @@ const LINE_ENTRIES = [
     field: "Submission Method & Deadline",
     entry: "Due April 15 (extends 6 months to October 15)",
     notes:
-      "Must be faxed or mailed to the dedicated IRS Form 5472 Ogden processing unit per Form 5472 instructions (not standard MeF e-file).",
+      "Do not use standard Form 7004 addresses or domestic MeF e-file. Fax (855-887-7737, 300 DPI) or mail to: Internal Revenue Service, 1973 Rulon White Blvd., M/S 6112, Attn: PIN Unit, Ogden, UT 84201 per IRS Form 5472 instructions.",
   },
 ];
 
@@ -83,7 +83,7 @@ export default function ForeignOwnedLlcPage() {
       eyebrow="Foreign-Owned SMLLC (Form 5472)"
       title="Foreign-Owned Single-Member LLC Extension Guide (Form 7004 + 5472)"
       summary="Why foreign-owned U.S. disregarded LLCs must file Form 7004 Return Code 12 by April 15 under Treas. Reg. §1.6038A-1 & §301.7701-2(c)(2)(vi), exact line entries, and the $25,000 penalty."
-      lastUpdated="2026-12-11"
+      lastUpdated="2026-12-13"
       datePublished="2026-12-11"
       parentBreadcrumb={{
         label: "Information Hub — Extensions",

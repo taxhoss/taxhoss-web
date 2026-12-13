@@ -30,7 +30,7 @@ const PENALTY_ROWS = [
     statute: "IRC §6651(a)(2) — Failure to Pay (Form 1040 / 1120)",
     rate: "0.5% of unpaid tax per month (max 25%)",
     detail:
-      "Continues to accrue after April 15 even with a valid extension if less than 90% of tax owed is paid by the original due date, plus statutory IRS interest.",
+      "Continues to accrue after the original due date plus statutory IRS interest. For Form 1040 (Form 4868) extensions only, Treas. Reg. §301.6651-1(c)(3) provides a safe harbor from the failure-to-pay penalty during the extension period if at least 90% of total tax is paid by April 15 and the remainder by October 15 (this 90% rule does not apply to Form 1120 C-Corp extensions).",
   },
   {
     statute: "IRC §6698 / §6699 — Pass-Through Late Filing (Form 1065 / 1120-S)",
@@ -86,7 +86,7 @@ export default function Form4868GuidePage() {
       eyebrow="IRS Form 4868 Guide"
       title="IRS Form 4868 Complete Guide (Individuals & Single-Member LLCs)"
       summary="How Form 4868 grants an automatic 6-month filing extension for Form 1040, Schedule C sole proprietors, and domestic Single-Member LLCs—deadlines, IRS Direct Pay, and IRC §6651 penalty math."
-      lastUpdated="2026-12-11"
+      lastUpdated="2026-12-13"
       datePublished="2026-12-11"
       parentBreadcrumb={{
         label: "Information Hub — Extensions",

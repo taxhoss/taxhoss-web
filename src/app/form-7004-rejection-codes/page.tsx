@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/lib/config";
 export const metadata: Metadata = {
   title: "Form 7004 Rejection Codes & 5-Day Perfection",
   description:
-    "IRS Form 7004 MeF rejection codes (R0000-900-01, R0000-194, F7004-905-01), JSON recovery fixes, Pub. 4163 5-day perfection period, and CP 575 vs. 147C.",
+    "IRS Form 7004 MeF rejection codes (R0000-901-01, R0000-900-01, R0000-194, F7004-905-01), JSON recovery fixes, Pub. 4163 5-day perfection period, and CP 575 vs. 147C.",
   alternates: {
     canonical: "/form-7004-rejection-codes",
   },
@@ -21,56 +21,47 @@ export const metadata: Metadata = {
 
 const REJECTION_ROWS = [
   {
-    code: "R0000-900-01",
-    meaning: "Return Type / EIN / Business Name Control Mismatch",
+    code: "R0000-901-01",
+    meaning: "Filer's EIN & Business Name Control Mismatch (e-File Database)",
     cause:
-      "The 9-digit EIN and 4-character BusinessNameControlTxt do not match the IRS Business Master File (BMF) or the return type does not match IRS filing requirements.",
-    fix: "Verify the exact legal name on IRS Notice CP 575 or Letter 147C (never a DBA), re-derive the 4-character Name Control, and confirm Part I Return Code (09, 25, or 12).",
+      "The 9-digit EIN and 4-character BusinessNameControlTxt in the Return Header do not match the IRS e-File database—often caused by using a DBA or an unprocessed legal name change.",
+    fix: "Verify the exact legal name on IRS Notice CP 575 or Letter 147C (never a DBA), re-derive the 4-character Name Control, and re-run pre-flight checks.",
     jsonExample:
-      '{"entity_name":"The Blue Oak LLC","name_control":"BLUE","form_code":"09"}',
+      '{"entity_name":"The Blue Oak LLC","name_control":"BLUE","source_doc":"CP575"}',
+  },
+  {
+    code: "R0000-900-01",
+    meaning: "Return Type / EIN Filing Requirement Mismatch",
+    cause:
+      "The return type indicated in the return header does not match the return type established with the IRS for that EIN (e.g., filing Form 1120-S when the IRS master file shows Form 1120).",
+    fix: "Confirm IRS entity classification (Form SS-4, Form 2553 S-Corp approval, or Form 8832) and verify Part I Return Code (09, 25, or 12).",
+    jsonExample:
+      '{"ein":"84-2917345","form_code":"25","classification":"1120-S"}',
   },
   {
     code: "R0000-194 / R0000-932-02",
     meaning: "Duplicate Form 7004 Submission",
     cause:
-      "The IRS has already accepted a Form 7004 for this EIN, Part I return code, and tax period ending date.",
+      "The IRS has already accepted an electronic Form 7004 for this EIN, return type, and tax period ending date.",
     fix: "Do not retransmit. Retrieve the prior accepted 20-digit IRS MeF Submission ID from your records or verify whether a CPA or partner already filed the extension.",
     jsonExample:
       '{"action":"halt_retransmit","reason":"already_accepted_for_period"}',
   },
   {
     code: "F7004-905-01",
-    meaning: "Form Code / Filing Requirement or Tax Period Mismatch",
+    meaning: "Form 7004 Line 1 Return Code Mismatch",
     cause:
-      "Part I return code does not align with the entity's IRS BMF classification (e.g., filing Code 09 for an S-Corp or filing Form 7004 for a default domestic SMLLC) or invalid tax period dates.",
-    fix: "Confirm IRS entity classification (Form 2553 / Form 8832) and tax period begin/end dates. Route default domestic SMLLCs to Form 4868 instead of Form 7004.",
+      "Form 7004 Line 1 ExtensionReturnCd does not match the return type established with the IRS for the EIN (e.g., filing Code 09 for an S-Corp or filing Form 7004 for a default domestic SMLLC).",
+    fix: "Confirm IRS entity classification and tax period begin/end dates. Route default domestic SMLLCs to Form 4868 instead of Form 7004.",
     jsonExample:
       '{"form_code":"25","tax_period_begin":"2026-01-01","tax_period_end":"2026-12-31"}',
   },
   {
-    code: "R0000-500-01",
-    meaning: "Invalid TIN / Unassigned EIN Prefix or Name Schema Error",
-    cause:
-      "EIN uses an unassigned IRS prefix (such as 00, 07, 08, 09, 17–19, 28–29, 49, 69–70, 78–79, 89, 96–97), repeated digits, or invalid XML characters in the business name.",
-    fix: "Validate the 9-digit EIN against Form SS-4 / CP 575, strip unsupported symbols outside IRS MeF allowed sets, and re-run pre-flight schema checks.",
-    jsonExample:
-      '{"ein":"84-2917345","entity_name":"Blue Oak Ventures LLC"}',
-  },
-  {
-    code: "R0000-901-01",
-    meaning: "EIN & Business Name Control Mismatch (BMF Lookup)",
-    cause:
-      "The EIN exists in the IRS database, but the derived 4-character Name Control does not match—often following an entity name change not yet processed by the IRS.",
-    fix: "Try the original 4-character Name Control from the entity's original CP 575 letter or confirm current IRS BMF records via Letter 147C.",
-    jsonExample:
-      '{"ein":"84-2917345","name_control":"ORIG","source_doc":"CP575"}',
-  },
-  {
     code: "X0000-005",
-    meaning: "XML Schema Validation Failure (Address / Date / Field Length)",
+    meaning: "XML Schema Validation Failure (EIN / Address / Date / Length)",
     cause:
-      "Street address exceeds 35 characters, city exceeds 22 characters, invalid 2-letter state code, malformed ZIP, or ISO date format error.",
-    fix: "Abbreviate street/suite lines to <=35 chars (use AddressLine2Txt if needed), cap city at <=22 chars, enforce uppercase state code, and format ZIP as 5 or 9 digits.",
+      "Invalid EIN format, street address exceeding 35 characters, city exceeding 22 characters, invalid 2-letter state code, malformed ZIP, or ISO date format error.",
+    fix: "Verify the 9-digit EIN against CP 575, abbreviate street/suite lines to <=35 chars (use AddressLine2Txt if needed), cap city at <=22 chars, and format ZIP as 5 or 9 digits.",
     jsonExample:
       '{"street":"410 Congress Ave Ste 200","city":"Austin","state":"TX","zip":"78701"}',
   },
@@ -90,7 +81,7 @@ const FAQS: FaqItem[] = [
   {
     question: "Can I test Form 7004 rejection recovery before filing?",
     answer:
-      "Yes. TaxHoss provides a free, zero-PII Pre-Flight Checker and stateless REST/MCP sandbox that validates EIN prefixes, derives IRS 4-character Name Controls, enforces MeF address lengths, and simulates R0000-900-01 and duplicate-filing rejections. TaxHoss is currently in pre-launch pending IRS MeF certification.",
+      "Yes. TaxHoss provides a free, zero-PII Pre-Flight Checker and stateless REST/MCP sandbox that validates EIN prefixes, derives IRS 4-character Name Controls, enforces MeF address lengths, and simulates R0000-901-01 and duplicate-filing rejections. TaxHoss is currently in pre-launch pending IRS MeF certification.",
   },
 ];
 
@@ -101,7 +92,7 @@ export default function Form7004RejectionCodesPage() {
       eyebrow="Rejection Codes & 5-Day Perfection"
       title="IRS Form 7004 MeF Rejection Codes & 5-Day Perfection Period"
       summary="Deterministic lookup table for IRS Modernized e-File (MeF) Form 7004 rejection codes, JSON recovery payloads, IRS Pub. 4163 5-day perfection rules, and CP 575 vs. Letter 147C verification."
-      lastUpdated="2026-12-11"
+      lastUpdated="2026-12-13"
       datePublished="2026-12-11"
       parentBreadcrumb={{
         label: "Information Hub — Extensions",
@@ -220,8 +211,9 @@ export default function Form7004RejectionCodesPage() {
                   5 calendar days
                 </td>
                 <td className="px-4 py-3.5 text-muted">
-                  Calendar days (not business days) from the IRS rejection date
-                  (IRC §7503 applies if day 5 falls on a weekend/holiday).
+                  Strictly 5 calendar days from the IRS rejection date—not
+                  extended for weekends, legal holidays, or end-of-year cutover
+                  per IRS Pub. 4163.
                 </td>
                 <td className="px-4 py-3.5 text-muted">
                   Mail paper Form 7004 postmarked within 5 days with a copy of
@@ -254,10 +246,10 @@ export default function Form7004RejectionCodesPage() {
           CP 575 vs. Letter 147C: Verifying Legal Name &amp; EIN Before Retransmitting
         </h2>
         <p className="mt-2.5 text-muted">
-          Because <code className="font-mono text-[13px]">R0000-900-01</code>{" "}
-          accounts for the majority of Form 7004 rejections, always verify the
-          entity&apos;s exact legal name from an official IRS master-file
-          document rather than a state DBA or invoice header:
+          Because <code className="font-mono text-[13px]">R0000-901-01</code>{" "}
+          accounts for the majority of Form 7004 Name Control rejections, always
+          verify the entity&apos;s exact legal name from an official IRS
+          master-file document rather than a state DBA or invoice header:
         </p>
 
         <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
@@ -304,7 +296,7 @@ export default function Form7004RejectionCodesPage() {
                   prefixes or suffixes.
                 </td>
                 <td className="px-4 py-3.5 text-muted">
-                  No — common trigger for R0000-900-01 mismatches
+                  No — common trigger for R0000-901-01 mismatches
                 </td>
               </tr>
             </tbody>

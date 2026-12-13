@@ -33,13 +33,13 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
       {
         id: "rejection-codes",
         question:
-          "1. What are the most common IRS Form 7004 MeF rejection codes (R0000-900-01, R0000-194, F7004-905-01) and how do you fix them?",
+          "1. What are the most common IRS Form 7004 MeF rejection codes (R0000-901-01, R0000-900-01, R0000-194, F7004-905-01) and how do you fix them?",
         supportStatus: "Supported",
         supportNote: "Free stateless pre-flight validation & sandbox recovery live today",
         answer:
-          "The most frequent IRS Modernized e-File (MeF) Form 7004 rejections are R0000-900-01 (EIN and 4-character Business Name Control mismatch against the IRS Business Master File), R0000-194 / R0000-932-02 (duplicate submission—an accepted extension for that EIN, form code, and tax period is already on file), R0000-500-01 (TIN/Name schema or invalid EIN prefix), and F7004-905-01 (entity return code or tax-period mismatch). To remediate deterministically: confirm the exact legal name on IRS Notice CP 575 or Letter 147C (never a DBA), re-derive the 4-character Name Control, verify Part I Return Code (09 for 1065, 25 for 1120-S, 12 for 1120), enforce MeF address limits (35-char street / 22-char city), and check for an existing accepted Submission ID before retransmitting.",
+          "The most frequent IRS Modernized e-File (MeF) Form 7004 rejections are R0000-901-01 (Filer's EIN and 4-character Business Name Control mismatch against the IRS e-File database), R0000-900-01 (return type in the return header does not match the return type established with the IRS for the EIN), R0000-194 / R0000-932-02 (duplicate submission—an accepted extension for that EIN, return type, and tax period is already on file), F7004-905-01 (Form 7004 Line 1 ExtensionReturnCd does not match the return type established with the IRS for the EIN), and X0000-005 (XML schema/field-length error). To remediate deterministically: confirm the exact legal name on IRS Notice CP 575 or Letter 147C (never a DBA), re-derive the 4-character Name Control, verify Part I Return Code (09 for 1065, 25 for 1120-S, 12 for 1120), enforce MeF address limits (35-char street / 22-char city), and check for an existing accepted Submission ID before retransmitting.",
         takeaway:
-          "Verify your exact legal name on CP 575 or Letter 147C and run a pre-flight check before filing to prevent R0000-900-01 mismatches.",
+          "Verify your exact legal name on CP 575 or Letter 147C and run a pre-flight check before filing to prevent R0000-901-01 mismatches.",
         links: [
           {
             label: "Read full guide & rejection table",
@@ -111,7 +111,7 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
         question:
           "4. How do fiscal-year and short-year Form 7004 rules work on Lines 5a and 5b?",
         answer:
-          "For non-calendar fiscal years or short tax years (such as a newly formed LLC, dissolved entity, mid-year S-Corp election, or accounting period change), Form 7004 Part II Line 5a must specify exact beginning and ending tax-period dates, and Line 5b requires checking the applicable short-year reason (Initial return, Final return, Change in accounting period, Consolidated return to be filed, or Other). Under IRC §6072, partnerships (Form 1065) and S-Corporations (Form 1120-S) file by the 15th day of the 3rd month after the tax year closes, while C-Corporations (Form 1120) file by the 15th day of the 4th month (except June 30 fiscal-year C-Corporations, which follow the 3rd-month due date and a 7-month extension rule).",
+          "For non-calendar fiscal years or short tax years (such as a newly formed LLC, dissolved entity, mid-year S-Corp election, or accounting period change), Form 7004 Part II Line 5a must specify exact beginning and ending tax-period dates, and Line 5b requires checking the applicable short-year reason (Initial return, Final return, Change in accounting period, Consolidated return to be filed, or Other). Under IRC §6072, partnerships (Form 1065) and S-Corporations (Form 1120-S) file by the 15th day of the 3rd month after the tax year closes, while C-Corporations (Form 1120) file by the 15th day of the 4th month (note: the special June 30 fiscal-year C-Corporation 3rd-month due date and 7-month extension rule applied only to tax years beginning before January 1, 2026; for tax years beginning after December 31, 2025, June 30 C-Corporations follow the standard 4th-month due date and 6-month extension).",
         takeaway:
           "Enter exact tax-year start and end dates on Line 5a and check the matching short-year reason box on Line 5b.",
         links: [
@@ -129,7 +129,7 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
         question:
           "5. CP 575 vs. Letter 147C: How do you verify an exact IRS legal name and EIN before e-filing?",
         answer:
-          "IRS MeF validates every Form 7004 against the exact entity name stored in the IRS Business Master File (BMF)—not a trade name, DBA, or bank account label. The two authoritative IRS source documents are Notice CP 575 (the original EIN assignment letter issued upon registration) and Letter 147C (the official EIN Verification Letter the IRS faxes or mails when a CP 575 is lost). Always derive the 4-character Business Name Control from the exact legal name printed on CP 575 or Letter 147C to avoid R0000-900-01 rejections.",
+          "IRS MeF validates every Form 7004 against the exact entity name stored in the IRS Business Master File (BMF)—not a trade name, DBA, or bank account label. The two authoritative IRS source documents are Notice CP 575 (the original EIN assignment letter issued upon registration) and Letter 147C (the official EIN Verification Letter the IRS faxes or mails when a CP 575 is lost). Always derive the 4-character Business Name Control from the exact legal name printed on CP 575 or Letter 147C to avoid R0000-901-01 rejections.",
         takeaway:
           "Pull your legal name from Notice CP 575 or call the IRS at 800-829-4933 for a same-day Letter 147C before filing.",
         links: [
@@ -160,7 +160,7 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
         supportStatus: "Supported",
         supportNote: "Form 7004 Codes 09, 25, 12 ($9 flat); Form 4868 planned ($5 flat)",
         answer:
-          "IRS extension form selection follows federal tax classification—not state LLC status. A default domestic Single-Member LLC (SMLLC) is a disregarded entity reported on Schedule C of Form 1040 and uses Form 4868 (due April 15). A default Multi-Member LLC (MMLLC) files Form 1065 and uses Form 7004 Code 09 (due March 15). An LLC electing S-Corporation status (Form 2553) files Form 1120-S and uses Form 7004 Code 25 (due March 15). An LLC electing C-Corporation status (Form 8832) files Form 1120 and uses Form 7004 Code 12 (due April 15). Spousal LLCs in community property states electing Qualified Joint Venture status report on Schedule C (Form 4868), while late S-Corp elections generally align the extension with the intended return type while preserving Rev. Proc. 2013-30 relief.",
+          "IRS extension form selection follows federal tax classification—not state LLC status. A default domestic Single-Member LLC (SMLLC) is a disregarded entity reported on Schedule C of Form 1040 and uses Form 4868 (due April 15). A default Multi-Member LLC (MMLLC) files Form 1065 and uses Form 7004 Code 09 (due March 15). An LLC electing S-Corporation status (Form 2553) files Form 1120-S and uses Form 7004 Code 25 (due March 15). An LLC electing C-Corporation status (Form 8832) files Form 1120 and uses Form 7004 Code 12 (due April 15). Spouses who wholly own an LLC as community property in a community property state may treat it as a disregarded entity under Rev. Proc. 2002-69 (reported on Schedule C with Form 4868; note that an IRC §761(f) Qualified Joint Venture election is not available to a state-law LLC), while late S-Corp elections generally align the extension with the intended return type while preserving Rev. Proc. 2013-30 relief.",
         takeaway:
           "Match your extension to federal tax classification—Form 4868 for default domestic SMLLCs, and Form 7004 for partnerships, S-Corps, and C-Corps.",
         links: [
@@ -232,11 +232,11 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
         question:
           "9. How do Trust and Estate extensions (Form 1041) differ from the standard 6-month Form 7004 rule?",
         supportStatus: "Not Supported",
-        supportNote: "Form 1041 (Code 05) is not supported in TaxHoss V1",
+        supportNote: "Form 1041 (Codes 03, 04, and 05) is not supported in TaxHoss V1",
         answer:
-          "While most business returns extended on Form 7004 receive a 6-month automatic extension, estates (other than bankruptcy estates) and trusts filing Form 1041 (Form 7004 Part I Return Code 05) receive only a 5½-month automatic extension. For a calendar-year trust or estate with an April 15 due date, Form 7004 extends the deadline to September 30—not October 15. (Bankruptcy estates filing Form 1041 use Code 05 rules per Form 7004 instructions.) TaxHoss V1 focuses exclusively on Codes 09 (1065), 25 (1120-S), and 12 (1120) and does not transmit Form 1041 extensions.",
+          "While most business returns extended on Form 7004 receive a 6-month automatic extension, estates (other than bankruptcy estates) filing Form 1041 under Part I Return Code 04 and trusts filing Form 1041 under Return Code 05 receive only a 5½-month automatic extension—moving a calendar-year April 15 deadline to September 30, not October 15. By contrast, Form 1041 bankruptcy estates use Return Code 03 and receive a full 6-month extension (to October 15). TaxHoss V1 focuses exclusively on Codes 09 (1065), 25 (1120-S), and 12 (1120) and does not transmit Form 1041 extensions.",
         takeaway:
-          "Calendar September 30—not October 15—as the 5½-month extended deadline when filing Form 7004 Code 05 for a calendar-year trust or estate.",
+          "Calendar September 30—not October 15—for 5½-month Form 1041 extensions (Code 04 estates and Code 05 trusts); bankruptcy estates use Code 03 for 6 months.",
         links: [{ label: "2027 Extension Calendar", href: "/form-7004-deadlines" }],
         sources: [
           {
@@ -367,7 +367,7 @@ const EXTENSION_CLUSTERS: ExtensionCluster[] = [
         question:
           "15. Missed the March 15 or April 15 deadline? What are late extension rules and First-Time Penalty Abatement (FTA)?",
         answer:
-          "You cannot validly e-file Form 7004 or Form 4868 after the original due date (plus any IRC §7503 weekend/holiday rollover). If you missed the deadline, file the underlying return as quickly as possible to stop monthly penalties from accruing. If the IRS assesses a late-filing penalty, eligible taxpayers with a clean 3-year compliance history can request First-Time Penalty Abatement (FTA) under IRM 20.1.1.3.3.2.1, and qualifying small domestic partnerships (10 or fewer partners who timely reported all distributive items) may qualify for automatic relief under Revenue Procedure 84-35.",
+          "You cannot validly e-file Form 7004 or Form 4868 after the original due date (plus any IRC §7503 weekend/holiday rollover). If you missed the deadline, file the underlying return as quickly as possible to stop monthly penalties from accruing. If the IRS assesses a late-filing penalty, eligible taxpayers with a clean 3-year compliance history can request First-Time Penalty Abatement (FTA) under IRM 20.1.1.3.3.2.1. Qualifying small domestic partnerships (10 or fewer partners—all of whom are eligible individuals other than nonresident aliens, C corporations, or estates of deceased partners—who timely filed and reported all distributive items) may request reasonable-cause penalty relief under Revenue Procedure 84-35 in response to the IRS notice.",
         takeaway:
           "If you miss the deadline, file the underlying return right away rather than a late extension, then request penalty relief if eligible.",
         sources: [
@@ -511,7 +511,7 @@ const DEEP_DIVE_GUIDES = [
   {
     title: "Form 7004 Rejection Codes & 5-Day Perfection",
     description:
-      "MeF error table (R0000-900-01, R0000-194, F7004-905-01), JSON recovery, and CP 575 vs. Letter 147C.",
+      "MeF error table (R0000-901-01, R0000-900-01, R0000-194, F7004-905-01), JSON recovery, and CP 575 vs. Letter 147C.",
     href: "/form-7004-rejection-codes",
   },
   {
@@ -578,7 +578,7 @@ export default function InformationHubExtensionsPage() {
       jobTitle: `${SITE_CONFIG.reviewer.credential} (${SITE_CONFIG.reviewer.displayCredential})`,
     },
     datePublished: "2026-12-11",
-    dateModified: "2026-12-11",
+    dateModified: "2026-12-13",
     mainEntity: ALL_EXTENSION_ITEMS.map((item) => ({
       "@type": "Question",
       name: item.question,
