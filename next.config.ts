@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import {
+  GLOBAL_SECURITY_HEADERS,
+  SENSITIVE_TOKEN_ROUTE_HEADERS,
+} from "./src/lib/securityHeaders";
 
 const DISCOVERY_LINK_HEADER = [
   '<https://www.taxhoss.com/llms.txt>; rel="llms-txt"; type="text/plain"',
@@ -8,6 +12,7 @@ const DISCOVERY_LINK_HEADER = [
 ].join(", ");
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   async redirects() {
     return [
       {
@@ -28,6 +33,18 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/(.*)",
+        headers: GLOBAL_SECURITY_HEADERS,
+      },
+      {
+        source: "/7004/:token+",
+        headers: SENSITIVE_TOKEN_ROUTE_HEADERS,
+      },
+      {
+        source: "/4868/:token+",
+        headers: SENSITIVE_TOKEN_ROUTE_HEADERS,
+      },
       {
         source: "/((?!_next/static|_next/image|favicon.ico|api/).*)",
         headers: [{ key: "Link", value: DISCOVERY_LINK_HEADER }],
