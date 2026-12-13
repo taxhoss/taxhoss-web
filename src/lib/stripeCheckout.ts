@@ -88,13 +88,16 @@ export async function createForm7004CheckoutSession(
     `Flat federal Form ${formNum} transmission for ${params.entityName} via TaxHoss.com. No subscription.`
   );
 
-  // Attach non-PII reconciliation metadata (never pass raw EIN into Stripe metadata)
+  // Attach non-PII reconciliation metadata (never pass raw EIN/SSN into Stripe metadata)
+  form.set("metadata[form_number]", formNum);
   form.set("metadata[filing_id]", params.filingId);
   form.set("metadata[authorization_id]", params.authorizationId);
+  form.set("metadata[entity_name]", params.entityName.slice(0, 80));
   form.set("metadata[form_code]", params.formCode);
   form.set("metadata[tax_year]", String(params.taxYear));
   form.set("metadata[derived_name_control]", params.derivedNameControl);
   form.set("metadata[receipt_email]", params.receiptEmail);
+  form.set("payment_intent_data[metadata][form_number]", formNum);
   form.set("payment_intent_data[metadata][filing_id]", params.filingId);
   form.set(
     "payment_intent_data[metadata][authorization_id]",

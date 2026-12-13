@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { HostedForm7004Draft } from "@/lib/draftStore";
 import { generateSandboxReceiptPdf } from "@/lib/form7004Ingest";
+import { buildTaxHossInvoiceNumber } from "@/lib/invoiceReceiptPdf";
 import { generateForm7004MefXml } from "@/lib/mef7004Xml";
 
 interface AuthorizationReceipt {
@@ -15,7 +16,7 @@ interface AuthorizationReceipt {
   consented_at: string;
   signer_name: string;
   price_usd_scheduled: number;
-  amount_charged_usd: 0;
+  amount_charged_usd: number;
   ein_masked: string;
   status_snapshot: {
     filing_id: string;
@@ -99,7 +100,7 @@ export function Form7004ReviewAuth({
         consented_at: new Date().toISOString(),
         signer_name: "Authorized Representative (Verified via Stripe Checkout)",
         price_usd_scheduled: draft.price_usd,
-        amount_charged_usd: 0,
+        amount_charged_usd: checkoutReturn.amountPaidUsd ?? draft.price_usd,
         ein_masked: maskEinClient(draft.ein),
         status_snapshot: {
           filing_id: draft.filing_id,
@@ -229,13 +230,26 @@ export function Form7004ReviewAuth({
       receiptEmail: draft.receipt_email,
       irsSubmissionId: receipt.status_snapshot.irs_submission_id,
       status: receipt.status_snapshot.status,
+      unitPriceUsd: draft.price_usd,
+      amountPaidUsd: receipt.amount_charged_usd,
+      paymentMode:
+        checkoutReturn?.state === "success"
+          ? stripeMode === "live"
+            ? "production"
+            : "stripe_test"
+          : "sandbox_preview",
+      paymentReference: checkoutReturn?.sessionId ?? receipt.authorization_id,
     });
+    const invoiceNum = buildTaxHossInvoiceNumber(
+      receipt.filing_id,
+      draft.tax_year
+    );
     const copy = new Uint8Array(bytes);
     const blob = new Blob([copy], { type: "application/pdf" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `taxhoss-7004-sandbox-${receipt.filing_id}.pdf`;
+    a.download = `taxhoss-invoice-${invoiceNum.toLowerCase()}.pdf`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -453,7 +467,7 @@ export function Form7004ReviewAuth({
               onClick={() => void handleDownloadReceiptPdf()}
               className="inline-flex items-center gap-2 rounded-[10px] bg-ink px-4 py-2.5 text-[13.5px] font-medium text-canvas transition hover:bg-ink/90"
             >
-              Download Sandbox Receipt PDF
+              Download Invoice &amp; Filing Receipt PDF
             </button>
             <button
               type="button"

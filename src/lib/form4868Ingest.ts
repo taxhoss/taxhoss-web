@@ -16,6 +16,10 @@ import {
   Form4868FilingStatus,
   Form4868ValidationInput,
 } from "@/lib/form4868";
+import {
+  InvoicePaymentMode,
+  generateTaxHossInvoiceReceiptPdf,
+} from "@/lib/invoiceReceiptPdf";
 
 export type Form4868IngestionSource =
   | "pdf_acroform"
@@ -859,81 +863,40 @@ export interface Form4868ReceiptPdfInput {
   receiptEmail: string;
   irsSubmissionId: string | null;
   status: string;
+  unitPriceUsd?: number;
+  amountPaidUsd?: number;
+  paymentMode?: InvoicePaymentMode;
+  paymentReference?: string | null;
 }
 
 export async function generateForm4868ReceiptPdf(
   input: Form4868ReceiptPdfInput
 ): Promise<Uint8Array> {
-  const pdfDoc = await PDFDocument.create();
-  const page = pdfDoc.addPage([612, 792]);
-  const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-  const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const fontMono = await pdfDoc.embedFont(StandardFonts.Courier);
+  const unitPriceUsd = input.unitPriceUsd ?? FORM_4868_PRICE_USD;
+  const amountPaidUsd = input.amountPaidUsd ?? 0;
+  const paymentMode: InvoicePaymentMode =
+    input.paymentMode ?? (amountPaidUsd > 0 ? "stripe_test" : "sandbox_preview");
 
-  const ink = rgb(0.07, 0.07, 0.07);
-  const muted = rgb(0.38, 0.38, 0.38);
-  const accent = rgb(0.12, 0.42, 0.31);
-  const amber = rgb(0.65, 0.38, 0.04);
-  const line = rgb(0.86, 0.86, 0.86);
-
-  page.drawText("TaxHoss.com — Form 4868 Authorization & Sandbox Receipt", {
-    x: 48,
-    y: 744,
-    size: 14,
-    font: fontBold,
-    color: ink,
+  return generateTaxHossInvoiceReceiptPdf({
+    formNumber: "4868",
+    filingId: input.filingId,
+    authorizationId: input.authorizationId,
+    consentedAt: input.consentedAt,
+    taxpayerOrEntityName: input.taxpayerFullName,
+    tinLabel: "SSN / ITIN (Masked)",
+    tinMasked: input.ssnMasked,
+    derivedNameControl: input.derivedNameControl,
+    addressLine: input.addressLine,
+    receiptEmail: input.receiptEmail,
+    taxYear: input.taxYear,
+    originalDueDate: input.originalDueDate,
+    extendedDueDate: input.extendedDueDate,
+    irsSubmissionId: input.irsSubmissionId,
+    filingStatusLabel: input.status,
+    financialSummaryLine: `Est. Tax $${input.estimatedTotalTaxUsd.toLocaleString("en-US")} | Paid $${input.totalPaymentsUsd.toLocaleString("en-US")} | Bal. Due $${input.balanceDueUsd.toLocaleString("en-US")}`,
+    unitPriceUsd,
+    amountPaidUsd,
+    paymentMode,
+    paymentReference: input.paymentReference ?? null,
   });
-  page.drawText(
-    `SANDBOX PREVIEW ($${FORM_4868_PRICE_USD} FLAT AT LAUNCH) — NOT TRANSMITTED TO IRS`,
-    { x: 48, y: 724, size: 9, font: fontBold, color: amber }
-  );
-  page.drawLine({ start: { x: 48, y: 712 }, end: { x: 564, y: 712 }, thickness: 1, color: line });
-
-  const rows: Array<[string, string]> = [
-    ["Filing ID", input.filingId],
-    ["Authorization ID", input.authorizationId],
-    ["Simulated Status", input.status],
-    ["Simulated IRS Submission ID", input.irsSubmissionId ?? "N/A"],
-    ["Taxpayer Legal Name", input.taxpayerFullName],
-    ["SSN / ITIN (Masked)", input.ssnMasked],
-    ["4-Char IRS Name Control", input.derivedNameControl],
-    ["Tax Year", String(input.taxYear)],
-    ["Original Due Date", input.originalDueDate ?? "N/A"],
-    ["6-Month Extended Due Date", input.extendedDueDate ?? "N/A"],
-    ["Mailing Address", input.addressLine],
-    ["Line 4 Estimated Tax", `$${input.estimatedTotalTaxUsd.toLocaleString("en-US")}`],
-    ["Line 5 Total Payments", `$${input.totalPaymentsUsd.toLocaleString("en-US")}`],
-    ["Line 6 Balance Due", `$${input.balanceDueUsd.toLocaleString("en-US")}`],
-    ["Confirmation Email", input.receiptEmail],
-    ["IRC §7216 Consent Timestamp", input.consentedAt],
-  ];
-
-  let y = 682;
-  for (const [label, value] of rows) {
-    page.drawText(label, { x: 48, y, size: 9.5, font: fontBold, color: muted });
-    page.drawText(value.slice(0, 62), { x: 230, y, size: 9.5, font: fontMono, color: ink });
-    y -= 23;
-    page.drawLine({ start: { x: 48, y: y + 13 }, end: { x: 564, y: y + 13 }, thickness: 0.5, color: line });
-  }
-
-  page.drawText("IRS Pub. 4557 SSN Isolation & IRC §7216 Summary", {
-    x: 48,
-    y: y - 14,
-    size: 10.5,
-    font: fontBold,
-    color: accent,
-  });
-  const lines = [
-    "1. SSN Isolation: Personal SSN/ITIN was entered strictly inside TaxHoss's TLS review boundary,",
-    "   never in AI chat or MCP logs, and is masked in receipts.",
-    "2. IRC §7701(a)(36): TaxHoss.com operates as a self-file transmission utility, not a paid preparer.",
-    "3. IRS Pub. 3112 Notice: Generated in Sandbox Mode. Zero fees charged; nothing sent to the IRS.",
-  ];
-  let dy = y - 34;
-  for (const l of lines) {
-    page.drawText(l, { x: 48, y: dy, size: 8.5, font: fontRegular, color: muted });
-    dy -= 14;
-  }
-
-  return pdfDoc.save();
 }

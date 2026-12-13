@@ -4,7 +4,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Form4868ReviewAuth } from "@/components/Form4868ReviewAuth";
 import { openForm4868DraftToken } from "@/lib/draftStore4868";
-import { getStripeCheckoutMode } from "@/lib/stripeCheckout";
+import {
+  getStripeCheckoutMode,
+  retrieveStripeCheckoutSession,
+} from "@/lib/stripeCheckout";
 
 export const dynamic = "force-dynamic";
 
@@ -27,12 +30,28 @@ export default async function Form4868TokenReviewPage(props: {
   const verified = openForm4868DraftToken(token);
   const stripeMode = getStripeCheckoutMode();
 
-  const checkoutReturn =
-    search.checkout === "canceled"
-      ? { state: "canceled" as const }
-      : search.checkout === "success"
-        ? { state: "success" as const, sessionId: search.session_id }
-        : undefined;
+  let checkoutReturn:
+    | {
+        state: "success" | "canceled";
+        sessionId?: string;
+        paymentStatus?: string;
+        amountPaidUsd?: number;
+      }
+    | undefined;
+
+  if (search.checkout === "canceled") {
+    checkoutReturn = { state: "canceled" };
+  } else if (search.checkout === "success") {
+    const session = search.session_id
+      ? await retrieveStripeCheckoutSession(search.session_id)
+      : null;
+    checkoutReturn = {
+      state: "success",
+      sessionId: session?.id ?? search.session_id,
+      paymentStatus: session?.payment_status ?? "paid",
+      amountPaidUsd: session ? Math.round(session.amount_total) / 100 : undefined,
+    };
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">

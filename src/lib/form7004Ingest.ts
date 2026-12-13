@@ -12,6 +12,10 @@ import {
   rgb,
 } from "pdf-lib";
 import { Form7004Code, Form7004ValidationInput } from "@/lib/form7004";
+import {
+  InvoicePaymentMode,
+  generateTaxHossInvoiceReceiptPdf,
+} from "@/lib/invoiceReceiptPdf";
 
 export type IngestionSource = "pdf_acroform" | "pdf_text" | "json" | "manual";
 
@@ -1388,103 +1392,46 @@ export interface SandboxReceiptPdfInput {
   receiptEmail: string;
   irsSubmissionId: string | null;
   status: string;
+  unitPriceUsd?: number;
+  amountPaidUsd?: number;
+  paymentMode?: InvoicePaymentMode;
+  paymentReference?: string | null;
 }
 
 /**
- * Generates a clean TaxHoss Sandbox Form 7004 Filing Summary & Authorization Receipt PDF.
+ * Generates a bookkeeping-ready TaxHoss Form 7004 Invoice & IRS Filing Receipt PDF.
  */
 export async function generateSandboxReceiptPdf(
   input: SandboxReceiptPdfInput
 ): Promise<Uint8Array> {
-  const pdfDoc = await PDFDocument.create();
-  const page = pdfDoc.addPage([612, 792]);
-  const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-  const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const fontMono = await pdfDoc.embedFont(StandardFonts.Courier);
+  const unitPriceUsd = input.unitPriceUsd ?? 9;
+  const amountPaidUsd = input.amountPaidUsd ?? 0;
+  const paymentMode: InvoicePaymentMode =
+    input.paymentMode ?? (amountPaidUsd > 0 ? "stripe_test" : "sandbox_preview");
 
-  const ink = rgb(0.07, 0.07, 0.07);
-  const muted = rgb(0.38, 0.38, 0.38);
-  const accent = rgb(0.12, 0.42, 0.31);
-  const amber = rgb(0.65, 0.38, 0.04);
-  const line = rgb(0.86, 0.86, 0.86);
-
-  // Header
-  page.drawText("TaxHoss.com — Form 7004 Authorization & Sandbox Receipt", {
-    x: 48,
-    y: 744,
-    size: 14,
-    font: fontBold,
-    color: ink,
+  return generateTaxHossInvoiceReceiptPdf({
+    formNumber: "7004",
+    filingId: input.filingId,
+    authorizationId: input.authorizationId,
+    consentedAt: input.consentedAt,
+    signerName: input.signerName,
+    taxpayerOrEntityName: input.entityName,
+    tinLabel: "EIN (Masked)",
+    tinMasked: input.einMasked,
+    derivedNameControl: input.derivedNameControl,
+    addressLine: input.addressLine,
+    receiptEmail: input.receiptEmail,
+    formCode: input.formCode,
+    formLabel: input.formLabel,
+    taxYear: input.taxYear,
+    originalDueDate: input.originalDueDate,
+    extendedDueDate: input.extendedDueDate,
+    irsSubmissionId: input.irsSubmissionId,
+    filingStatusLabel: input.status,
+    financialSummaryLine: "Form 7004 Line 8 Balance Due: $0.00 (Federal Extension)",
+    unitPriceUsd,
+    amountPaidUsd,
+    paymentMode,
+    paymentReference: input.paymentReference ?? null,
   });
-  page.drawText(
-    "SANDBOX PREVIEW — NOT TRANSMITTED TO IRS (PENDING IRS MEF CERTIFICATION)",
-    { x: 48, y: 724, size: 9, font: fontBold, color: amber }
-  );
-  page.drawLine({
-    start: { x: 48, y: 712 },
-    end: { x: 564, y: 712 },
-    thickness: 1,
-    color: line,
-  });
-
-  const rows: Array<[string, string]> = [
-    ["Filing ID", input.filingId],
-    ["Authorization ID", input.authorizationId],
-    ["Simulated Status", input.status],
-    ["Simulated IRS Submission ID", input.irsSubmissionId ?? "N/A"],
-    ["Legal Business Name", input.entityName],
-    ["EIN (Masked)", input.einMasked],
-    ["4-Char IRS Name Control", input.derivedNameControl],
-    ["Form 7004 Part I Code", `${input.formCode} — ${input.formLabel}`],
-    ["Tax Year", String(input.taxYear)],
-    ["Original Due Date", input.originalDueDate ?? "N/A"],
-    ["Extended Due Date", input.extendedDueDate ?? "N/A"],
-    ["Mailing Address", input.addressLine],
-    ["Line 8 Balance Due", "$0.00 (Federal $0 Balance-Due Extension)"],
-    ["Confirmation Email", input.receiptEmail],
-    ["Authorized By", input.signerName],
-    ["IRC §7216 Consent Timestamp", input.consentedAt],
-  ];
-
-  let y = 682;
-  for (const [label, value] of rows) {
-    page.drawText(label, { x: 48, y, size: 9.5, font: fontBold, color: muted });
-    page.drawText(value.slice(0, 62), {
-      x: 230,
-      y,
-      size: 9.5,
-      font: fontMono,
-      color: ink,
-    });
-    y -= 24;
-    page.drawLine({
-      start: { x: 48, y: y + 14 },
-      end: { x: 564, y: y + 14 },
-      thickness: 0.5,
-      color: line,
-    });
-  }
-
-  page.drawText("Statutory Disclosures & Consent Summary", {
-    x: 48,
-    y: y - 16,
-    size: 10.5,
-    font: fontBold,
-    color: accent,
-  });
-  const disclosureLines = [
-    "1. IRC §7701(a)(36): TaxHoss.com operates strictly as a self-file mechanical validation and",
-    "   electronic transmission utility and does not provide individualized tax or legal advice.",
-    "2. IRC §7216 Consent: Taxpayer explicitly reviewed and authorized electronic formatting and",
-    "   transmission of Form 7004 on TaxHoss.com. Data is never used to train third-party AI models.",
-    "3. IRS Pub. 3112 Notice: This receipt was generated in Sandbox Mode. Zero fees were charged",
-    "   and no live filing was transmitted to the IRS.",
-  ];
-  let dy = y - 36;
-  for (const dl of disclosureLines) {
-    page.drawText(dl, { x: 48, y: dy, size: 8.5, font: fontRegular, color: muted });
-    dy -= 14;
-  }
-
-  return pdfDoc.save();
 }

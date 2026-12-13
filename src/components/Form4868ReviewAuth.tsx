@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { HostedForm4868Draft } from "@/lib/draftStore4868";
 import { validateHostedSsnOrItin } from "@/lib/form4868";
 import { generateForm4868ReceiptPdf } from "@/lib/form4868Ingest";
+import { buildTaxHossInvoiceNumber } from "@/lib/invoiceReceiptPdf";
 
 interface Form4868AuthorizationReceipt {
   authorization_id: string;
@@ -15,7 +16,7 @@ interface Form4868AuthorizationReceipt {
   ssn_masked: string;
   spouse_ssn_masked: string | null;
   price_usd_scheduled: number;
-  amount_charged_usd: 0;
+  amount_charged_usd: number;
   masked_xml_preview: string;
   status_snapshot: {
     filing_id: string;
@@ -41,6 +42,8 @@ interface Form4868ReviewAuthProps {
   checkoutReturn?: {
     state: "success" | "canceled";
     sessionId?: string;
+    paymentStatus?: string;
+    amountPaidUsd?: number;
   };
 }
 
@@ -88,7 +91,7 @@ export function Form4868ReviewAuth({
           ssn_masked: "***-**-****",
           spouse_ssn_masked: null,
           price_usd_scheduled: draft.price_usd,
-          amount_charged_usd: 0,
+          amount_charged_usd: checkoutReturn.amountPaidUsd ?? draft.price_usd,
           masked_xml_preview: "",
           status_snapshot: {
             filing_id: draft.filing_id,
@@ -209,12 +212,25 @@ export function Form4868ReviewAuth({
       receiptEmail: draft.receipt_email,
       irsSubmissionId: receipt.status_snapshot.irs_submission_id,
       status: receipt.status_snapshot.status,
+      unitPriceUsd: draft.price_usd,
+      amountPaidUsd: receipt.amount_charged_usd,
+      paymentMode:
+        checkoutReturn?.state === "success"
+          ? stripeMode === "live"
+            ? "production"
+            : "stripe_test"
+          : "sandbox_preview",
+      paymentReference: checkoutReturn?.sessionId ?? receipt.authorization_id,
     });
+    const invoiceNum = buildTaxHossInvoiceNumber(
+      receipt.filing_id,
+      draft.tax_year
+    );
     const blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `taxhoss-4868-sandbox-${receipt.filing_id}.pdf`;
+    a.download = `taxhoss-invoice-${invoiceNum.toLowerCase()}.pdf`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -346,7 +362,7 @@ export function Form4868ReviewAuth({
               onClick={() => void handleDownloadReceiptPdf()}
               className="rounded-[10px] bg-ink px-4 py-2.5 text-[13.5px] font-medium text-canvas transition hover:bg-ink/90"
             >
-              Download Sandbox Receipt PDF
+              Download Invoice &amp; Filing Receipt PDF
             </button>
             {receipt.masked_xml_preview && (
               <button

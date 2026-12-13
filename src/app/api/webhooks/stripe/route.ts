@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { sendForm7004ConfirmationEmail } from "@/lib/resendReceipts";
+import {
+  buildTaxHossInvoiceNumber,
+  generateTaxHossInvoiceReceiptPdf,
+} from "@/lib/invoiceReceiptPdf";
+import { sendFilingConfirmationEmail } from "@/lib/resendReceipts";
 import {
   getStripeCheckoutMode,
   verifyStripeWebhookSignature,
@@ -87,18 +91,30 @@ export async function POST(request: NextRequest) {
       eventType === "checkout.session.completed" ||
       eventType === "checkout.session.async_payment_succeeded"
     ) {
-      const amountCents = Number(obj.amount_total ?? 900);
+      const formNumber: "7004" | "4868" =
+        meta.form_number === "4868" || filingId.startsWith("sbx4868_")
+          ? "4868"
+          : "7004";
+      const defaultCents = formNumber === "4868" ? 500 : 900;
+      const amountCents = Number(obj.amount_total ?? defaultCents);
       const amountUsd = Math.round(amountCents) / 100;
+      const paymentIntentId =
+        typeof obj.payment_intent === "string" ? obj.payment_intent : null;
 
       await recordStripePaymentInDb({
         filingId,
         stripeCheckoutSessionId: obj.id ?? null,
-        stripePaymentIntentId:
-          typeof obj.payment_intent === "string" ? obj.payment_intent : null,
+        stripePaymentIntentId: paymentIntentId,
         amountUsd,
         currency: obj.currency ?? "usd",
         paymentStatus: "succeeded",
       });
+
+      const taxYear = Number(meta.tax_year || 2026);
+      const invoiceNumber = buildTaxHossInvoiceNumber(filingId, taxYear);
+      const isLiveProduction =
+        Boolean(event.livemode) && getStripeCheckoutMode() === "live";
+      const paymentRef = paymentIntentId ?? obj.id ?? null;
 
       const receiptEmail = (
         meta.receipt_email ??
@@ -107,22 +123,81 @@ export async function POST(request: NextRequest) {
         ""
       ).trim();
 
+      let emailDelivery: {
+        sent: boolean;
+        skipped?: boolean;
+        id?: string;
+        reason?: string;
+      } | null = null;
+
       if (receiptEmail) {
-        await sendForm7004ConfirmationEmail({
+        const displayName =
+          (meta.entity_name ?? "").trim() ||
+          `Form ${formNumber} (${meta.derived_name_control || filingId})`;
+        const nowIso = new Date().toISOString();
+
+        let pdfBytes: Uint8Array | undefined;
+        try {
+          pdfBytes = await generateTaxHossInvoiceReceiptPdf({
+            formNumber,
+            filingId,
+            authorizationId:
+              meta.authorization_id || obj.id || "stripe_checkout",
+            invoiceNumber,
+            invoiceDateIso: nowIso,
+            consentedAt: nowIso,
+            taxpayerOrEntityName: displayName,
+            tinLabel:
+              formNumber === "4868" ? "SSN / ITIN (Masked)" : "EIN (Masked)",
+            tinMasked:
+              formNumber === "4868" ? "***-**-****" : "**-*******",
+            derivedNameControl: meta.derived_name_control || "N/A",
+            addressLine: "On file (encrypted under IRS Pub. 4557)",
+            receiptEmail,
+            formCode: formNumber === "7004" ? meta.form_code || "09" : undefined,
+            taxYear,
+            originalDueDate: null,
+            extendedDueDate: null,
+            irsSubmissionId: null,
+            filingStatusLabel: "Payment Received — Queued for IRS MeF",
+            financialSummaryLine:
+              formNumber === "7004"
+                ? "Form 7004 Line 8 Balance Due: $0.00 (Federal Extension)"
+                : "Form 4868 Individual / Single-Member LLC Extension",
+            unitPriceUsd: formNumber === "4868" ? 5 : 9,
+            amountPaidUsd: amountUsd,
+            currency: obj.currency ?? "usd",
+            paymentMode: isLiveProduction ? "production" : "stripe_test",
+            paymentReference: paymentRef,
+          });
+        } catch (pdfErr) {
+          console.error("[stripe-webhook] Failed to generate Invoice PDF:", pdfErr);
+        }
+
+        const mailRes = await sendFilingConfirmationEmail({
           to: receiptEmail,
+          formNumber,
           filingId,
           authorizationId: meta.authorization_id,
-          entityName: `Form 7004 (${meta.derived_name_control || filingId})`,
-          formCode: meta.form_code || "09",
-          taxYear: Number(meta.tax_year || 2026),
+          invoiceNumber,
+          paymentReference: paymentRef,
+          entityName: displayName,
+          formCode: meta.form_code || (formNumber === "4868" ? "4868" : "09"),
+          taxYear,
           extendedDueDate: null,
           statusLabel: "Payment Received — Queued for IRS MeF",
           amountPaidUsd: amountUsd,
-          mode:
-            event.livemode && getStripeCheckoutMode() === "live"
-              ? "production"
-              : "sandbox",
+          mode: isLiveProduction ? "production" : "sandbox",
+          pdfBytes,
+          pdfFilename: `taxhoss-invoice-${invoiceNumber.toLowerCase()}.pdf`,
         });
+
+        emailDelivery = {
+          sent: mailRes.sent,
+          skipped: mailRes.skipped,
+          id: mailRes.id,
+          reason: mailRes.reason,
+        };
       }
 
       return NextResponse.json(
@@ -131,8 +206,11 @@ export async function POST(request: NextRequest) {
           received: true,
           event_id: event.id ?? null,
           type: eventType,
+          form_number: formNumber,
           filing_id: filingId,
+          invoice_number: invoiceNumber,
           next_status: "paid_queued",
+          email_delivery: emailDelivery,
         },
         { status: 200 }
       );
