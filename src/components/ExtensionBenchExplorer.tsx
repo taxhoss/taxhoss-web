@@ -1,42 +1,49 @@
 "use client";
 
 import { useState } from "react";
-import type { BenchmarkCase } from "@/lib/extension-bench";
+import type { Bench20Case } from "@/lib/extension-bench";
 
 interface Props {
-  cases: BenchmarkCase[];
+  cases: Bench20Case[];
 }
 
 export function ExtensionBenchExplorer({ cases }: Props) {
-  const [selectedTier, setSelectedTier] = useState<"ALL" | "A" | "B" | "C" | "D">("ALL");
-  const [expandedId, setExpandedId] = useState<string | null>(cases[0]?.id ?? null);
+  const [selectedGroup, setSelectedGroup] = useState<
+    "all" | "core" | "mef" | "guardrails"
+  >("all");
+  const [expandedId, setExpandedId] = useState<string | null>(
+    cases[0]?.id ?? null
+  );
 
   const filtered =
-    selectedTier === "ALL"
+    selectedGroup === "all"
       ? cases
-      : cases.filter((c) => c.tier === selectedTier);
+      : cases.filter((c) => c.group === selectedGroup);
 
   return (
     <div className="mt-4">
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        {(["ALL", "A", "B", "C", "D"] as const).map((tier) => {
-          const active = selectedTier === tier;
-          const label =
-            tier === "ALL"
-              ? `All Seed Cases (${cases.length})`
-              : `Tier ${tier}`;
+        {(
+          [
+            { key: "all", label: `All 20 Scenarios (${cases.length})` },
+            { key: "core", label: "Core Form 7004 (8)" },
+            { key: "mef", label: "MeF Schema & Name Control (8)" },
+            { key: "guardrails", label: "Guardrails (4)" },
+          ] as const
+        ).map((tab) => {
+          const active = selectedGroup === tab.key;
           return (
             <button
-              key={tier}
+              key={tab.key}
               type="button"
-              onClick={() => setSelectedTier(tier)}
+              onClick={() => setSelectedGroup(tab.key)}
               className={`rounded-[8px] border px-3 py-1.5 text-[12.5px] font-medium transition ${
                 active
                   ? "border-ink bg-ink text-canvas"
                   : "border-line bg-card text-muted hover:border-ink/40 hover:text-ink"
               }`}
             >
-              {label}
+              {tab.label}
             </button>
           );
         })}
@@ -59,13 +66,10 @@ export function ExtensionBenchExplorer({ cases }: Props) {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-[6px] border border-line bg-surface px-2 py-0.5 font-mono text-[11.5px] font-semibold text-ink">
-                      {item.seed_ref ? `${item.seed_ref} · ${item.id}` : item.id}
+                      {item.id}
                     </span>
                     <span className="rounded-[6px] border border-accent/25 bg-accent/10 px-2 py-0.5 text-[11.5px] font-medium text-accent">
-                      Tier {item.tier}
-                    </span>
-                    <span className="text-[12px] text-muted">
-                      {item.failure_mode}
+                      {item.group_name}
                     </span>
                   </div>
                   <h3 className="mt-2 text-[15.5px] font-semibold text-ink">
@@ -90,14 +94,14 @@ export function ExtensionBenchExplorer({ cases }: Props) {
                   </p>
 
                   <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.04em] text-muted">
-                    CPA-Verified Explanation
+                    IRS Rule Rationale
                   </p>
                   <p className="mt-1 text-[14px] leading-[1.6] text-ink/90">
-                    {item.explanation}
+                    {item.rationale}
                   </p>
 
                   <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.04em] text-muted">
-                    Deterministic Ground-Truth Key (JSON)
+                    Expected Ground-Truth Key (JSON)
                   </p>
                   <pre className="mt-1.5 overflow-x-auto rounded-[8px] border border-line bg-card p-3.5 font-mono text-[12px] leading-[1.55] text-ink">
                     {JSON.stringify(item.expected, null, 2)}

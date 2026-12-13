@@ -58,6 +58,26 @@ export default function AiPage() {
                 </p>
               </Link>
             </li>
+            <li>
+              <Link
+                href="/ai-tax-extension-benchmark"
+                className="group block py-5 transition"
+              >
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-[16px] font-medium text-ink group-hover:text-accent">
+                    TaxHoss ExtensionBench-20 &mdash; AI Form 7004 Accuracy Study
+                  </span>
+                  <span className="shrink-0 font-mono text-[12.5px] text-muted group-hover:text-ink">
+                    &rarr;
+                  </span>
+                </div>
+                <p className="mt-1.5 text-[14.5px] leading-[1.6] text-muted">
+                  Audited 20-scenario A/B study comparing ChatGPT, Gemini, Grok,
+                  and Claude cold vs. paired with TaxHoss deterministic Form
+                  7004 validation (CC-BY-4.0 datasets).
+                </p>
+              </Link>
+            </li>
             {guides.map((guide) => (
               <li key={guide.href}>
                 <Link href={guide.href} className="group block py-5 transition">

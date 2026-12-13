@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ReferenceLayout } from "@/components/ReferenceLayout";
 import { NameControlChecker } from "@/components/NameControlChecker";
 import { SITE_CONFIG } from "@/lib/config";
@@ -160,7 +161,15 @@ export default function IrsNameControlPage() {
             word). Keep <code className="font-mono text-[13.5px] text-ink">The</code>{" "}
             only when followed by a single word (for example,{" "}
             <code className="font-mono text-[13.5px] text-ink">The Meadows</code>{" "}
-            &rarr; <code className="font-mono text-[13.5px] text-ink">THEM</code>).
+            &rarr; <code className="font-mono text-[13.5px] text-ink">THEM</code>
+            &mdash;the exact edge case caught by deterministic validation in our{" "}
+            <Link
+              href="/ai-tax-extension-benchmark"
+              className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+            >
+              TaxHoss ExtensionBench-20 AI Form 7004 accuracy study
+            </Link>
+            ).
           </li>
           <li>
             <strong className="font-medium text-ink">

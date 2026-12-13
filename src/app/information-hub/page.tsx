@@ -110,11 +110,11 @@ export default function InformationHubPage() {
                   </span>
                   <div>
                     <span className="block text-[17px] font-medium text-ink group-hover:text-accent">
-                      TaxHoss ExtensionBench-100: AI Tax Extension Benchmark
+                      TaxHoss ExtensionBench-20: AI Tax Extension A/B Study
                     </span>
                     <span className="mt-0.5 block text-[14.5px] text-muted">
-                      100 synthetic scenarios testing Raw AI vs. AI + TaxHoss
-                      Validator across ChatGPT, Claude, Gemini, Muse &amp; Grok
+                      20 audited scenarios testing Raw AI vs. AI + TaxHoss
+                      Validator across ChatGPT, Grok, Gemini &amp; Claude
                     </span>
                   </div>
                 </div>

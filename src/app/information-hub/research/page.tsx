@@ -23,9 +23,9 @@ export const metadata: Metadata = {
 const RESEARCH_STUDIES = [
   {
     title:
-      "TaxHoss ExtensionBench-100: AI Tax Extension Accuracy Benchmark",
+      "TaxHoss ExtensionBench-20: AI Tax Extension A/B Accuracy Study",
     summary:
-      "Reproducible 100-scenario synthetic benchmark measuring how accurately ChatGPT, Claude, Gemini, Muse, and Grok prepare IRS MeF-valid Form 7004, 4868, and 8868 filings cold vs. paired with TaxHoss deterministic validation.",
+      "Audited 20-scenario A/B study testing ChatGPT (GPT-6.2 Astra), Grok 4.7, Gemini 4 Neon, and Claude Sonnet 5.5 cold vs. paired with TaxHoss's deterministic Form 7004 MeF validator.",
     href: "/ai-tax-extension-benchmark",
   },
   {

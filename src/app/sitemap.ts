@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { NAV_SECTIONS, REFERENCE_GUIDES, SITE_CONFIG } from "@/lib/config";
 
-const LAST_UPDATED = new Date("2026-12-11");
+const LAST_UPDATED = new Date("2026-12-13");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;

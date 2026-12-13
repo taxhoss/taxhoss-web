@@ -243,11 +243,11 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
   {
     href: "/ai-tax-extension-benchmark",
     section: "information-hub",
-    shortTitle: "AI Extension Benchmark",
-    title: "TaxHoss ExtensionBench-100 — AI Tax Extension Accuracy Benchmark",
+    shortTitle: "AI Extension A/B Study",
+    title: "TaxHoss ExtensionBench-20 — AI Tax Extension A/B Accuracy Study",
     description:
-      "Reproducible 100-scenario synthetic benchmark evaluating ChatGPT, Claude, Gemini, Muse, and Grok cold vs. paired with TaxHoss Form 7004 deterministic validation.",
-    lastModified: "2026-12-11",
+      "Audited 20-scenario A/B benchmark testing ChatGPT, Grok, Gemini, and Claude cold vs. paired with TaxHoss Form 7004 deterministic MeF validation.",
+    lastModified: "2026-12-13",
   },
   {
     href: "/irs-extension-statistics",

@@ -194,10 +194,30 @@ export default function DevelopersPage() {
 
         <section className="mt-16">
           <h2 className="text-[13px] font-medium text-muted">
-            Architecture &amp; compliance articles
+            Architecture, compliance &amp; AI benchmark research
           </h2>
 
           <ul className="mt-4 divide-y divide-line border-t border-line">
+            <li>
+              <Link
+                href="/ai-tax-extension-benchmark"
+                className="group block py-5 transition"
+              >
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-[16px] font-medium text-ink group-hover:text-accent">
+                    TaxHoss ExtensionBench-20 &mdash; AI Form 7004 Accuracy Study
+                  </span>
+                  <span className="shrink-0 font-mono text-[12.5px] text-muted group-hover:text-ink">
+                    &rarr;
+                  </span>
+                </div>
+                <p className="mt-1.5 text-[14.5px] leading-[1.6] text-muted">
+                  Audited 20-scenario A/B evaluation testing raw frontier LLMs
+                  vs. TaxHoss deterministic pre-flight validation on Form 7004
+                  MeF schema &amp; Name Control rules.
+                </p>
+              </Link>
+            </li>
             {guides.map((guide) => (
               <li key={guide.href}>
                 <Link href={guide.href} className="group block py-5 transition">

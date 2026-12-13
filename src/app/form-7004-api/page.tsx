@@ -271,6 +271,12 @@ export default function Form7004ApiPage() {
           >
             Full MCP &amp; AI agent guide &rarr;
           </Link>
+          <Link
+            href="/ai-tax-extension-benchmark"
+            className="inline-flex h-9 items-center rounded-[9px] border border-line bg-canvas px-3.5 text-[13px] text-muted transition hover:border-ink hover:text-ink"
+          >
+            ExtensionBench-20 AI Form 7004 accuracy study &rarr;
+          </Link>
         </div>
       </section>
 

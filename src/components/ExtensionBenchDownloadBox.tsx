@@ -1,49 +1,54 @@
 "use client";
 
 import { useState } from "react";
-import type { BenchmarkModelResult } from "@/lib/extension-bench";
+import type { Bench20ModelResult } from "@/lib/extension-bench";
 
 interface Props {
-  lastUpdated: string;
-  models: BenchmarkModelResult[];
+  runDate: string;
+  models: Bench20ModelResult[];
 }
 
-export function ExtensionBenchDownloadBox({ lastUpdated, models }: Props) {
+export function ExtensionBenchDownloadBox({ runDate, models }: Props) {
   const [copied, setCopied] = useState(false);
 
-  const attribution = `TaxHoss.com, "TaxHoss ExtensionBench-100: AI Tax Extension Accuracy Benchmark" (CPA-reviewed by James Speroni, CPA, VA #51700), 100 synthetic federal tax extension scenarios evaluated cold vs. TaxHoss deterministic pre-flight validation (updated ${lastUpdated}). https://www.taxhoss.com/ai-tax-extension-benchmark`;
+  const dateShort = runDate.slice(0, 10);
+  const attribution = `TaxHoss.com, "TaxHoss ExtensionBench-20: AI Tax Extension A/B Benchmark" (reviewed by James Speroni, CPA, VA #51700), 20 synthetic federal tax extension scenarios evaluating frontier AI models cold vs. paired with TaxHoss deterministic Form 7004 MeF validation (run ${dateShort}). https://www.taxhoss.com/ai-tax-extension-benchmark`;
 
   function handleDownloadCsv() {
     const headers = [
       "provider",
       "display_name",
       "model_id",
-      "status",
-      "total_cases",
-      "pass1_raw_strict_pct",
-      "pass1_raw_weighted_score",
-      "pass2_validated_strict_pct",
-      "pass2_validated_weighted_score",
-      "run_timestamp",
+      "pass1_raw_pct",
+      "pass2_validated_pct",
+      "lift_pp",
+      "core_p1",
+      "core_p2",
+      "mef_p1",
+      "mef_p2",
+      "guardrails_p1",
+      "guardrails_p2",
     ];
     const rows = models.map((m) => [
       m.provider,
       `"${m.display_name.replace(/"/g, '""')}"`,
       m.model_id,
-      m.status,
-      String(m.total_cases),
-      m.pass1_raw ? String(m.pass1_raw.strict_pass_pct) : "",
-      m.pass1_raw ? String(m.pass1_raw.weighted_score) : "",
-      m.pass2_validated ? String(m.pass2_validated.strict_pass_pct) : "",
-      m.pass2_validated ? String(m.pass2_validated.weighted_score) : "",
-      m.run_timestamp ?? "",
+      String(m.pass1_pct),
+      String(m.pass2_pct),
+      String(m.lift_pp),
+      `${m.by_group.core.pass1}/${m.by_group.core.total}`,
+      `${m.by_group.core.pass2}/${m.by_group.core.total}`,
+      `${m.by_group.mef.pass1}/${m.by_group.mef.total}`,
+      `${m.by_group.mef.pass2}/${m.by_group.mef.total}`,
+      `${m.by_group.guardrails.pass1}/${m.by_group.guardrails.total}`,
+      `${m.by_group.guardrails.pass2}/${m.by_group.guardrails.total}`,
     ]);
     const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "taxhoss-extension-bench-100-leaderboard.csv";
+    link.download = "taxhoss-extension-bench-20-leaderboard.csv";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -65,11 +70,11 @@ export function ExtensionBenchDownloadBox({ lastUpdated, models }: Props) {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h3 className="text-[16px] font-semibold text-ink">
-            Download Dataset &amp; Benchmark Results
+            Download Audited Dataset &amp; A/B Results
           </h3>
           <p className="mt-1 text-[13.5px] text-muted">
-            100% synthetic dataset open for AI researchers, CPAs, and developers
-            under CC BY 4.0 / MIT.
+            100% synthetic, line-by-line audited dataset open under CC BY 4.0 /
+            MIT.
           </p>
         </div>
 
@@ -83,7 +88,7 @@ export function ExtensionBenchDownloadBox({ lastUpdated, models }: Props) {
           </button>
 
           <a
-            href="/data/ai-extension-benchmark.json"
+            href="/data/ai-extension-benchmark-20.json"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-[9px] border border-line bg-surface px-4 py-2 font-mono text-[12.5px] font-medium text-ink transition hover:border-ink/40"
@@ -92,12 +97,12 @@ export function ExtensionBenchDownloadBox({ lastUpdated, models }: Props) {
           </a>
 
           <a
-            href="/data/extension-bench-100-cases.json"
+            href="/data/extension-bench-20-cases.json"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-[9px] border border-line bg-surface px-4 py-2 font-mono text-[12.5px] font-medium text-ink transition hover:border-ink/40"
           >
-            100 Cases JSON &rarr;
+            20 Cases JSON &rarr;
           </a>
         </div>
       </div>

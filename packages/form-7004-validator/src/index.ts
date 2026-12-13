@@ -321,11 +321,18 @@ export function validateForm7004(
   } else {
     const digits = einRaw.replace("-", "");
     const prefix = digits.slice(0, 2);
-    if (INVALID_EIN_PREFIXES.has(prefix) || /^(\d)\1{8}$/.test(digits)) {
+    if (INVALID_EIN_PREFIXES.has(prefix)) {
       errors.push({
         field: "ein",
         code: "INVALID_EIN_PREFIX",
         message: `EIN prefix '${prefix}' is not assigned by the IRS. Verify your 9-digit EIN on Form SS-4 or CP 575.`,
+      });
+    } else if (/^(\d)\1{8}$/.test(digits)) {
+      errors.push({
+        field: "ein",
+        code: "INVALID_EIN_PLACEHOLDER",
+        message:
+          "EIN cannot consist of 9 identical repeated digits (e.g., 11-1111111). Verify your 9-digit EIN on Form SS-4 or CP 575.",
       });
     }
   }

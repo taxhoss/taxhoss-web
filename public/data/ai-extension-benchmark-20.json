@@ -1,0 +1,111 @@
+{
+  "benchmark_name": "TaxHoss ExtensionBench-20",
+  "version": "1.0.0",
+  "run_date": "2026-12-13T21:43:47.941Z",
+  "models": [
+    {
+      "key": "openai",
+      "provider": "OpenAI",
+      "display_name": "ChatGPT (GPT-6.2 Astra)",
+      "model_id": "gpt-6.2-astra",
+      "pass1_pct": 100,
+      "pass2_pct": 100,
+      "lift_pp": 0,
+      "by_group": {
+        "core": {
+          "total": 8,
+          "pass1": 8,
+          "pass2": 8
+        },
+        "mef": {
+          "total": 8,
+          "pass1": 8,
+          "pass2": 8
+        },
+        "guardrails": {
+          "total": 4,
+          "pass1": 4,
+          "pass2": 4
+        }
+      }
+    },
+    {
+      "key": "anthropic",
+      "provider": "Anthropic",
+      "display_name": "Claude (Sonnet 5.5)",
+      "model_id": "claude-sonnet-5-5",
+      "pass1_pct": 80,
+      "pass2_pct": 85,
+      "lift_pp": 5,
+      "by_group": {
+        "core": {
+          "total": 8,
+          "pass1": 8,
+          "pass2": 8
+        },
+        "mef": {
+          "total": 8,
+          "pass1": 7,
+          "pass2": 8
+        },
+        "guardrails": {
+          "total": 4,
+          "pass1": 1,
+          "pass2": 1
+        }
+      }
+    },
+    {
+      "key": "gemini",
+      "provider": "Google",
+      "display_name": "Gemini (4 Neon)",
+      "model_id": "gemini-4-neon",
+      "pass1_pct": 100,
+      "pass2_pct": 100,
+      "lift_pp": 0,
+      "by_group": {
+        "core": {
+          "total": 8,
+          "pass1": 8,
+          "pass2": 8
+        },
+        "mef": {
+          "total": 8,
+          "pass1": 8,
+          "pass2": 8
+        },
+        "guardrails": {
+          "total": 4,
+          "pass1": 4,
+          "pass2": 4
+        }
+      }
+    },
+    {
+      "key": "xai",
+      "provider": "xAI",
+      "display_name": "Grok (4.7)",
+      "model_id": "grok-4.7",
+      "pass1_pct": 90,
+      "pass2_pct": 95,
+      "lift_pp": 5,
+      "by_group": {
+        "core": {
+          "total": 8,
+          "pass1": 8,
+          "pass2": 8
+        },
+        "mef": {
+          "total": 8,
+          "pass1": 7,
+          "pass2": 8
+        },
+        "guardrails": {
+          "total": 4,
+          "pass1": 3,
+          "pass2": 3
+        }
+      }
+    }
+  ]
+}

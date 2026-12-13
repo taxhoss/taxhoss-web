@@ -442,6 +442,12 @@ export default function HomePage() {
               >
                 Read Security &amp; MeF Compliance Architecture &rarr;
               </Link>
+              <Link
+                href="/ai-tax-extension-benchmark"
+                className="font-medium text-accent underline-offset-4 hover:underline"
+              >
+                TaxHoss ExtensionBench-20 AI Form 7004 accuracy study &rarr;
+              </Link>
             </div>
           </section>
         </div>

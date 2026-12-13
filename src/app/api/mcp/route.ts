@@ -23,6 +23,7 @@ import {
   buildSandbox4868Status,
   validateForm4868,
 } from "@/lib/form4868";
+import bench20Results from "../../../../public/data/ai-extension-benchmark-20.json";
 
 const MCP_PROTOCOL_VERSION = "2025-03-26";
 const SERVER_INFO = {
@@ -430,6 +431,13 @@ const MCP_RESOURCES = [
       "Structured remediation table for common Form 4868 IRS MeF rejection codes (R0000-500-01, R0000-902-01, F4868-001).",
     mimeType: "application/json",
   },
+  {
+    uri: "taxhoss://research/extension-bench-20",
+    name: "TaxHoss ExtensionBench-20 (v1.0) AI Accuracy Study",
+    description:
+      "Audited 20-scenario A/B benchmark results comparing raw AI Form 7004 preparation vs. TaxHoss deterministic pre-flight validation across ChatGPT, Gemini, Grok, and Claude.",
+    mimeType: "application/json",
+  },
 ];
 
 const FILING_ID_REGEX = /^[a-zA-Z0-9_-]{8,64}$/;
@@ -740,6 +748,32 @@ async function handleJsonRpc(
                 uri,
                 mimeType: "application/json",
                 text: JSON.stringify(COMMON_7004_REJECT_CODES, null, 2),
+              },
+            ],
+          },
+        };
+      }
+      if (uri === "taxhoss://research/extension-bench-20") {
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            contents: [
+              {
+                uri,
+                mimeType: "application/json",
+                text: JSON.stringify(
+                  {
+                    ...bench20Results,
+                    canonical_url: `${SITE_CONFIG.url}/ai-tax-extension-benchmark`,
+                    cases_url: `${SITE_CONFIG.url}/data/extension-bench-20-cases.json`,
+                    license: "CC-BY-4.0",
+                    scope_note:
+                      "Initial audited evidence on 20 synthetic scenarios (pre-IRS MeF ATS). All 4 tested models scored 8/8 on Core Form 7004 filings cold and 8/8 on MeF Schema & Name Control with TaxHoss deterministic validation; v2.0 study planned after IRS MeF ATS confirmation.",
+                  },
+                  null,
+                  2
+                ),
               },
             ],
           },

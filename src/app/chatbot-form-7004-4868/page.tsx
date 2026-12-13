@@ -371,7 +371,14 @@ export default function ChatbotForm7004AgentGuidePage() {
               validate_7004
             </code>{" "}
             so the user can confirm their CP 575 legal name before opening the
-            hosted review link.
+            hosted review link (see our{" "}
+            <Link
+              href="/ai-tax-extension-benchmark"
+              className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+            >
+              TaxHoss ExtensionBench-20 AI Form 7004 accuracy study
+            </Link>{" "}
+            for empirical Name Control &amp; MeF results across frontier models).
           </li>
           <li>
             <strong className="font-medium text-ink">
