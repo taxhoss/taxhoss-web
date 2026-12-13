@@ -91,8 +91,16 @@ test("validateForm7004 catches invalid EIN prefix, MeF street/city limits, and n
   assert.ok(codes.has("NON_ZERO_BALANCE_DUE"));
 });
 
-test("explainRejectCode returns structured R0000-900-01 remediation", () => {
+test("explainRejectCode returns structured R0000-900-01, R0000-905-01, and F7004-904 remediation", () => {
   const info = explainRejectCode("R0000-900-01");
   assert.ok(info);
   assert.match(info.remediation, /CP 575/);
+
+  const efin = explainRejectCode("R0000-905-01");
+  assert.ok(efin);
+  assert.match(efin.title, /EFIN/);
+
+  const period = explainRejectCode("F7004-904");
+  assert.ok(period);
+  assert.match(period.title, /Tax Period/);
 });

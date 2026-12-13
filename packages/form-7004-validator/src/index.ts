@@ -81,6 +81,14 @@ export const COMMON_7004_REJECT_CODES: Record<string, IrsRejectCodeInfo> = {
     remediation:
       "Check the EIN for typos against Form SS-4 / CP 575 and verify whether the entity changed its name after the EIN was issued (the IRS may still expect the original Name Control).",
   },
+  "R0000-905-01": {
+    code: "R0000-905-01",
+    title: "Electronic Filing Identification Number (EFIN) / ETIN Authorization",
+    cause:
+      "The transmitter or ERO credentials in the MeF header are not authorized for this return type or environment.",
+    remediation:
+      "Confirm the transmission is routed through an Authorized IRS e-file Provider with an active Production ETIN for Form 7004.",
+  },
   "R0000-932-02": {
     code: "R0000-932-02",
     title: "Duplicate Form 7004 Filing",
@@ -96,6 +104,14 @@ export const COMMON_7004_REJECT_CODES: Record<string, IrsRejectCodeInfo> = {
       "The Form 7004 return code is missing or invalid for the selected tax period / entity type.",
     remediation:
       "Use '09' for Form 1065 (Partnership / Multi-Member LLC), '25' for Form 1120-S (S-Corp), or '12' for Form 1120 (C-Corp). Default Single-Member LLCs must file Form 4868 instead.",
+  },
+  "F7004-904": {
+    code: "F7004-904",
+    title: "Tax Period Ending Date Mismatch or Invalid Fiscal Period",
+    cause:
+      "The tax year start/end dates on Form 7004 do not align with the entity's IRS filing period or fall outside the open MeF processing window.",
+    remediation:
+      "Confirm calendar vs. fiscal year dates against the prior-year filed return or CP 575 notice and ensure the extension is filed on or before the original return due date.",
   },
 };
 
