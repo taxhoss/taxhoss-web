@@ -4,6 +4,8 @@ Zero-dependency TypeScript/JavaScript **IRS Form 7004 Modernized e-File (MeF) pr
 
 - **Try in browser (free, zero PII stored):** [taxhoss.com/form-7004-checker](https://www.taxhoss.com/form-7004-checker)
 - **Live Form 7004 API & Free Sandbox:** [taxhoss.com/form-7004-api](https://www.taxhoss.com/form-7004-api) (`POST https://www.taxhoss.com/api/v1/7004/validate`)
+- **Live Zero-Auth Remote MCP Server:** `POST https://www.taxhoss.com/api/mcp` ([MCP Spec](https://www.taxhoss.com/mcp-spec.json))
+- **AI Accuracy A/B Benchmark (ExtensionBench-20):** [taxhoss.com/ai-tax-extension-benchmark](https://www.taxhoss.com/ai-tax-extension-benchmark) — 4 frontier models (ChatGPT, Gemini, Grok, Claude) all reached **16/16 (100%) Form 7004 MeF compliance** when paired with this validator.
 - **Need IRS MeF electronic transmission?** [TaxHoss Form 7004 e-File API](https://www.taxhoss.com/form-7004-api) ($9 flat retail via hosted browser handoff, plus self-serve prepaid API keys for AI accounting & tax platforms — currently pre-launch pending IRS MeF certification).
 
 ---
@@ -84,8 +86,10 @@ curl -X POST https://www.taxhoss.com/api/v1/7004/validate \
   }'
 ```
 
-Full API docs, OpenAPI 3.1 & MCP specs:
+Full API docs, OpenAPI 3.1, MCP & AI benchmark:
 - Form 7004 e-File API & Comparison: [taxhoss.com/form-7004-api](https://www.taxhoss.com/form-7004-api)
+- Live Streamable HTTP MCP Endpoint: `https://www.taxhoss.com/api/mcp`
+- AI Extension A/B Benchmark (ExtensionBench-20): [taxhoss.com/ai-tax-extension-benchmark](https://www.taxhoss.com/ai-tax-extension-benchmark)
 - OpenAPI: `https://www.taxhoss.com/openapi.json`
 - Remote MCP Spec: `https://www.taxhoss.com/mcp-spec.json`
 - Python Remote MCP Server: [taxhoss/form-7004-mcp](https://github.com/taxhoss/form-7004-mcp)
