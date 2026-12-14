@@ -21,21 +21,21 @@ export const metadata: Metadata = {
 
 const RESEARCH_STUDIES = [
   {
-    title: "AI Tax Extension Benchmark",
+    title: "AI Tax Extension Benchmark (Form 7004)",
     summary:
-      "How ChatGPT, Claude, Gemini, and Grok perform on IRS Form 7004—raw vs. validated.",
+      "How ChatGPT, Claude, Gemini, and Grok perform on IRS Form 7004—raw vs. with the TaxHoss Validator.",
     href: "/ai-tax-extension-benchmark",
   },
   {
-    title: "IRS Tax Extension Statistics (2026–2027)",
+    title: "IRS Tax Extension Statistics & 2026–2027 Forecast",
     summary:
-      "Official IRS Form 7004 & 4868 filing volumes, e-file rates, and forecasts.",
+      "Official IRS Pub. 6186 Form 7004 & Form 4868 filing volumes, e-file rates, and U.S. business forecasts.",
     href: "/irs-extension-statistics",
   },
   {
-    title: "2027 Extension E-File Cost Comparison",
+    title: "2027 Form 7004 & Form 4868 E-File Cost Comparison",
     summary:
-      "Side-by-side pricing across standalone transmitters, tax software, and CPAs.",
+      "Side-by-side pricing across TaxHoss ($9 / $5), standalone e-file transmitters, tax software, and CPAs.",
     href: "/form-7004-cost-comparison",
   },
 ];
