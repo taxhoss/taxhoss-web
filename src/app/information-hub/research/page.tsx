@@ -2,44 +2,40 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ReviewerBanner } from "@/components/ReviewerBanner";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Original IRS Tax Extension Research & Data",
+  title: "Research",
   description:
-    "Original CPA-reviewed IRS tax extension research: 2026–2027 Form 7004 & Form 4868 filing forecasts, IRS Pub. 6186 statistics, and 2027 e-file cost benchmarks.",
+    "Original IRS tax extension research: AI benchmark results, 2026–2027 IRS filing forecasts, and 2027 e-file cost comparisons.",
   alternates: {
     canonical: "/information-hub/research",
   },
   openGraph: {
-    title: "Original IRS Tax Extension Research & Data | TaxHoss",
+    title: "Research | TaxHoss",
     description:
-      "Primary-source IRS Form 7004 & Form 4868 filing forecasts, downloadable datasets, and 2027 standalone extension e-file cost comparisons.",
+      "Original IRS tax extension research: AI benchmark results, 2026–2027 IRS filing forecasts, and 2027 e-file cost comparisons.",
     url: `${SITE_CONFIG.url}/information-hub/research`,
   },
 };
 
 const RESEARCH_STUDIES = [
   {
-    title:
-      "AI Tax Extension Preparation & Deterministic MeF Validation (Preliminary Research v1.0)",
+    title: "AI Tax Extension Benchmark",
     summary:
-      "Initial 20-scenario audited pilot (ExtensionBench-20) evaluating ChatGPT, Gemini, Grok, and Claude cold vs. paired with TaxHoss's deterministic Form 7004 validator as we ramp up larger-scale post-ATS v2.0 testing.",
+      "How ChatGPT, Claude, Gemini, and Grok perform on IRS Form 7004—raw vs. validated.",
     href: "/ai-tax-extension-benchmark",
   },
   {
-    title:
-      "How Many People File IRS Tax Extensions? (2026–2027 Forecast & Statistics)",
+    title: "IRS Tax Extension Statistics (2026–2027)",
     summary:
-      "Official IRS Form 7004 and Form 4868 filing statistics, e-file adoption rates, and 2026–2027 volume forecasts using IRS Pub. 6186, Pub. 6187-A, and U.S. Census business formation data.",
+      "Official IRS Form 7004 & 4868 filing volumes, e-file rates, and forecasts.",
     href: "/irs-extension-statistics",
   },
   {
-    title:
-      "Cheapest Way to E-File Form 7004 & Form 4868 (2027 Cost Comparison)",
+    title: "2027 Extension E-File Cost Comparison",
     summary:
-      "Side-by-side 2027 pricing comparison of Form 7004 and Form 4868 e-file providers—comparing flat-fee transmitters, tax software suites, and CPA fees with no subscriptions.",
+      "Side-by-side pricing across standalone transmitters, tax software, and CPAs.",
     href: "/form-7004-cost-comparison",
   },
 ];
@@ -109,9 +105,8 @@ export default function ResearchHubPage() {
       <main className="mx-auto w-full max-w-[760px] flex-1 px-6 py-14 sm:py-20">
         <header className="mb-10 text-center sm:mb-12">
           <h1 className="font-serif text-balance text-[clamp(34px,4.8vw,50px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
-            Original Research &amp; IRS Filing Data
+            Research
           </h1>
-          <ReviewerBanner />
         </header>
 
         {/* Published Original Research */}
