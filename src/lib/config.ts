@@ -20,6 +20,8 @@ export const SITE_CONFIG = {
   githubRepo: "https://github.com/taxhoss/form-7004-mcp",
   validatorRepo: "https://github.com/taxhoss/form-7004-validator",
   npmValidatorUrl: "https://www.npmjs.com/package/@taxhoss/form-7004-validator",
+  glamaConnectorUrl:
+    "https://glama.ai/mcp/connectors/com.taxhoss/taxhoss-tax-extensions",
   indexNowKey: "d480acc613a04e438dd40b4512756e75",
   reviewer: {
     name: "James Speroni",

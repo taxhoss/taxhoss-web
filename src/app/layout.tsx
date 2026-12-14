@@ -102,6 +102,7 @@ export default async function RootLayout({
           SITE_CONFIG.validatorRepo,
           SITE_CONFIG.githubRepo,
           SITE_CONFIG.npmValidatorUrl,
+          SITE_CONFIG.glamaConnectorUrl,
         ],
       },
       {

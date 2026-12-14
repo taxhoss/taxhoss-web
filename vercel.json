@@ -6,6 +6,9 @@
     },
     "src/app/api/schedules/purge-drafts/route.ts": {
       "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    },
+    "src/app/api/schedules/mcp-health/route.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
     }
   },
   "schedules": {
@@ -16,6 +19,10 @@
     "purge-expired-drafts": {
       "schedule": "0 * * * *",
       "function": "api/schedules/purge-drafts"
+    },
+    "mcp-health": {
+      "schedule": "0 13 * * *",
+      "function": "api/schedules/mcp-health"
     }
   }
 }

@@ -1,0 +1,216 @@
+{
+  "canonicalMcpEndpoint": "https://www.taxhoss.com/api/mcp",
+  "siteUrl": "https://www.taxhoss.com",
+  "entityDescription": "TaxHoss.com — CPA-founded IRS Form 7004 & Form 4868 pre-flight validator and MeF transmission hub for AI agents (https://www.taxhoss.com/api/mcp). Preliminary evaluation published in ExtensionBench-20 (v1.0) across ChatGPT, Gemini, Grok, and Claude.",
+  "directories": [
+    {
+      "id": "glama",
+      "name": "Glama.ai",
+      "tier": "Tier A — Core MCP Registry",
+      "status": "active",
+      "url": "https://glama.ai/mcp/connectors/com.taxhoss/taxhoss-tax-extensions",
+      "submitUrl": "https://glama.ai/mcp/connectors/com.taxhoss/taxhoss-tax-extensions",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Bi-weekly + on MCP / MeF status change",
+      "notes": "Live connector registered under com.taxhoss/taxhoss-tax-extensions. Review Glama admin page bi-weekly for connector health, tool-schema sync, quality score, and Go-Live status copy."
+    },
+    {
+      "id": "github-mcp",
+      "name": "GitHub — taxhoss/form-7004-mcp",
+      "tier": "Tier A — Code & MCP Hub",
+      "status": "active",
+      "url": "https://github.com/taxhoss/form-7004-mcp",
+      "submitUrl": "https://github.com/taxhoss/form-7004-mcp",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly + on release",
+      "notes": "Canonical MCP repository; keep README synced with live /api/mcp endpoint and MeF certification status."
+    },
+    {
+      "id": "github-validator",
+      "name": "GitHub — taxhoss/form-7004-validator",
+      "tier": "Tier A — Code & Validator Hub",
+      "status": "active",
+      "url": "https://github.com/taxhoss/form-7004-validator",
+      "submitUrl": "https://github.com/taxhoss/form-7004-validator",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly + on release",
+      "notes": "Open-source MIT TypeScript validator; keep README linked to /ai-tax-extension-benchmark and /api/mcp."
+    },
+    {
+      "id": "official-mcp-registry",
+      "name": "Official MCP Registry",
+      "tier": "Tier A — Core MCP Registry",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://registry.modelcontextprotocol.io",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly + on MCP / MeF status change",
+      "notes": "Publish com.taxhoss/taxhoss-tax-extensions via official MCP Registry CLI/server.json; flip status to active + add live URL once published."
+    },
+    {
+      "id": "mcpmarket",
+      "name": "MCP Market",
+      "tier": "Tier A — AI-Search Grounding Directory",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://mcpmarket.com",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly + on MeF Go-Live",
+      "notes": "Verified AI-search grounding source for tax MCP queries. Flip to active once listing URL is live."
+    },
+    {
+      "id": "cursor-directory",
+      "name": "Cursor Directory",
+      "tier": "Tier A — AI-Search Grounding Directory",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://cursor.directory",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly + on MeF Go-Live",
+      "notes": "Verified AI-search grounding source for MCP servers. Flip to active once listing URL is live."
+    },
+    {
+      "id": "agentarea",
+      "name": "AgentArea",
+      "tier": "Tier A — AI-Search Grounding Directory",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://agentarea.ai",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly + on MeF Go-Live",
+      "notes": "Verified AI-search grounding source for hosted MCP servers. Flip to active once listing URL is live."
+    },
+    {
+      "id": "smithery",
+      "name": "Smithery.ai",
+      "tier": "Tier A — Core MCP Registry",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://smithery.ai",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Bi-weekly + on MCP / MeF status change",
+      "notes": "Major remote MCP registry with hosted inspection; flip to active once registered."
+    },
+    {
+      "id": "pulsemcp",
+      "name": "PulseMCP",
+      "tier": "Tier A — Core MCP Registry",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://www.pulsemcp.com/submit",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly + on MeF Go-Live",
+      "notes": "High-authority MCP directory & newsletter; flip to active once listed."
+    },
+    {
+      "id": "mcp-so",
+      "name": "MCP.so",
+      "tier": "Tier A — Core MCP Registry",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://mcp.so",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly + on MeF Go-Live",
+      "notes": "Broad MCP search directory; flip to active once listed."
+    },
+    {
+      "id": "mcpservers-org",
+      "name": "MCPServers.org",
+      "tier": "Tier A — Core MCP Registry",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://mcpservers.org",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly + on MeF Go-Live",
+      "notes": "High-ranking Google/Bing MCP directory; flip to active once listed."
+    },
+    {
+      "id": "awesome-mcp-servers",
+      "name": "punkpeye/awesome-mcp-servers",
+      "tier": "Tier A — GitHub Curated List",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://github.com/punkpeye/awesome-mcp-servers",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "On MeF Go-Live",
+      "notes": "Submit community PR under Finance / Tax category."
+    },
+    {
+      "id": "modelcontextprotocol-servers",
+      "name": "modelcontextprotocol/servers",
+      "tier": "Tier A — GitHub Curated List",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://github.com/modelcontextprotocol/servers",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "On MeF Go-Live",
+      "notes": "Submit community server PR once verified."
+    },
+    {
+      "id": "npm-validator",
+      "name": "npm — @taxhoss/form-7004-validator",
+      "tier": "Tier A — Package Registry",
+      "status": "planned",
+      "url": "https://www.npmjs.com/package/@taxhoss/form-7004-validator",
+      "submitUrl": "https://www.npmjs.com",
+      "expectText": "form-7004-validator",
+      "adminReviewCadence": "On release",
+      "notes": "Publish from packages/form-7004-validator, then flip status to active."
+    },
+    {
+      "id": "skills-sh",
+      "name": "Agent Skills (skills.sh / taxhoss/agent-skills)",
+      "tier": "Tier B — Coding Agent Skills",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://skills.sh",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly",
+      "notes": "Publish SKILL.md pointing coding agents to https://www.taxhoss.com/api/mcp."
+    },
+    {
+      "id": "postman",
+      "name": "Postman Public API Network",
+      "tier": "Tier B — OpenAPI Directory",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://www.postman.com/explore",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly",
+      "notes": "Import https://www.taxhoss.com/openapi.json into a public Postman workspace."
+    },
+    {
+      "id": "apis-guru",
+      "name": "APIs.guru OpenAPI Directory",
+      "tier": "Tier B — OpenAPI Directory",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://github.com/APIs-guru/openapi-directory",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "On API version bump",
+      "notes": "Submit PR adding https://www.taxhoss.com/openapi.json."
+    },
+    {
+      "id": "claude-connectors",
+      "name": "Anthropic Claude Connectors Directory",
+      "tier": "Phase 3 — Native Platform Connector (Post-MeF)",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://claude.ai",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly post-MeF",
+      "notes": "Submit once IRS MeF Production certification is live."
+    },
+    {
+      "id": "chatgpt-connectors",
+      "name": "OpenAI ChatGPT Apps / Connectors",
+      "tier": "Phase 3 — Native Platform Connector (Post-MeF)",
+      "status": "planned",
+      "url": null,
+      "submitUrl": "https://chatgpt.com",
+      "expectText": "taxhoss",
+      "adminReviewCadence": "Monthly post-MeF",
+      "notes": "Submit once IRS MeF Production certification is live."
+    }
+  ]
+}
