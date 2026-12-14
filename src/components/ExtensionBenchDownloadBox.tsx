@@ -12,7 +12,7 @@ export function ExtensionBenchDownloadBox({ runDate, models }: Props) {
   const [copied, setCopied] = useState(false);
 
   const dateShort = runDate.slice(0, 10);
-  const attribution = `TaxHoss.com, "TaxHoss ExtensionBench-20: AI Tax Extension A/B Benchmark" (reviewed by James Speroni, CPA, VA #51700), 20 synthetic federal tax extension scenarios evaluating frontier AI models cold vs. paired with TaxHoss deterministic Form 7004 MeF validation (run ${dateShort}). https://www.taxhoss.com/ai-tax-extension-benchmark`;
+  const attribution = `TaxHoss.com, "AI Tax Extension Preparation & Deterministic MeF Validation: Preliminary Research v1.0 (ExtensionBench-20)" (reviewed by James Speroni, CPA, VA #51700), 20 synthetic federal tax extension pilot scenarios evaluating frontier AI models cold vs. paired with TaxHoss deterministic Form 7004 MeF validation (run ${dateShort}). https://www.taxhoss.com/ai-tax-extension-benchmark`;
 
   function handleDownloadCsv() {
     const headers = [
@@ -70,11 +70,11 @@ export function ExtensionBenchDownloadBox({ runDate, models }: Props) {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h3 className="text-[16px] font-semibold text-ink">
-            Download Audited Dataset &amp; A/B Results
+            Download Preliminary v1.0 Dataset &amp; Pilot Results
           </h3>
           <p className="mt-1 text-[13.5px] text-muted">
-            100% synthetic, line-by-line audited dataset open under CC BY 4.0 /
-            MIT.
+            100% synthetic, line-by-line audited 20-case pilot dataset open under
+            CC BY 4.0 / MIT.
           </p>
         </div>
 

@@ -243,10 +243,11 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
   {
     href: "/ai-tax-extension-benchmark",
     section: "information-hub",
-    shortTitle: "AI Extension A/B Study",
-    title: "TaxHoss ExtensionBench-20 — AI Tax Extension A/B Accuracy Study",
+    shortTitle: "AI Extension Pilot v1.0",
+    title:
+      "AI Tax Extension Preparation & Deterministic MeF Validation (Preliminary Research v1.0)",
     description:
-      "Audited 20-scenario A/B benchmark testing ChatGPT, Grok, Gemini, and Claude cold vs. paired with TaxHoss Form 7004 deterministic MeF validation.",
+      "Preliminary v1.0 pilot (n = 20 audited synthetic scenarios) evaluating ChatGPT, Gemini, Grok, and Claude cold vs. paired with TaxHoss deterministic Form 7004 validation ahead of larger-scale v2.0 testing.",
     lastModified: "2026-12-13",
   },
   {
