@@ -28,6 +28,10 @@ function resolveWithExtensions(basePath) {
 
 module.registerHooks({
   resolve(specifier, context, nextResolve) {
+    if (specifier === "next/server") {
+      return nextResolve("next/server.js", context);
+    }
+
     if (specifier.startsWith("@/")) {
       const target = path.join(SRC_DIR, specifier.slice(2));
       const resolvedUrl = resolveWithExtensions(target);
@@ -52,6 +56,20 @@ module.registerHooks({
   },
 
   load(url, context, nextLoad) {
+    if (
+      url.startsWith("file:") &&
+      url.endsWith(".json") &&
+      !url.includes("/node_modules/")
+    ) {
+      const filePath = fileURLToPath(url);
+      const rawJson = fs.readFileSync(filePath, "utf8");
+      return {
+        format: "module",
+        source: `export default ${rawJson};`,
+        shortCircuit: true,
+      };
+    }
+
     if (url.startsWith("file:") && (url.endsWith(".ts") || url.endsWith(".tsx"))) {
       const filePath = fileURLToPath(url);
       const source = fs.readFileSync(filePath, "utf8");
