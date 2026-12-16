@@ -80,14 +80,14 @@ export function ScrollRevealProducts() {
           <table className="w-full table-fixed border-collapse text-left text-[15px]">
             <thead>
               <tr className="border-b border-line bg-surface/80 text-[12px] font-medium text-muted">
-                <th className="w-1/3 px-6 py-3.5 text-left">IRS Form</th>
+                <th className="w-1/3 px-6 py-3.5 text-center">IRS Form</th>
                 <th className="w-1/3 px-6 py-3.5 text-center">Flat Price</th>
                 <th className="w-1/3 px-6 py-3.5 text-center">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               <tr className="transition hover:bg-surface/45">
-                <td className="whitespace-nowrap px-6 py-4 font-semibold text-ink">
+                <td className="whitespace-nowrap px-6 py-4 text-center font-semibold text-ink">
                   IRS Form 7004
                 </td>
                 <td className="whitespace-nowrap px-6 py-4 text-center font-serif text-[28px] font-semibold leading-none text-accent">
@@ -107,7 +107,7 @@ export function ScrollRevealProducts() {
               </tr>
 
               <tr className="transition hover:bg-surface/45">
-                <td className="whitespace-nowrap px-6 py-4 font-semibold text-ink">
+                <td className="whitespace-nowrap px-6 py-4 text-center font-semibold text-ink">
                   IRS Form 4868
                 </td>
                 <td className="whitespace-nowrap px-6 py-4 text-center font-serif text-[28px] font-semibold leading-none text-accent">
