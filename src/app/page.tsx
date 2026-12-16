@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { HeroTransmissionBox } from "@/components/HeroTransmissionBox";
 import { HeroRotatingHeadline } from "@/components/HeroRotatingHeadline";
 import { TransmissionFlowDiagram } from "@/components/TransmissionFlowDiagram";
+import { HomeFilingMachine } from "@/components/HomeFilingMachine";
 import { ReviewerBanner } from "@/components/ReviewerBanner";
 import {
   COMPARISON_ROWS,
@@ -99,11 +100,11 @@ export default function HomePage() {
             </figure>
 
             <div
-              className="th-arrive-up mt-6 flex flex-wrap items-center justify-center gap-3.5"
+              className="th-arrive-up mt-7 flex flex-wrap items-center justify-center gap-3.5"
               style={{ animationDelay: "560ms" }}
             >
-              <Link
-                href="/7004"
+              <a
+                href="#file-now"
                 className="group inline-flex items-center gap-2.5 rounded-[12px] bg-ink px-8 py-3.5 text-[16px] font-semibold text-card shadow-[0_2px_8px_rgba(20,20,19,0.16)] transition hover:bg-ink/90"
               >
                 <span>File Now</span>
@@ -117,9 +118,9 @@ export default function HomePage() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" />
+                  <path d="M8 3V13M4.5 9.5L8 13L11.5 9.5" />
                 </svg>
-              </Link>
+              </a>
 
               <a
                 href="#products"
@@ -128,70 +129,11 @@ export default function HomePage() {
                 <span>Products</span>
               </a>
             </div>
-
-            {/* Easy-to-Read Product & Pricing Table */}
-            <div
-              className="th-arrive-up mt-8 w-full overflow-x-auto rounded-[14px] border border-line bg-card shadow-[0_2px_8px_rgba(20,20,19,0.04)]"
-              style={{ animationDelay: "640ms" }}
-            >
-              <table className="w-full min-w-[560px] border-collapse text-left text-[14px]">
-                <thead>
-                  <tr className="border-b border-line bg-surface/80 text-[12px] font-medium text-muted">
-                    <th className="px-5 py-3">IRS Form</th>
-                    <th className="px-5 py-3">Who It&apos;s For</th>
-                    <th className="px-5 py-3 text-right">Flat Price</th>
-                    <th className="px-5 py-3 text-right">Start</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-line">
-                  <tr className="transition hover:bg-surface/50">
-                    <td className="whitespace-nowrap px-5 py-3.5 font-semibold text-ink">
-                      IRS Form 7004
-                    </td>
-                    <td className="px-5 py-3.5 text-muted">
-                      S-Corps, C-Corps, Partnerships &amp; Multi-Member LLCs
-                    </td>
-                    <td className="whitespace-nowrap px-5 py-3.5 text-right font-serif text-[22px] font-semibold text-accent">
-                      {SITE_CONFIG.priceDisplay}
-                    </td>
-                    <td className="whitespace-nowrap px-5 py-3.5 text-right">
-                      <Link
-                        href="/7004"
-                        className="inline-flex items-center gap-1 rounded-[8px] border border-accent/30 bg-accent/[0.06] px-3 py-1.5 text-[13px] font-medium text-accent transition hover:bg-accent hover:text-card"
-                      >
-                        Preview &rarr;
-                      </Link>
-                    </td>
-                  </tr>
-                  <tr className="transition hover:bg-surface/50">
-                    <td className="whitespace-nowrap px-5 py-3.5 font-semibold text-ink">
-                      IRS Form 4868
-                    </td>
-                    <td className="px-5 py-3.5 text-muted">
-                      Individuals, Sole Proprietors &amp; Single-Member LLCs
-                    </td>
-                    <td className="whitespace-nowrap px-5 py-3.5 text-right font-serif text-[22px] font-semibold text-accent">
-                      $5
-                    </td>
-                    <td className="whitespace-nowrap px-5 py-3.5 text-right">
-                      <Link
-                        href="/4868"
-                        className="inline-flex items-center gap-1 rounded-[8px] border border-line bg-surface px-3 py-1.5 text-[13px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
-                      >
-                        Preview &rarr;
-                      </Link>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <p className="mt-3 text-center text-[12px] text-muted">
-              No account required &middot; No subscriptions &middot; Pre-launch
-              preview pending IRS MeF ATS certification ($0 charged today)
-            </p>
           </div>
         </section>
+
+        {/* Embedded Form 7004 / Form 4868 Upload & Validation Machine */}
+        <HomeFilingMachine />
 
         {/* Below-the-Fold Strategy Sections (Items 2, 3, 4) */}
         <div className="mx-auto max-w-[920px] space-y-24 border-t border-line px-6 pt-16 sm:pt-20">
