@@ -26,21 +26,29 @@ export default function Form7004IngestPage() {
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-[780px] flex-1 px-6 pt-12 sm:pt-16">
-        <header className="border-b border-line pb-7">
-          <p className="font-mono text-[12px] text-accent">
-            AI Prepares &middot; TaxHoss Transmits &middot; Form 7004 ({SITE_CONFIG.priceDisplay} Flat at Launch)
-          </p>
-          <h1 className="mt-2.5 text-[clamp(30px,4.5vw,42px)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink">
-            Upload Form 7004 PDF or JSON
+        <header className="border-b border-line pb-7 text-center">
+          <div className="inline-flex rounded-full border border-line bg-surface p-1 text-[13px] font-medium">
+            <span className="rounded-full bg-accent px-4 py-1.5 text-card shadow-2xs">
+              Form 7004 ({SITE_CONFIG.priceDisplay})
+            </span>
+            <Link
+              href="/4868"
+              className="rounded-full px-4 py-1.5 text-muted transition hover:text-ink"
+            >
+              Form 4868 ($5)
+            </Link>
+          </div>
+
+          <h1 className="mt-5 font-serif text-[clamp(32px,4.5vw,44px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
+            IRS Form 7004 &mdash; {SITE_CONFIG.priceDisplay} Flat
           </h1>
-          <p className="mt-3 text-[15.5px] leading-[1.6] text-muted">
-            Transfer a completed IRS Form 7004 (Form 1065, 1120-S, or 1120) from
-            ChatGPT, Claude, Gemini, or Adobe without re-typing your return.
-            Fields parse locally in your browser first, then open an encrypted
-            30-minute review &amp; IRC &sect;7216 authorization link.
+          <p className="mx-auto mt-2.5 max-w-[600px] text-[15px] leading-[1.6] text-muted">
+            S-Corps, C-Corps, Partnerships &amp; Multi-Member LLCs. Upload a
+            completed PDF or JSON from ChatGPT, Claude, or Gemini without
+            re-typing, or self-prep in under 5 minutes.
           </p>
 
-          <div className="mt-4 rounded-[10px] border border-line bg-surface px-4 py-3 text-[12.5px] leading-[1.55] text-muted">
+          <div className="mt-5 rounded-[10px] border border-line bg-surface px-4 py-3 text-left text-[12.5px] leading-[1.55] text-muted">
             <strong className="font-medium text-ink">
               Pre-Launch Sandbox Mode (IRS Pub. 3112):
             </strong>{" "}

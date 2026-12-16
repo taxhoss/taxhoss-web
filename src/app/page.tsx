@@ -213,57 +213,96 @@ export default function HomePage() {
               </p>
             </div>
 
+            {/* 4-Item Trust Strip */}
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-y border-line py-3.5 text-[13px] font-medium text-ink/80">
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="text-accent">✓</span>
+                Built by a CPA
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="text-accent">✓</span>
+                Encrypted TLS
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="text-accent">✓</span>
+                IRC §7216 Consent
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="text-accent">✓</span>
+                Zero Upsells
+              </span>
+            </div>
+
             {/* Pricing Cards */}
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[14px] border border-accent/30 bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] ring-1 ring-accent/10">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-[18px] font-semibold text-ink">
-                    IRS Form 7004
-                  </h3>
-                  <span className="font-serif text-[28px] font-medium text-accent">
-                    {SITE_CONFIG.priceDisplay}{" "}
-                    <span className="font-sans text-[13px] font-normal text-muted">
-                      flat
+              <div className="flex flex-col justify-between rounded-[14px] border border-accent/35 bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] ring-1 ring-accent/10">
+                <div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="text-[18px] font-semibold text-ink">
+                      IRS Form 7004
+                    </h3>
+                    <span className="font-serif text-[28px] font-medium text-accent">
+                      {SITE_CONFIG.priceDisplay}{" "}
+                      <span className="font-sans text-[13px] font-normal text-muted">
+                        flat
+                      </span>
                     </span>
-                  </span>
+                  </div>
+                  <p className="mt-1 text-[13px] font-medium text-accent">
+                    S-Corps, C-Corps, Partnerships &amp; Multi-Member LLCs
+                  </p>
+                  <p className="mt-3 text-[14.5px] leading-[1.6] text-muted">
+                    6-month automatic federal business tax extensions (Form
+                    1065 Code 09, Form 1120-S Code 25, Form 1120 Code 12).
+                    Upload a completed PDF/JSON or self-prep online.
+                  </p>
                 </div>
-                <p className="mt-1 text-[13px] font-medium text-accent">
-                  Priority Launch &middot; Free live validation today
-                </p>
-                <p className="mt-3 text-[14.5px] leading-[1.6] text-muted">
-                  6-month automatic federal business tax extensions for
-                  Partnerships &amp; Multi-Member LLCs (Form 1065, Code 09),
-                  S-Corporations (Form 1120-S, Code 25), and C-Corporations
-                  (Form 1120, Code 12).
-                </p>
+                <div className="mt-5">
+                  <Link
+                    href="/7004"
+                    className="inline-flex items-center gap-1.5 rounded-[9px] bg-accent px-4 py-2 text-[13.5px] font-medium text-card transition hover:bg-accent/90"
+                  >
+                    Validate &amp; Preview &rarr;
+                  </Link>
+                </div>
               </div>
 
-              <div className="rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)]">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-[18px] font-semibold text-ink">
-                    IRS Form 4868
-                  </h3>
-                  <span className="font-serif text-[28px] font-medium text-ink">
-                    $5{" "}
-                    <span className="font-sans text-[13px] font-normal text-muted">
-                      flat
+              <div className="flex flex-col justify-between rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)]">
+                <div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="text-[18px] font-semibold text-ink">
+                      IRS Form 4868
+                    </h3>
+                    <span className="font-serif text-[28px] font-medium text-ink">
+                      $5{" "}
+                      <span className="font-sans text-[13px] font-normal text-muted">
+                        flat
+                      </span>
                     </span>
-                  </span>
+                  </div>
+                  <p className="mt-1 text-[13px] font-medium text-muted">
+                    Individuals, Sole Proprietors &amp; Single-Member LLCs
+                  </p>
+                  <p className="mt-3 text-[14.5px] leading-[1.6] text-muted">
+                    6-month automatic federal individual extensions for Form
+                    1040, Schedule C sole proprietors, and default domestic
+                    Single-Member LLCs (planned next, no subscription).
+                  </p>
                 </div>
-                <p className="mt-1 text-[13px] font-medium text-muted">
-                  Planned Next &middot; No subscription
-                </p>
-                <p className="mt-3 text-[14.5px] leading-[1.6] text-muted">
-                  6-month automatic federal individual extensions for Form 1040,
-                  Schedule C sole proprietors, and default domestic
-                  Single-Member LLCs.{" "}
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/4868"
+                    className="inline-flex items-center gap-1.5 rounded-[9px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-surface/80"
+                  >
+                    Validate &amp; Preview &rarr;
+                  </Link>
                   <Link
                     href="/form-4868"
-                    className="font-medium text-accent underline-offset-4 hover:underline"
+                    className="text-[13px] font-medium text-accent underline-offset-4 hover:underline"
                   >
-                    Read Form 4868 guide &rarr;
+                    Form 4868 guide &rarr;
                   </Link>
-                </p>
+                </div>
               </div>
             </div>
 
@@ -429,13 +468,37 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px]">
-              <Link
-                href="/about"
-                className="font-medium text-accent underline-offset-4 hover:underline"
-              >
-                Meet James Speroni, CPA (VA #51700) &rarr;
-              </Link>
+            {/* Founder & CPA Profile Card (Bottom of Landing Page) */}
+            <Link
+              href="/about"
+              className="group mt-10 flex flex-col items-center justify-between gap-4 rounded-[14px] border border-line bg-card p-5 shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition hover:border-ink/25 hover:bg-surface/60 sm:flex-row sm:px-6"
+            >
+              <div className="flex items-center gap-4">
+                <Image
+                  src="/images/james-speroni.jpg"
+                  alt={SITE_CONFIG.reviewer.displayTitle}
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 shrink-0 rounded-full object-cover object-top ring-1 ring-line"
+                />
+                <div className="text-left">
+                  <p className="text-[16px] font-semibold text-ink group-hover:text-accent">
+                    {SITE_CONFIG.reviewer.displayTitle}
+                  </p>
+                  <p className="mt-0.5 text-[13.5px] text-muted">
+                    Founder &amp; Technical Reviewer &middot;{" "}
+                    <span className="font-medium text-ink/80">
+                      {SITE_CONFIG.reviewer.displayCredential}
+                    </span>
+                  </p>
+                </div>
+              </div>
+              <span className="shrink-0 text-[13.5px] font-medium text-accent group-hover:underline">
+                View CPA Profile &rarr;
+              </span>
+            </Link>
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px]">
               <Link
                 href="/mef-security-and-privacy"
                 className="font-medium text-accent underline-offset-4 hover:underline"
