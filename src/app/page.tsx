@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { HeroTransmissionBox } from "@/components/HeroTransmissionBox";
 import { HeroRotatingHeadline } from "@/components/HeroRotatingHeadline";
 import { TransmissionFlowDiagram } from "@/components/TransmissionFlowDiagram";
-import { HomeFilingMachine } from "@/components/HomeFilingMachine";
+import { ScrollRevealProducts } from "@/components/ScrollRevealProducts";
 import { ReviewerBanner } from "@/components/ReviewerBanner";
 import {
   COMPARISON_ROWS,
@@ -230,8 +230,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Embedded Form 7004 / Form 4868 Upload & Validation Machine */}
-        <HomeFilingMachine />
+        {/* Page 2: Scroll-Reveal Promises + Simple Form 7004 / 4868 Product Table */}
+        <ScrollRevealProducts />
 
         {/* Below-the-Fold Strategy Sections (Items 2, 3, 4) */}
         <div className="mx-auto max-w-[920px] space-y-24 border-t border-line px-6 pt-16 sm:pt-20">
