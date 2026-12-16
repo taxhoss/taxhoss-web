@@ -553,6 +553,126 @@
   animation: th-hg-stream 4.4s linear infinite;
 }
 
+@keyframes th-env-doc {
+  0%,
+  10% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  24%,
+  86% {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+  96%,
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes th-env-flap-back {
+  0%,
+  20% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  30%,
+  88% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  96%,
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes th-env-flap-front {
+  0%,
+  29% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  30% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  39%,
+  83% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes th-env-seal {
+  0%,
+  37% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  44% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+  49%,
+  80% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  86%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+}
+
+@keyframes th-env-ring {
+  0%,
+  40% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  44% {
+    opacity: 0.55;
+  }
+  58%,
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.th-env-doc {
+  animation: th-env-doc 4.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.th-env-flap-back {
+  transform-origin: 24px 17.5px;
+  animation: th-env-flap-back 4.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.th-env-flap-front {
+  transform-origin: 24px 17.5px;
+  animation: th-env-flap-front 4.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.th-env-seal {
+  transform-origin: 24px 28.5px;
+  animation: th-env-seal 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.th-env-ring {
+  transform-origin: 24px 28.5px;
+  animation: th-env-ring 4.4s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .th-fade-msg,
   .th-fade-check,
@@ -601,12 +721,26 @@
   .th-hg-top,
   .th-hg-bot,
   .th-hg-stream,
+  .th-env-doc,
+  .th-env-flap-back,
+  .th-env-flap-front,
+  .th-env-seal,
+  .th-env-ring,
   .th-copy-pop,
   .th-copy-sweep {
     animation: none;
   }
 
-  .th-hg-stream {
+  .th-hg-stream,
+  .th-env-doc,
+  .th-env-flap-back,
+  .th-env-ring {
     opacity: 0;
+  }
+
+  .th-env-flap-front,
+  .th-env-seal {
+    opacity: 1;
+    transform: none;
   }
 }
