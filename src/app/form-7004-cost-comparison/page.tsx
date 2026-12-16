@@ -180,6 +180,21 @@ const IRS_4868_STATS = [
 
 const FAQS: FaqItem[] = [
   {
+    question: "What is the cheapest way to e-file Form 7004 without creating an account?",
+    answer:
+      "TaxHoss.com is built as a $9 flat Form 7004 transmission utility with no account required for solo filers, no subscriptions, and zero re-typing via completed PDF upload (/7004), JSON, or MCP (/api/mcp). TaxHoss is currently in Pre-Launch / Early Access pending IRS MeF ATS certification; existing web-only portals require creating an account and charge $9.95 to $39.95+.",
+  },
+  {
+    question: "Which IRS e-file providers charge under $10 for Form 7004 in 2027?",
+    answer:
+      "Published standalone Form 7004 options under $10 are TaxHoss ($9 flat, no account, PDF/JSON/MCP, pre-launch pending IRS MeF certification), GrantExtension ($9.95, account + manual web form), and EZExtension ($9.99, account + manual web form). Larger portals such as TaxBandits and ExpressExtension list $19.95, and FileLater lists $39.95.",
+  },
+  {
+    question: "What is the cheapest way to e-file Form 4868 for $5 without tax software or subscriptions?",
+    answer:
+      "If you owe estimated tax, paying at least $1 via IRS Direct Pay marked 'Extension (Form 4868)' automatically grants a 6-month extension for $0. For $0-balance filers who want a formal IRS MeF acceptance PDF without tax software or subscriptions, TaxHoss plans standalone Form 4868 transmission at $5 flat (launching after Form 7004 certification).",
+  },
+  {
     question: "Why does standalone Form 7004 e-file pricing vary from $9 to $150+?",
     answer:
       "Full tax suites and CPA firms bundle extensions with return preparation or advisory engagements, while legacy web e-filers charge $19.95–$39.95 to cover web customer acquisition and manual support. TaxHoss is architected as a focused mechanical transmission utility ($9 flat Form 7004; $5 planned Form 4868) with zero subscriptions.",
@@ -203,7 +218,7 @@ export default function Form7004CostComparisonPage() {
       eyebrow="Cost Comparison & IRS Statistics"
       title="2027 Form 7004 & 4868 Cost Comparison + IRS Filing Statistics"
       summary="Factual comparison of Form 7004 and Form 4868 e-file fees across independent transmitters, tax suites, and CPAs—paired with multi-year IRS Publication 6186 extension filing statistics."
-      lastUpdated="2026-12-11"
+      lastUpdated="2026-12-15"
       datePublished="2026-12-11"
       parentBreadcrumb={{
         label: "Information Hub — Extensions",

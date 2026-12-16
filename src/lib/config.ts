@@ -268,7 +268,43 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
     title: "2027 Form 7004 & 4868 Cost Comparison + IRS Filing Statistics",
     description:
       "Factual comparison of Form 7004 & 4868 e-file fees ($9 / $5 TaxHoss vs. GrantExtension, TaxBandits, ExpressExtension, TurboTax, CPAs) plus IRS Pub. 6186 statistics.",
-    lastModified: "2026-12-11",
+    lastModified: "2026-12-15",
+  },
+  {
+    href: "/file-ai-prepared-tax-extension",
+    section: "information-hub",
+    shortTitle: "File an AI-Prepared Extension",
+    title: "How to File an AI-Prepared Tax Extension (Form 7004 & Form 4868)",
+    description:
+      "How to validate and electronically transmit a Form 7004 or Form 4868 prepared by ChatGPT, Claude, or Gemini—no account, no subscriptions, zero re-typing.",
+    lastModified: "2026-12-15",
+  },
+  {
+    href: "/transmit-form-7004-pdf",
+    section: "information-hub",
+    shortTitle: "Upload Completed Form 7004 PDF",
+    title: "Upload & Transmit a Completed Form 7004 PDF to the IRS ($9 Flat)",
+    description:
+      "Upload a completed IRS Form 7004 PDF or JSON without re-typing. Instant EIN, Name Control & MeF validation with $9 flat filing and zero accounts.",
+    lastModified: "2026-12-15",
+  },
+  {
+    href: "/turbotax-form-7004-standalone",
+    section: "information-hub",
+    shortTitle: "TurboTax Form 7004 Alternatives",
+    title: "Does TurboTax Let You File Form 7004 Alone? (2027 Alternatives)",
+    description:
+      "Compare TurboTax Business ($100+) vs. standalone Form 7004 e-file alternatives starting at $9 flat with no account or subscription.",
+    lastModified: "2026-12-15",
+  },
+  {
+    href: "/multi-llc-form-7004-extension",
+    section: "information-hub",
+    shortTitle: "Multi-LLC Form 7004 Extensions",
+    title: "How to E-File Form 7004 for Multiple LLCs Without Paying $20 Each",
+    description:
+      "Multi-entity Form 7004 cost comparison (2 to 50 LLCs) at $9 flat vs. $19.95–$39.95 portals, plus SMLLC vs. MMLLC routing and REST/MCP batch validation.",
+    lastModified: "2026-12-15",
   },
 ];
 

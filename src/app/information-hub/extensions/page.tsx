@@ -538,6 +538,30 @@ const DEEP_DIVE_GUIDES = [
       "Provider pricing matrix ($9 Form 7004 / $5 Form 4868) plus multi-year IRS Pub. 6186 filing data.",
     href: "/form-7004-cost-comparison",
   },
+  {
+    title: "File an AI-Prepared Tax Extension",
+    description:
+      "How to validate and transmit a Form 7004 or Form 4868 prepared by ChatGPT, Claude, or Gemini.",
+    href: "/file-ai-prepared-tax-extension",
+  },
+  {
+    title: "Upload a Completed Form 7004 PDF",
+    description:
+      "Zero re-typing PDF & JSON upload with instant EIN, Name Control, and MeF validation ($9 flat).",
+    href: "/transmit-form-7004-pdf",
+  },
+  {
+    title: "TurboTax Form 7004 Standalone Alternatives",
+    description:
+      "Why TurboTax Easy Extension covers Form 4868 only and how standalone Form 7004 options compare.",
+    href: "/turbotax-form-7004-standalone",
+  },
+  {
+    title: "E-File Form 7004 for Multiple LLCs",
+    description:
+      "Multi-LLC cost savings ($9 vs. $19.95–$39.95 each), SMLLC vs. MMLLC routing, and batch validation.",
+    href: "/multi-llc-form-7004-extension",
+  },
 ];
 
 export default function InformationHubExtensionsPage() {

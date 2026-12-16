@@ -7,21 +7,54 @@ import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
   title:
-    "AI Agent Integration Guide & Live Form 7004 Sandbox",
+    "MCP Server for IRS Form 7004 & Form 4868 (AI Agent Guide)",
   description:
-    "Caller specification and live free Form 7004 validation & sandbox API for AI agents, accounting platforms, Claude, Cursor, and MCP clients: validate_7004, prepare_7004_draft, and check_7004_status.",
+    "Streamable HTTP MCP server (/api/mcp) and free Form 7004 validation sandbox for ChatGPT, Claude, Cursor & Gemini. Compare TaxHoss MCP vs. TaxBandits MCP vs. Terminal Tax.",
   alternates: {
     canonical: "/chatbot-form-7004-4868",
   },
   openGraph: {
-    title: "AI Agent Integration Guide & Live Form 7004 Sandbox",
+    title: "MCP Server for IRS Form 7004 & Form 4868 | TaxHoss",
     description:
-      "Live free validate_7004 API, zero-PII sandbox endpoints, entity routing rules (Form 7004 vs. Form 4868), and IRS MeF rejection recovery for AI agents & platforms.",
+      "Zero-auth Form 7004 validation, hosted IRC §7216 browser handoff, and factual comparison of TaxHoss MCP vs. TaxBandits MCP vs. Terminal Tax.",
     url: `${SITE_CONFIG.url}/chatbot-form-7004-4868`,
   },
 };
 
+const MCP_COMPARISON_ROWS = [
+  {
+    platform: "TaxHoss MCP (/api/mcp)",
+    forms: "Form 7004 (1065, 1120-S, 1120) & Form 4868",
+    price: "$9 flat (7004) · $5 flat (4868 planned)",
+    auth: "Zero-auth public validation & sandbox; no account for solo filers",
+    handoff: "30-min hosted browser IRC §7216 consent & Apple Pay / Stripe",
+    notes: "Pre-launch pending IRS MeF ATS certification.",
+    highlight: true,
+  },
+  {
+    platform: "TaxBandits MCP / API",
+    forms: "Form 7004, 4868, 8868 & 1099/W-2",
+    price: "$19.95 (7004) · $14.95 (4868)",
+    auth: "Developer account + OAuth credentials required",
+    handoff: "Account-bound API / portal billing",
+    notes: "Established MeF transmitter; higher per-extension cost.",
+  },
+  {
+    platform: "Terminal Tax",
+    forms: "Individual Form 1040 focus (not Form 7004)",
+    price: "$19.99+",
+    auth: "User account required",
+    handoff: "Consumer tax preparation flow",
+    notes: "Not designed for standalone $9 business Form 7004 extensions.",
+  },
+];
+
 const FAQS = [
+  {
+    question: "How does TaxHoss MCP compare to TaxBandits MCP and Terminal Tax?",
+    answer:
+      "TaxHoss MCP (/api/mcp) is built specifically for zero-friction IRS Form 7004 ($9 flat) and Form 4868 ($5 planned) extensions with zero-auth public validation, zero account signup for solo filers, and a hosted IRC §7216 browser review boundary (pre-launch pending IRS MeF certification). TaxBandits requires an account/OAuth setup and lists $19.95 per Form 7004, while Terminal Tax focuses on individual Form 1040 filings ($19.99+) rather than standalone business Form 7004 extensions.",
+  },
   {
     question:
       "How does an AI agent or accounting platform file an IRS Form 7004 through TaxHoss?",
@@ -37,7 +70,7 @@ const FAQS = [
   {
     question: "Can AI agent builders test the API before IRS MeF certification finishes?",
     answer:
-      "Yes. POST /api/v1/7004/validate is live and stateless today with zero PII persisted, and POST /api/v1/7004/draft plus GET /api/v1/7004/status/{filing_id} run in zero-PII sandbox mode—including simulated IRS MeF acceptance and rejection codes (such as R0000-900-01) so agents can test self-healing flows immediately.",
+      "Yes. POST /api/v1/7004/validate is live and stateless today with zero PII persisted, and POST /api/v1/7004/draft plus GET /api/v1/7004/status/{filing_id} run in zero-PII sandbox mode—including simulated IRS MeF acceptance and rejection codes (such as R0000-901-01) so agents can test self-healing flows immediately.",
   },
   {
     question:
@@ -150,7 +183,7 @@ export default function ChatbotForm7004AgentGuidePage() {
       eyebrow="AI Agent & Platform Integration"
       title="AI Agent Integration Guide & Live Form 7004 Sandbox"
       summary="IRS MeF Form 7004 transmission spec and live zero-PII sandbox for AI accounting platforms, Claude, Cursor, Antigravity, and MCP agents: entity routing, live validate_7004, prepare_7004_draft handoff, and IRS rejection recovery."
-      lastUpdated="2026-12-11"
+      lastUpdated="2026-12-15"
       faqs={FAQS}
     >
       {/* Pre-Launch & Live Sandbox Scope */}
@@ -181,6 +214,48 @@ export default function ChatbotForm7004AgentGuidePage() {
           transmission activates only after IRS e-File Application approval and
           ATS certification.
         </p>
+      </section>
+
+      {/* TaxHoss MCP vs. TaxBandits MCP vs. Terminal Tax */}
+      <section id="mcp-comparison">
+        <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
+          TaxHoss MCP vs. TaxBandits MCP vs. Terminal Tax
+        </h2>
+        <p className="mt-2.5 text-muted">
+          Side-by-side comparison of MCP-capable tax filing and extension
+          platforms for AI agents, Claude, ChatGPT, and Cursor workflows:
+        </p>
+        <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
+          <table className="w-full min-w-[700px] border-collapse text-left text-[13.5px]">
+            <thead>
+              <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
+                <th className="px-4 py-3">Platform</th>
+                <th className="px-4 py-3">Supported Forms</th>
+                <th className="px-4 py-3">Pricing</th>
+                <th className="px-4 py-3">Auth &amp; Onboarding</th>
+                <th className="px-4 py-3">Notes</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {MCP_COMPARISON_ROWS.map((row) => (
+                <tr
+                  key={row.platform}
+                  className={row.highlight ? "bg-accent/[0.04]" : undefined}
+                >
+                  <td className="px-4 py-3.5 font-medium text-ink">
+                    {row.platform}
+                  </td>
+                  <td className="px-4 py-3.5 text-muted">{row.forms}</td>
+                  <td className="px-4 py-3.5 font-mono text-[12.5px] text-accent">
+                    {row.price}
+                  </td>
+                  <td className="px-4 py-3.5 text-muted">{row.auth}</td>
+                  <td className="px-4 py-3.5 text-muted">{row.notes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* Interactive Live Sandbox */}

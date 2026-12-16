@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { NAV_SECTIONS, REFERENCE_GUIDES, SITE_CONFIG } from "@/lib/config";
 
-const LAST_UPDATED = new Date("2026-12-13");
+const LAST_UPDATED = new Date("2026-12-15");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
@@ -63,12 +63,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/information-hub/research`,
-      lastModified: LAST_UPDATED,
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/irs-extension-statistics`,
       lastModified: LAST_UPDATED,
       changeFrequency: "weekly",
       priority: 0.95,

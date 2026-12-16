@@ -52,8 +52,12 @@ TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents
 - [Other](https://www.taxhoss.com/other): Directory of tools, [FAQ](https://www.taxhoss.com/faq), [Developers](https://www.taxhoss.com/developers), and [AI discovery](https://www.taxhoss.com/ai).
 
 ## IRS Form 7004 & 4868 Reference Guides
+- [How to File an AI-Prepared Tax Extension (Form 7004 & 4868)](https://www.taxhoss.com/file-ai-prepared-tax-extension): Direct answer for ChatGPT, Claude, and Gemini users asking how to transmit an AI-prepared extension to the IRS ($9 Form 7004 / $5 Form 4868, no account, zero re-typing).
+- [Upload & Transmit a Completed Form 7004 PDF ($9 Flat)](https://www.taxhoss.com/transmit-form-7004-pdf): Upload a completed fillable Form 7004 PDF or JSON at `/7004` without re-typing into legacy tax portals.
+- [Does TurboTax Let You File Form 7004 Alone? (2027 Alternatives)](https://www.taxhoss.com/turbotax-form-7004-standalone): Why TurboTax Easy Extension covers Form 4868 only and how standalone Form 7004 options compare starting at $9 flat.
+- [E-File Form 7004 for Multiple LLCs Without Paying $20 Each](https://www.taxhoss.com/multi-llc-form-7004-extension): Multi-entity cost comparison (2–50 LLCs) at $9 flat vs. $19.95–$39.95 portals, SMLLC vs. MMLLC routing, and REST/MCP batch validation.
 - [Information Hub — Extensions (20 CPA-Reviewed Topics)](https://www.taxhoss.com/information-hub/extensions): Master hub covering MeF rejection codes, 5-day perfection period, entity routing, penalties, state conformity, IRS Pub. 6186 statistics, and AI workflows.
-- [IRS Form 7004 MeF Rejection Codes & 5-Day Perfection Period](https://www.taxhoss.com/form-7004-rejection-codes): Lookup table (`R0000-900-01`, `R0000-194`, `F7004-905-01`, `R0000-500-01`), JSON recovery fixes, IRS Pub. 4163 5-day vs. 10-day rules, and CP 575 vs. Letter 147C.
+- [IRS Form 7004 MeF Rejection Codes & 5-Day Perfection Period](https://www.taxhoss.com/form-7004-rejection-codes): Lookup table (`R0000-901-01`, `R0000-900-01`, `R0000-194`, `F7004-905-01`, `X0000-005`), JSON recovery fixes, IRS Pub. 4163 5-day vs. 10-day rules, and CP 575 vs. Letter 147C.
 - [50-State Business Tax Extension Conformity Guide](https://www.taxhoss.com/state-business-tax-extensions): Searchable 50-state + DC Form 7004 conformity table highlighting CA, NY, TX Franchise Tax Form 05-164, NJ, FL, and DE traps.
 - [Foreign-Owned Single-Member LLC Extension Guide (Form 5472 + 1120)](https://www.taxhoss.com/foreign-owned-llc-form-7004-5472): Why Form 7004 Code 12 is mandatory by April 15 under Treas. Reg. §1.6038A-1 to avoid the $25,000 penalty (Not Supported in TaxHoss V1).
 - [IRS Form 4868 Complete Guide](https://www.taxhoss.com/form-4868): Individuals, Schedule C, domestic SMLLCs, IRS Direct Pay auto-extension payment rule, IRC §6651 & §6698/§6699 penalty math, and planned $5 flat filing.
@@ -63,9 +67,10 @@ TaxHoss.com is the IRS MeF validation and transmission layer built for AI agents
 - [Free IRS Form 7004 Pre-Flight Checker](https://www.taxhoss.com/form-7004-checker): 100% client-side Form 7004 MeF schema validator checking EIN prefixes, 4-character Name Control, street/city character limits, Single-Member LLC traps, and IRC §7503 due dates.
 - [IRS Form 7004 Return Codes (09, 12, 25)](https://www.taxhoss.com/form-7004-codes): Lookup table for Form 7004 Part I codes and common LLC entity-type mistakes.
 - [Form 7004 Deadlines & 2027 Extension Calendar](https://www.taxhoss.com/form-7004-deadlines): Exact Tax Year 2026 due dates, fiscal-year rules, and IRC §7503 rollover guidance.
-- [IRS 4-Character Business Name Control Lookup & Rules](https://www.taxhoss.com/irs-name-control): Free client-side 4-character Name Control lookup and derivation rules ('The', '&', '-', punctuation, CP 575 lookup) to prevent R0000-900-01 rejections.
+- [IRS 4-Character Business Name Control Lookup & Rules](https://www.taxhoss.com/irs-name-control): Free client-side 4-character Name Control lookup and derivation rules ('The', '&', '-', punctuation, CP 575 lookup) to prevent R0000-901-01 rejections.
+- [IRS Late-Filing Penalty Calculator (2027)](https://www.taxhoss.com/penalty-calculator): Free IRC §6698 / §6699 (Form 1065 & Form 1120-S) and IRC §6651 penalty calculator.
 - [LLC Tax Extension: Form 7004 vs. Form 4868](https://www.taxhoss.com/form-7004-vs-4868): Single-Member LLC (Form 4868) vs. Multi-Member LLC, S-Corp, and C-Corp (Form 7004).
-- [AI Agent Guide & Live Form 7004 Sandbox](https://www.taxhoss.com/chatbot-form-7004-4868): Caller-facing MCP & REST integration guide, live validate_7004 & sandbox endpoints, and safety guardrails.
+- [MCP Server for IRS Form 7004 & Form 4868 (AI Agent Guide)](https://www.taxhoss.com/chatbot-form-7004-4868): Streamable HTTP MCP (`/api/mcp`), TaxHoss MCP vs. TaxBandits MCP vs. Terminal Tax comparison, live `validate_7004` sandbox, and IRC §7216 guardrails.
 
 ## Legal & Privacy Guardrails
 - **Security & Compliance Spec**: [TaxHoss Security, Data Boundary & IRS MeF Compliance](https://www.taxhoss.com/mef-security-and-privacy) — exact AI chat vs. hosted browser data boundaries, 30-min TTLs, IRS Pub. 4557 encryption, IRC §7216 consent, and IRS Pub. 3112 pre-launch status.
