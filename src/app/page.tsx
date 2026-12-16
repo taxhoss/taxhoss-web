@@ -129,6 +129,119 @@ export default function HomePage() {
                 <span>Products</span>
               </a>
             </div>
+
+            {/* 3 Hero Trust & Speed Pillars */}
+            <div
+              className="th-arrive-up mt-12 grid w-full max-w-[860px] grid-cols-1 gap-4 sm:grid-cols-3"
+              style={{ animationDelay: "640ms" }}
+            >
+              {/* 1. IRS MeF ATS Approval (Pending) */}
+              <div className="flex flex-col items-center rounded-[14px] border border-line bg-card/90 px-5 py-5 text-center shadow-[0_1px_3px_rgba(20,20,19,0.03)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-amber-line bg-amber-bg text-amber-ink">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 3l8 3.2v5.3c0 4.6-3.1 8.4-8 9.8-4.9-1.4-8-5.2-8-9.8V6.2L12 3z" />
+                    <path d="M9.2 12.2l1.9 1.9 3.8-4.1" />
+                  </svg>
+                </div>
+                <p className="mt-3 text-[14.5px] font-semibold text-ink">
+                  IRS MeF ATS Approval
+                </p>
+                <span className="mt-1 inline-flex items-center rounded-full border border-amber-line bg-amber-bg px-2.5 py-0.5 text-[11px] font-medium text-amber-ink">
+                  Pending Certification
+                </span>
+                <p className="mt-2 text-[12.5px] leading-[1.5] text-muted">
+                  Pre-launch under IRS Pub. 3112; live validation active today.
+                </p>
+              </div>
+
+              {/* 2. Animated 60-Second Clock — File in Under One Minute */}
+              <div className="flex flex-col items-center rounded-[14px] border border-line bg-card/90 px-5 py-5 text-center shadow-[0_1px_3px_rgba(20,20,19,0.03)]">
+                <div className="relative flex h-11 w-11 items-center justify-center">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 36 36"
+                    className="h-11 w-11"
+                    fill="none"
+                  >
+                    <circle
+                      cx="18"
+                      cy="18"
+                      r="14"
+                      stroke="#E5E4DF"
+                      strokeWidth="2.2"
+                    />
+                    <circle
+                      cx="18"
+                      cy="18"
+                      r="14"
+                      stroke="#1F6B4E"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      transform="rotate(-90 18 18)"
+                      className="th-clock-ring"
+                    />
+                    <line
+                      x1="18"
+                      y1="18"
+                      x2="18"
+                      y2="9"
+                      stroke="#1F6B4E"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      className="th-clock-hand"
+                    />
+                    <circle cx="18" cy="18" r="2" fill="#141413" />
+                  </svg>
+                </div>
+                <p className="mt-3 text-[14.5px] font-semibold text-ink">
+                  File in Under One Minute
+                </p>
+                <span className="mt-1 inline-flex items-center rounded-full border border-accent/25 bg-accent/[0.07] px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                  60-Second Flow
+                </span>
+                <p className="mt-2 text-[12.5px] leading-[1.5] text-muted">
+                  Upload a completed PDF or AI handoff&mdash;no account signup.
+                </p>
+              </div>
+
+              {/* 3. Maximally Secure */}
+              <div className="flex flex-col items-center rounded-[14px] border border-line bg-card/90 px-5 py-5 text-center shadow-[0_1px_3px_rgba(20,20,19,0.03)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] text-accent">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="5" y="11" width="14" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                    <circle cx="12" cy="16" r="1" fill="currentColor" />
+                  </svg>
+                </div>
+                <p className="mt-3 text-[14.5px] font-semibold text-ink">
+                  Maximally Secure
+                </p>
+                <span className="mt-1 inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink/75">
+                  TLS &middot; IRS Pub. 4557
+                </span>
+                <p className="mt-2 text-[12.5px] leading-[1.5] text-muted">
+                  Zero-PII validation &amp; hosted IRC &sect;7216 consent boundary.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 

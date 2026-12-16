@@ -339,6 +339,34 @@
   animation: th-arrow-nudge 1.5s ease-in-out infinite;
 }
 
+@keyframes th-clock-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes th-clock-ring-sweep {
+  0% {
+    stroke-dashoffset: 88;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.th-clock-hand {
+  transform-origin: 18px 18px;
+  animation: th-clock-sweep 6s linear infinite;
+}
+
+.th-clock-ring {
+  stroke-dasharray: 88;
+  animation: th-clock-ring-sweep 6s linear infinite;
+}
+
 .th-flow-packet {
   background: linear-gradient(
     90deg,
@@ -409,6 +437,34 @@
   animation: th-arrow-nudge 1.5s ease-in-out infinite;
 }
 
+@keyframes th-clock-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes th-clock-ring-sweep {
+  0% {
+    stroke-dashoffset: 88;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.th-clock-hand {
+  transform-origin: 18px 18px;
+  animation: th-clock-sweep 6s linear infinite;
+}
+
+.th-clock-ring {
+  stroke-dasharray: 88;
+  animation: th-clock-ring-sweep 6s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .th-fade-msg,
   .th-fade-check,
@@ -452,7 +508,9 @@
     color: #111111;
   }
 
-  .th-arrow-nudge {
+  .th-arrow-nudge,
+  .th-clock-hand,
+  .th-clock-ring {
     animation: none;
   }
 }
