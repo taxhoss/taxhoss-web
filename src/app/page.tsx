@@ -62,13 +62,13 @@ export default function HomePage() {
             className="th-hero-aura pointer-events-none absolute inset-0"
           />
 
-          <div className="relative z-10 mx-auto flex max-w-[820px] flex-col items-center">
+          <div className="relative z-10 mx-auto flex w-full max-w-[940px] flex-col items-center">
             <HeroTransmissionBox>
               <HeroRotatingHeadline />
             </HeroTransmissionBox>
 
             <figure
-              className="th-arrive-up mt-6 flex max-w-[560px] flex-col items-center text-center"
+              className="th-arrive-up mt-9 flex max-w-[580px] flex-col items-center text-center"
               style={{ animationDelay: "480ms" }}
             >
               <blockquote className="font-serif text-[18px] italic leading-[1.5] text-ink/90 sm:text-[20px]">
@@ -100,7 +100,7 @@ export default function HomePage() {
             </figure>
 
             <div
-              className="th-arrive-up mt-7 flex flex-wrap items-center justify-center gap-3.5"
+              className="th-arrive-up mt-9 flex flex-wrap items-center justify-center gap-4"
               style={{ animationDelay: "560ms" }}
             >
               <a
@@ -132,7 +132,7 @@ export default function HomePage() {
 
             {/* 3 Hero Trust & Speed Pillars */}
             <div
-              className="th-arrive-up mt-12 grid w-full max-w-[760px] grid-cols-1 gap-8 sm:grid-cols-3"
+              className="th-arrive-up mt-16 grid w-full max-w-[920px] grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-12"
               style={{ animationDelay: "640ms" }}
             >
               {/* 1. IRS MeF ATS Approval (Pending) */}
