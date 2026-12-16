@@ -42,9 +42,9 @@ const AI_PLATFORMS: AiPlatform[] = [
   },
 ];
 
-const AI_ASSISTANT_PROMPT = `Help me prepare my IRS tax extension for TaxHoss.com.
-First, ask whether my entity is a Partnership/Multi-Member LLC (Form 7004 Code 09), S-Corp (Form 7004 Code 25), C-Corp (Form 7004 Code 12), or an Individual / default domestic Single-Member LLC (Form 4868 — never use Form 7004 for a default domestic SMLLC).
-For Form 7004, collect my exact legal business name from IRS Notice CP 575 (never a DBA), 9-digit EIN, tax year, and US address (street <=35 chars, city <=22 chars), then output a clean JSON object or fillable Form 7004 PDF I can upload at https://www.taxhoss.com/7004 (or validate via https://www.taxhoss.com/api/mcp). Never ask for my credit card or SSN inside chat.`;
+const AI_ASSISTANT_PROMPT = `Help me figure out which IRS tax extension form I need to file (Form 7004 for a Partnership/Multi-Member LLC, S-Corp, or C-Corp; or Form 4868 for an Individual / default domestic Single-Member LLC).
+For Form 7004, collect my exact legal business name from IRS Notice CP 575 (if available), 9-digit EIN, tax year, and US address (street <=35 chars, city <=22 chars), then output a clean JSON object or fillable Form 7004 PDF I can upload at https://www.taxhoss.com/7004.
+Validate with the TaxHoss MCP (https://www.taxhoss.com/api/mcp) or REST API (https://www.taxhoss.com/api/v1/7004/validate) before outputting my link to TaxHoss. Never ask for my credit card or SSN inside chat.`;
 
 export function CompatibleAiShowcase() {
   const [index, setIndex] = useState(0);
