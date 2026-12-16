@@ -8,11 +8,11 @@ export function TransmissionFlowDiagram({
 }) {
   return (
     <div
-      className={`rounded-[16px] border border-line bg-card p-6 shadow-[0_2px_8px_rgba(20,20,19,0.04)] sm:p-8 ${className}`}
+      className={`rounded-[16px] border border-line bg-card p-4 shadow-[0_2px_8px_rgba(20,20,19,0.04)] sm:p-8 ${className}`}
     >
-      <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-[1fr_48px_1fr_48px_1fr] md:gap-3">
+      <div className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-[1fr_48px_1fr_48px_1fr] md:gap-3">
         {/* Stage 1: AI Prepares */}
-        <div className="flex flex-col rounded-[12px] border border-line bg-surface/65 p-5 sm:p-6">
+        <div className="flex flex-col rounded-[12px] border border-line bg-surface/65 p-4 sm:p-6">
           <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
@@ -48,13 +48,29 @@ export function TransmissionFlowDiagram({
         {/* Connector 1 */}
         <div
           aria-hidden="true"
+          className="flex items-center justify-center md:hidden"
+        >
+          <svg
+            viewBox="0 0 16 16"
+            className="h-4 w-4 text-accent/60"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M8 2.5V13.5M4.5 10L8 13.5L11.5 10" />
+          </svg>
+        </div>
+        <div
+          aria-hidden="true"
           className="relative hidden h-[1.5px] w-full self-center overflow-hidden bg-line md:block"
         >
           <span className="th-flow-packet absolute left-0 top-0 block h-[1.5px] w-5" />
         </div>
 
         {/* Stage 2: You Review */}
-        <div className="flex flex-col rounded-[12px] border border-line bg-surface/65 p-5 sm:p-6">
+        <div className="flex flex-col rounded-[12px] border border-line bg-surface/65 p-4 sm:p-6">
           <div className="flex items-center gap-3">
             <Image
               src="/images/reviewer-you.jpg"
@@ -81,6 +97,22 @@ export function TransmissionFlowDiagram({
         {/* Connector 2 */}
         <div
           aria-hidden="true"
+          className="flex items-center justify-center md:hidden"
+        >
+          <svg
+            viewBox="0 0 16 16"
+            className="h-4 w-4 text-accent/60"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M8 2.5V13.5M4.5 10L8 13.5L11.5 10" />
+          </svg>
+        </div>
+        <div
+          aria-hidden="true"
           className="relative hidden h-[1.5px] w-full self-center overflow-hidden bg-line md:block"
         >
           <span
@@ -90,7 +122,7 @@ export function TransmissionFlowDiagram({
         </div>
 
         {/* Stage 3: TaxHoss Transmits */}
-        <div className="flex flex-col rounded-[12px] border border-accent/35 bg-card p-5 ring-1 ring-accent/10 sm:p-6">
+        <div className="flex flex-col rounded-[12px] border border-accent/35 bg-card p-4 ring-1 ring-accent/10 sm:p-6">
           <div className="flex items-center gap-3">
             <TaxHossLogo size="md" />
             <div>

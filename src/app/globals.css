@@ -339,34 +339,6 @@
   animation: th-arrow-nudge 1.5s ease-in-out infinite;
 }
 
-@keyframes th-clock-sweep {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes th-clock-ring-sweep {
-  0% {
-    stroke-dashoffset: 88;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.th-clock-hand {
-  transform-origin: 18px 18px;
-  animation: th-clock-sweep 6s linear infinite;
-}
-
-.th-clock-ring {
-  stroke-dasharray: 88;
-  animation: th-clock-ring-sweep 6s linear infinite;
-}
-
 @keyframes th-copy-pop {
   0% {
     transform: scale(0.96);
@@ -471,34 +443,6 @@
   animation: th-arrow-nudge 1.5s ease-in-out infinite;
 }
 
-@keyframes th-clock-sweep {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes th-clock-ring-sweep {
-  0% {
-    stroke-dashoffset: 88;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.th-clock-hand {
-  transform-origin: 18px 18px;
-  animation: th-clock-sweep 6s linear infinite;
-}
-
-.th-clock-ring {
-  stroke-dasharray: 88;
-  animation: th-clock-ring-sweep 6s linear infinite;
-}
-
 @keyframes th-copy-pop {
   0% {
     transform: scale(0.96);
@@ -531,6 +475,82 @@
 
 .th-copy-sweep {
   animation: th-copy-sweep 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes th-hg-rotate {
+  0%,
+  76% {
+    transform: rotate(0deg);
+  }
+  92%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes th-hg-top-sand {
+  0% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(0.05);
+    opacity: 0.9;
+  }
+  76%,
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes th-hg-bot-sand {
+  0% {
+    transform: scaleY(0.05);
+  }
+  72%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes th-hg-stream {
+  0%,
+  4% {
+    stroke-dashoffset: 14;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  68% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  74%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.th-hg-body {
+  transform-origin: 24px 24px;
+  animation: th-hg-rotate 4.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.th-hg-top {
+  transform-origin: 24px 23px;
+  animation: th-hg-top-sand 4.4s linear infinite;
+}
+
+.th-hg-bot {
+  transform-origin: 24px 37px;
+  animation: th-hg-bot-sand 4.4s linear infinite;
+}
+
+.th-hg-stream {
+  stroke-dasharray: 2 2;
+  animation: th-hg-stream 4.4s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -577,10 +597,16 @@
   }
 
   .th-arrow-nudge,
-  .th-clock-hand,
-  .th-clock-ring,
+  .th-hg-body,
+  .th-hg-top,
+  .th-hg-bot,
+  .th-hg-stream,
   .th-copy-pop,
   .th-copy-sweep {
     animation: none;
+  }
+
+  .th-hg-stream {
+    opacity: 0;
   }
 }

@@ -14,7 +14,7 @@ export function ReviewerBanner({
   return (
     <aside
       aria-label="CPA technical review"
-      className={`flex items-center justify-center gap-3.5 rounded-[10px] border border-line bg-card px-4 py-3 text-left shadow-[0_1px_2px_rgba(20,20,19,0.03)] ${className}`}
+      className={`flex items-start justify-center gap-3 rounded-[10px] border border-line bg-card px-3.5 py-3 text-left shadow-[0_1px_2px_rgba(20,20,19,0.03)] sm:items-center sm:gap-3.5 sm:px-4 ${className}`}
     >
       <Image
         src="/images/james-speroni.jpg"

@@ -39,7 +39,7 @@ export function HeroRotatingHeadline() {
   }, [activeIndex, reducedMotion]);
 
   return (
-    <h1 className="font-serif text-center text-[clamp(30px,5.2vw,60px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink">
+    <h1 className="font-serif text-center text-[clamp(24px,6.6vw,60px)] font-medium leading-[1.15] tracking-[-0.025em] text-ink sm:text-[clamp(30px,5.2vw,60px)] sm:leading-[1.1]">
       <span className="sr-only">
         Tax Transmission Hub for Humans and AI Agents
       </span>
@@ -66,7 +66,7 @@ export function HeroRotatingHeadline() {
       {/* Fixed-footprint grid stack prevents any box width/height jump while switching */}
       <span
         aria-hidden="true"
-        className="th-hero-word relative mt-1 inline-grid grid-cols-1 grid-rows-1 place-items-center overflow-hidden py-[0.06em]"
+        className="th-hero-word relative mt-1 inline-grid w-full grid-cols-1 grid-rows-1 place-items-center overflow-hidden py-[0.06em] sm:w-auto"
         style={{ animationDelay: "460ms" }}
       >
         {/* Invisible sizer locked to widest phrase */}

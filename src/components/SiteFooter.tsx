@@ -27,8 +27,8 @@ export function SiteFooter({
   }
 
   return (
-    <footer className="mt-28 border-t border-line">
-      <div className="mx-auto max-w-[1080px] px-6 pb-10 pt-8 text-[13px] text-muted">
+    <footer className="mt-16 border-t border-line sm:mt-28">
+      <div className="mx-auto max-w-[1080px] px-4 pb-10 pt-8 text-[13px] text-muted sm:px-6">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
           <div>
             <p className="text-[12px] font-medium text-ink">Sections</p>

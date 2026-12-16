@@ -120,10 +120,15 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
   const pathname = usePathname();
   const activeGuide = REFERENCE_GUIDES.find((g) => g.href === pathname);
   const [openMenu, setOpenMenu] = useState<PrimaryNavSectionSlug | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] =
+    useState<PrimaryNavSectionSlug | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setOpenMenu(null);
+    setMobileOpen(false);
+    setMobileExpanded(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -136,6 +141,7 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setOpenMenu(null);
+        setMobileOpen(false);
       }
     }
 
@@ -149,7 +155,7 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
 
   return (
     <header className="relative z-40">
-      <div className="mx-auto flex h-[72px] max-w-[1080px] items-center justify-between gap-4 px-6">
+      <div className="mx-auto flex h-[60px] max-w-[1080px] items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6">
         <Link
           href="/"
           className={`group inline-flex shrink-0 items-center gap-2.5 text-[17px] font-semibold tracking-[-0.02em] text-ink ${
@@ -163,10 +169,11 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
           <span>TaxHoss</span>
         </Link>
 
+        {/* Desktop Primary Nav */}
         <nav
           ref={navRef}
           aria-label="Primary"
-          className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-[13.5px] text-muted sm:gap-x-7 sm:text-[14px]"
+          className="hidden items-center justify-end gap-x-7 text-[14px] text-muted md:flex"
         >
           {NAV_SECTIONS.map((section, index) => {
             const slug = section.slug as PrimaryNavSectionSlug;
@@ -286,7 +293,7 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
                   <div
                     role="menu"
                     data-open={isOpen ? "true" : "false"}
-                    className="th-dropdown absolute right-0 top-full mt-2 w-[270px] overflow-hidden rounded-[12px] border border-line bg-card shadow-[0_12px_32px_-8px_rgba(20,20,19,0.12)]"
+                    className="th-dropdown absolute right-0 top-full mt-2 max-h-[70vh] w-[270px] overflow-y-auto rounded-[12px] border border-line bg-card shadow-[0_12px_32px_-8px_rgba(20,20,19,0.12)]"
                   >
                     <ul className="divide-y divide-line">
                       {items.map((item) => {
@@ -362,7 +369,201 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
             );
           })}
         </nav>
+
+        {/* Mobile Quick Action + Menu Button */}
+        <div className="flex items-center gap-2 md:hidden">
+          <Link
+            href="/7004"
+            className="inline-flex h-9 items-center rounded-[9px] bg-ink px-3.5 text-[13px] font-medium text-card transition hover:bg-ink/90"
+          >
+            File Now
+          </Link>
+          <button
+            type="button"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-line bg-card text-ink transition hover:bg-surface"
+          >
+            {mobileOpen ? (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+              >
+                <path d="M5 5L15 15M15 5L5 15" />
+              </svg>
+            ) : (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+              >
+                <path d="M3.5 5.5H16.5M3.5 10H16.5M3.5 14.5H16.5" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileOpen ? (
+        <div
+          id="mobile-nav-drawer"
+          className="border-y border-line bg-card/98 shadow-[0_16px_36px_-12px_rgba(20,20,19,0.14)] backdrop-blur-sm md:hidden"
+        >
+          <nav
+            aria-label="Mobile navigation"
+            className="mx-auto max-h-[calc(100svh-60px)] max-w-[1080px] overflow-y-auto px-4 py-3"
+          >
+            <ul className="divide-y divide-line">
+              {NAV_SECTIONS.map((section) => {
+                const slug = section.slug as PrimaryNavSectionSlug;
+                const items = DROPDOWN_MENUS[slug];
+                const hasDropdown = items.length > 0;
+                const isExpanded = mobileExpanded === slug;
+                const isMenuOnly = slug === "information-hub";
+
+                if (!hasDropdown) {
+                  return (
+                    <li key={section.slug}>
+                      <Link
+                        href={section.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="flex min-h-[46px] items-center justify-between py-2.5 text-[15px] font-medium text-ink transition hover:text-accent"
+                      >
+                        <span>{section.label}</span>
+                        <span aria-hidden="true" className="text-muted">
+                          &rarr;
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={section.slug} className="py-1">
+                    <div className="flex min-h-[44px] items-center justify-between gap-2">
+                      {isMenuOnly ? (
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          onClick={() =>
+                            setMobileExpanded((prev) =>
+                              prev === slug ? null : slug
+                            )
+                          }
+                          className="flex flex-1 items-center justify-between py-2 text-left text-[15px] font-medium text-ink"
+                        >
+                          <span>{section.label}</span>
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 12 12"
+                            className={`h-3.5 w-3.5 text-muted transition-transform duration-200 ${
+                              isExpanded ? "rotate-180 text-ink" : ""
+                            }`}
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M3 4.5L6 7.5L9 4.5" />
+                          </svg>
+                        </button>
+                      ) : (
+                        <>
+                          <Link
+                            href={section.href}
+                            onClick={() => setMobileOpen(false)}
+                            className="flex-1 py-2 text-[15px] font-medium text-ink"
+                          >
+                            {section.label}
+                          </Link>
+                          <button
+                            type="button"
+                            aria-label={`Toggle ${section.label} links`}
+                            aria-expanded={isExpanded}
+                            onClick={() =>
+                              setMobileExpanded((prev) =>
+                                prev === slug ? null : slug
+                              )
+                            }
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] text-muted hover:bg-surface hover:text-ink"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              viewBox="0 0 12 12"
+                              className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                                isExpanded ? "rotate-180 text-ink" : ""
+                              }`}
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M3 4.5L6 7.5L9 4.5" />
+                            </svg>
+                          </button>
+                        </>
+                      )}
+                    </div>
+
+                    {isExpanded ? (
+                      <ul className="mb-2 mt-1 space-y-1 rounded-[10px] border border-line bg-surface/60 p-1.5">
+                        {items.map((item) => {
+                          if (item.placeholder || !item.href) {
+                            return (
+                              <li
+                                key={item.label}
+                                className="flex items-center justify-between rounded-[8px] px-3 py-2 text-[13.5px] text-muted"
+                              >
+                                <span>{item.label}</span>
+                                <span className="rounded-full border border-line bg-canvas px-2 py-0.5 font-mono text-[10px]">
+                                  Soon
+                                </span>
+                              </li>
+                            );
+                          }
+
+                          return (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="block rounded-[8px] px-3 py-2.5 transition hover:bg-card"
+                              >
+                                <span className="block text-[14px] font-medium text-ink">
+                                  {item.label}
+                                </span>
+                                {item.description ? (
+                                  <span className="mt-0.5 block text-[12px] text-muted">
+                                    {item.description}
+                                  </span>
+                                ) : null}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }
