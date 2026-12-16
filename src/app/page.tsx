@@ -3,8 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { HeroTransmissionBox } from "@/components/HeroTransmissionBox";
-import { HeroRotatingHeadline } from "@/components/HeroRotatingHeadline";
 import { TransmissionFlowDiagram } from "@/components/TransmissionFlowDiagram";
 import { ReviewerBanner } from "@/components/ReviewerBanner";
 import {
@@ -50,84 +48,159 @@ export default function HomePage() {
       <SiteHeader animateEntrance />
 
       <main className="flex-1">
-        {/* 1. Above-the-Fold Hero: Positioning & Immediate Path */}
-        <section className="relative flex min-h-[calc(100svh-72px)] flex-col items-center justify-center overflow-hidden px-6 py-10">
-          <div
-            aria-hidden="true"
-            className="th-hero-backdrop pointer-events-none absolute inset-0"
-          />
-          <div
-            aria-hidden="true"
-            className="th-hero-aura pointer-events-none absolute inset-0"
-          />
+        {/* 1. Above-the-Fold Hero: Matches Mockup Layout (Edits 1–4 Applied) */}
+        <section className="px-6 pb-12 pt-14 sm:pb-16 sm:pt-20">
+          <div className="mx-auto flex max-w-[920px] flex-col items-center text-center">
+            <span className="inline-flex items-center rounded-full border border-line bg-[#F4F1EA] px-4 py-1 text-[12.5px] font-medium text-ink/75">
+              No Account &middot; No Subscription &middot; Under 5 Minutes
+            </span>
 
-          <div className="relative z-10 flex flex-col items-center">
-            <HeroTransmissionBox>
-              <HeroRotatingHeadline />
-            </HeroTransmissionBox>
+            <h1 className="mt-6 font-serif text-[clamp(40px,6vw,64px)] font-medium leading-[1.06] tracking-[-0.025em] text-ink">
+              E-File IRS Form 7004
+              <br />
+              for {SITE_CONFIG.priceDisplay} Flat.
+            </h1>
 
-            <figure
-              className="th-arrive-up mt-7 flex max-w-[560px] flex-col items-center text-center"
-              style={{ animationDelay: "480ms" }}
-            >
-              <blockquote className="font-serif text-[18px] italic leading-[1.5] text-ink/90 sm:text-[20px]">
-                &ldquo;Your AI Assistant can help draft a tax form in
-                seconds&mdash;it just can&apos;t file it. TaxHoss is built to
-                validate and transmit it to the IRS.&rdquo;
-              </blockquote>
-              <figcaption className="mt-3 flex items-center gap-2.5 text-[13.5px]">
-                <Image
-                  src="/images/james-speroni.jpg"
-                  alt={SITE_CONFIG.reviewer.displayTitle}
-                  width={32}
-                  height={32}
-                  className="h-8 w-8 shrink-0 rounded-full object-cover object-top ring-1 ring-line"
-                />
-                <Link
-                  href="/about"
-                  className="group inline-flex items-center gap-1.5 transition"
-                >
-                  <span className="font-medium text-ink group-hover:text-accent">
-                    {SITE_CONFIG.reviewer.displayTitle}
-                  </span>
-                  <span aria-hidden="true" className="text-line">
-                    &middot;
-                  </span>
-                  <span className="text-muted">Founder</span>
-                </Link>
-              </figcaption>
-            </figure>
+            <p className="mt-4 max-w-[540px] text-[16px] leading-[1.6] text-muted sm:text-[17px]">
+              Upload a completed PDF or self-prep online. Built for businesses
+              and AI handoffs.
+            </p>
 
-            <div
-              className="th-arrive-up mt-7 flex flex-wrap items-center justify-center gap-3"
-              style={{ animationDelay: "560ms" }}
-            >
-              <a
-                href="#how-it-works"
-                className="group inline-flex items-center gap-2 rounded-[10px] bg-ink px-5 py-2.5 text-[14px] font-medium text-card shadow-[0_1px_2px_rgba(20,20,19,0.12)] transition hover:bg-ink/90"
+            <div className="mt-7">
+              <Link
+                href="/7004"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-medium text-card shadow-[0_1px_3px_rgba(20,20,19,0.12)] transition hover:bg-accent/90"
               >
-                <span>How it Works</span>
+                <span>Validate &amp; Preview</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+
+            {/* 4-Icon Trust Strip */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[13px] font-medium text-muted">
+              <span className="inline-flex items-center gap-1.5">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
+                  className="h-3.5 w-3.5 text-ink/70"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.7"
+                  strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <path d="M8 3.5V12.5M4.5 9L8 12.5L11.5 9" />
+                  <rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" />
+                  <path d="M5.5 4.5V3.5A1.5 1.5 0 0 1 7 2h2a1.5 1.5 0 0 1 1.5 1.5v1" />
                 </svg>
-              </a>
-
-              <a
-                href="#products"
-                className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-card px-5 py-2.5 text-[14px] font-medium text-ink transition hover:border-ink/25 hover:bg-surface"
-              >
-                <span>Products</span>
-              </a>
+                Built by a CPA
+              </span>
+              <span aria-hidden="true" className="hidden text-line sm:inline">
+                &middot;
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  className="h-3.5 w-3.5 text-ink/70"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
+                  <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+                </svg>
+                Encrypted TLS
+              </span>
+              <span aria-hidden="true" className="hidden text-line sm:inline">
+                &middot;
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  className="h-3.5 w-3.5 text-ink/70"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M8 2L13 4v3.8c0 3-2 5.2-5 6.2-3-1-5-3.2-5-6.2V4l5-2z" />
+                  <path d="M6 8l1.4 1.4L10.3 6.5" />
+                </svg>
+                IRC &sect;7216 Consent
+              </span>
+              <span aria-hidden="true" className="hidden text-line sm:inline">
+                &middot;
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  className="h-3.5 w-3.5 text-ink/70"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <circle cx="8" cy="8" r="6" />
+                  <path d="M5.5 10.5l5-5" />
+                </svg>
+                Zero Upsells
+              </span>
             </div>
+          </div>
+
+          {/* 2-Card Product Fork (Directly Below Hero, Matching Mockup) */}
+          <div className="mx-auto mt-12 max-w-[920px] border-t border-line pt-10">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="flex flex-col justify-between rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition hover:border-accent/40">
+                <div>
+                  <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-ink">
+                    IRS Form 7004 &mdash; {SITE_CONFIG.priceDisplay}
+                  </h2>
+                  <p className="mt-1.5 text-[14px] text-muted">
+                    S-Corps, C-Corps, Partnerships, Multi-Member LLCs
+                  </p>
+                </div>
+                <div className="mt-5">
+                  <Link
+                    href="/7004"
+                    className="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
+                  >
+                    Validate &amp; Preview &rarr;
+                  </Link>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition hover:border-accent/40">
+                <div>
+                  <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-ink">
+                    IRS Form 4868 &mdash; $5
+                  </h2>
+                  <p className="mt-1.5 text-[14px] text-muted">
+                    Individuals &amp; Single-Member LLCs
+                  </p>
+                </div>
+                <div className="mt-5">
+                  <Link
+                    href="/4868"
+                    className="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
+                  >
+                    Validate &amp; Preview &rarr;
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-4 text-center text-[12px] text-muted">
+              Pre-launch preview pending IRS MeF ATS certification (IRS Pub.
+              3112). Free validation &amp; sandbox active today; $0 charged
+              until Production approval.
+            </p>
           </div>
         </section>
 
