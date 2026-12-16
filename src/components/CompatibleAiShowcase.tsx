@@ -50,6 +50,7 @@ export function CompatibleAiShowcase() {
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<"in" | "out">("in");
   const [copied, setCopied] = useState(false);
+  const [promptOpen, setPromptOpen] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -157,15 +158,15 @@ export function CompatibleAiShowcase() {
           })}
         </div>
 
-        {/* Copy Prompt for AI Assistant Pill */}
-        <div className="mt-7 sm:mt-8">
+        {/* Copy Prompt for AI Assistant Split Pill with Expand Arrow */}
+        <div className="mt-7 inline-flex w-full max-w-[340px] items-stretch overflow-hidden rounded-full border border-line bg-card shadow-[0_1px_3px_rgba(20,20,19,0.06)] sm:mt-8 sm:w-auto sm:max-w-none">
           <button
             type="button"
             onClick={handleCopyPrompt}
-            className={`inline-flex min-h-[44px] min-w-[248px] items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-center text-[13.5px] font-medium shadow-[0_1px_3px_rgba(20,20,19,0.06)] transition-all duration-200 ${
+            className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 px-4 py-2.5 text-center text-[13.5px] font-medium transition-all duration-200 sm:min-w-[244px] sm:flex-initial sm:px-5 ${
               copied
-                ? "th-copy-pop border-accent bg-accent text-card"
-                : "border-line bg-card text-ink hover:border-ink/25 hover:bg-surface"
+                ? "th-copy-pop bg-accent text-card"
+                : "text-ink hover:bg-surface"
             }`}
           >
             {copied ? (
@@ -203,7 +204,62 @@ export function CompatibleAiShowcase() {
               </>
             )}
           </button>
+
+          <button
+            type="button"
+            onClick={() => setPromptOpen((prev) => !prev)}
+            aria-expanded={promptOpen}
+            aria-label={promptOpen ? "Hide AI prompt" : "View AI prompt"}
+            title={promptOpen ? "Hide prompt" : "View prompt"}
+            className="inline-flex min-h-[44px] items-center justify-center border-l border-line px-3.5 text-muted transition hover:bg-surface hover:text-ink"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              className={`h-4 w-4 transition-transform duration-200 ${
+                promptOpen ? "rotate-180" : ""
+              }`}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
         </div>
+
+        {/* Collapsible Prompt Box Below Pill */}
+        {promptOpen && (
+          <div
+            onClick={handleCopyPrompt}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleCopyPrompt();
+              }
+            }}
+            aria-label="Click to copy AI assistant prompt"
+            className={`relative mt-5 w-full max-w-[680px] cursor-pointer overflow-hidden rounded-[14px] border p-5 text-left transition-all duration-300 ${
+              copied
+                ? "border-accent bg-accent/[0.04] ring-2 ring-accent/20"
+                : "border-line bg-card shadow-[0_1px_3px_rgba(20,20,19,0.04)] hover:border-ink/25"
+            }`}
+          >
+            {copied && (
+              <span
+                aria-hidden="true"
+                className="th-copy-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-accent/15 to-transparent"
+              />
+            )}
+            <p className="relative font-mono text-[12.5px] leading-[1.65] text-ink/85 sm:text-[13px]">
+              {AI_ASSISTANT_PROMPT}
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );
