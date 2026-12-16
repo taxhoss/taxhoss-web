@@ -203,7 +203,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* 3. Animated Sealed Tax Envelope — Maximally Secure */}
+            {/* 3. Animated Sealed Tax Envelope — IRS-Grade Data Security */}
             <div className="flex flex-col items-center text-center">
               <div className="relative flex h-10 w-10 items-center justify-center sm:h-12 sm:w-12">
                 <svg
@@ -316,8 +316,18 @@ export default function HomePage() {
                 </svg>
               </div>
               <p className="mt-2.5 text-[12px] font-semibold leading-snug text-ink sm:mt-3.5 sm:text-[15.5px]">
-                Maximally Secure
+                IRS-Grade Data Security
               </p>
+              <Link
+                href="/mef-security-and-privacy"
+                className="mt-1 inline-flex items-center gap-1 rounded-full border border-accent/25 bg-accent/[0.08] px-2 py-0.5 text-[10px] font-medium text-accent transition hover:border-accent/45 hover:bg-accent/[0.14] sm:mt-1.5 sm:px-2.5 sm:text-[11.5px]"
+              >
+                <span>
+                  <span className="hidden sm:inline">Data&nbsp;</span>Security
+                  Policy
+                </span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
             </div>
           </div>
         </section>
