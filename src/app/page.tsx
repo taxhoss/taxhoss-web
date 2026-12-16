@@ -49,24 +49,24 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* 1. Above-the-Fold Hero: Matches Mockup Layout (Edits 1–4 Applied) */}
-        <section className="px-6 pb-12 pt-14 sm:pb-16 sm:pt-20">
-          <div className="mx-auto flex max-w-[920px] flex-col items-center text-center">
+        <section className="border-t border-line">
+          <div className="mx-auto flex max-w-[1080px] flex-col items-center px-6 pb-10 pt-10 text-center sm:pb-12 sm:pt-14">
             <span className="inline-flex items-center rounded-full border border-line bg-[#F4F1EA] px-4 py-1 text-[12.5px] font-medium text-ink/75">
               No Account &middot; No Subscription &middot; Under 5 Minutes
             </span>
 
-            <h1 className="mt-6 font-serif text-[clamp(40px,6vw,64px)] font-medium leading-[1.06] tracking-[-0.025em] text-ink">
+            <h1 className="mt-5 font-serif text-[clamp(42px,5.8vw,66px)] font-medium leading-[1.06] tracking-[-0.025em] text-ink">
               E-File IRS Form 7004
               <br />
               for {SITE_CONFIG.priceDisplay} Flat.
             </h1>
 
-            <p className="mt-4 max-w-[540px] text-[16px] leading-[1.6] text-muted sm:text-[17px]">
+            <p className="mt-3.5 max-w-[540px] text-[16px] leading-[1.6] text-muted sm:text-[17px]">
               Upload a completed PDF or self-prep online. Built for businesses
               and AI handoffs.
             </p>
 
-            <div className="mt-7">
+            <div className="mt-6">
               <Link
                 href="/7004"
                 className="inline-flex items-center gap-2 rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-medium text-card shadow-[0_1px_3px_rgba(20,20,19,0.12)] transition hover:bg-accent/90"
@@ -77,7 +77,7 @@ export default function HomePage() {
             </div>
 
             {/* 4-Icon Trust Strip */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[13px] font-medium text-muted">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[13px] font-medium text-muted">
               <span className="inline-flex items-center gap-1.5">
                 <svg
                   aria-hidden="true"
@@ -154,58 +154,60 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 2-Card Product Fork (Directly Below Hero, Matching Mockup) */}
-          <div className="mx-auto mt-12 max-w-[920px] border-t border-line pt-10">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col justify-between rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition hover:border-accent/40">
-                <div>
-                  <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-ink">
-                    IRS Form 7004 &mdash; {SITE_CONFIG.priceDisplay}
-                  </h2>
-                  <p className="mt-1.5 text-[14px] text-muted">
-                    S-Corps, C-Corps, Partnerships, Multi-Member LLCs
-                  </p>
+          {/* 2-Card Product Fork (Full-Width Subtle Band, Matching Mockup) */}
+          <div className="border-y border-line bg-surface/55 py-8 sm:py-10">
+            <div className="mx-auto max-w-[1080px] px-6">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="flex flex-col justify-between rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition hover:border-accent/40">
+                  <div>
+                    <h2 className="text-[19px] font-semibold tracking-[-0.015em] text-ink">
+                      IRS Form 7004 &mdash; {SITE_CONFIG.priceDisplay}
+                    </h2>
+                    <p className="mt-1.5 text-[14.5px] text-muted">
+                      S-Corps, C-Corps, Partnerships, Multi-Member LLCs
+                    </p>
+                  </div>
+                  <div className="mt-5">
+                    <Link
+                      href="/7004"
+                      className="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
+                    >
+                      Validate &amp; Preview &rarr;
+                    </Link>
+                  </div>
                 </div>
-                <div className="mt-5">
-                  <Link
-                    href="/7004"
-                    className="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
-                  >
-                    Validate &amp; Preview &rarr;
-                  </Link>
+
+                <div className="flex flex-col justify-between rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition hover:border-accent/40">
+                  <div>
+                    <h2 className="text-[19px] font-semibold tracking-[-0.015em] text-ink">
+                      IRS Form 4868 &mdash; $5
+                    </h2>
+                    <p className="mt-1.5 text-[14.5px] text-muted">
+                      Individuals &amp; Single-Member LLCs
+                    </p>
+                  </div>
+                  <div className="mt-5">
+                    <Link
+                      href="/4868"
+                      className="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
+                    >
+                      Validate &amp; Preview &rarr;
+                    </Link>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition hover:border-accent/40">
-                <div>
-                  <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-ink">
-                    IRS Form 4868 &mdash; $5
-                  </h2>
-                  <p className="mt-1.5 text-[14px] text-muted">
-                    Individuals &amp; Single-Member LLCs
-                  </p>
-                </div>
-                <div className="mt-5">
-                  <Link
-                    href="/4868"
-                    className="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
-                  >
-                    Validate &amp; Preview &rarr;
-                  </Link>
-                </div>
-              </div>
+              <p className="mt-4 text-center text-[12px] text-muted">
+                Pre-launch preview pending IRS MeF ATS certification (IRS Pub.
+                3112). Free validation &amp; sandbox active today; $0 charged
+                until Production approval.
+              </p>
             </div>
-
-            <p className="mt-4 text-center text-[12px] text-muted">
-              Pre-launch preview pending IRS MeF ATS certification (IRS Pub.
-              3112). Free validation &amp; sandbox active today; $0 charged
-              until Production approval.
-            </p>
           </div>
         </section>
 
         {/* Below-the-Fold Strategy Sections (Items 2, 3, 4) */}
-        <div className="mx-auto max-w-[920px] space-y-24 border-t border-line px-6 pt-16 sm:pt-20">
+        <div className="mx-auto max-w-[1080px] space-y-20 px-6 pt-12 sm:pt-14">
           {/* 2. The Frictionless Flow — AI Prepares. You Review. TaxHoss Transmits. */}
           <section id="how-it-works" className="scroll-mt-12">
             <div className="mx-auto text-center">
