@@ -21,47 +21,65 @@ export const metadata: Metadata = {
 
 const COMPARISON_ROWS = [
   {
-    provider: "TaxHoss.com",
-    standalone7004: "Yes — $9 flat (no software suite)",
-    accountNeeded: "No account required",
-    pdfOrAiInput: "Yes — PDF upload, JSON, REST, MCP",
-    notes: "Pre-launch pending IRS MeF ATS certification; Form 4868 planned at $5.",
+    provider: "TaxHoss",
+    price: "$9.00 flat",
+    account: "No",
+    uploadPdf: "Yes",
+    aiMcp: "Yes (MCP + Deep-Link + JSON)",
+    nameControl: "Yes (Pub. 4163)",
+    stateBulk: "Federal 1065, 1120-S, 1120 (V1: $0 balance due)",
+    bestFor: "Solo LLCs/S-Corps/C-Corps, AI-prepared forms, & completed PDFs",
     highlight: true,
   },
   {
-    provider: "TurboTax Easy Extension",
-    standalone7004: "No — Form 4868 (individual) only",
-    accountNeeded: "Intuit account required",
-    pdfOrAiInput: "No",
-    notes: "Does not file business Form 7004 for Forms 1065, 1120-S, or 1120.",
+    provider: "EZExtension",
+    price: "$9.99",
+    account: "Yes",
+    uploadPdf: "No (web wizard)",
+    aiMcp: "No",
+    nameControl: "Standard check",
+    stateBulk: "Federal focus",
+    bestFor: "Budget filers using a guided web form",
   },
   {
-    provider: "TurboTax Business (Desktop)",
-    standalone7004: "Requires purchasing business software ($100+)",
-    accountNeeded: "Intuit account + desktop install",
-    pdfOrAiInput: "No",
-    notes: "Built for preparing full 1065/1120-S/1120 returns, not quick standalone extensions.",
+    provider: "ExpressExtension",
+    price: "$19.95 (tiered discounts for 11+)",
+    account: "Yes",
+    uploadPdf: "No (wizard / CSV)",
+    aiMcp: "No",
+    nameControl: "Standard check + free retransmit",
+    stateBulk: "Yes (state + bulk)",
+    bestFor: "Firms needing state extensions or bulk CSV filing",
   },
   {
-    provider: "GrantExtension",
-    standalone7004: "Yes — $9.95",
-    accountNeeded: "Account + login",
-    pdfOrAiInput: "No (manual web form)",
-    notes: "Standalone web extension portal.",
+    provider: "TaxBandits",
+    price: "$19.95 (tiered discounts for 11+)",
+    account: "Yes",
+    uploadPdf: "No (wizard / CSV)",
+    aiMcp: "Enterprise API only",
+    nameControl: "Standard check + free retransmit",
+    stateBulk: "Yes (state + 1099/W-2 suite)",
+    bestFor: "High-volume tax pros managing full payroll/1099 suites",
   },
   {
-    provider: "EZExtension (Zenwork)",
-    standalone7004: "Yes — $9.99",
-    accountNeeded: "Account + login",
-    pdfOrAiInput: "No (manual web form)",
-    notes: "Standalone web extension portal.",
+    provider: "FileLater",
+    price: "~$34.95 (shown at checkout)",
+    account: "Yes",
+    uploadPdf: "No (guided wizard)",
+    aiMcp: "No",
+    nameControl: "Standard check",
+    stateBulk: "Federal focus",
+    bestFor: "Filers wanting step-by-step hand-holding",
   },
   {
-    provider: "TaxBandits / ExpressExtension",
-    standalone7004: "Yes — $19.95",
-    accountNeeded: "Account + login",
-    pdfOrAiInput: "No (manual web form / OAuth API)",
-    notes: "Higher per-entity fee for standalone Form 7004.",
+    provider: "Paper Mail (IRS)",
+    price: "$0 (+~$5–$6 Certified Mail)",
+    account: "No",
+    uploadPdf: "Print & mail PDF",
+    aiMcp: "N/A",
+    nameControl: "None (manual)",
+    stateBulk: "Manual per state",
+    bestFor: "Early filers who don't need instant IRS MeF confirmation",
   },
 ];
 
@@ -102,41 +120,83 @@ export default function TurboTaxForm7004StandalonePage() {
     >
       <section>
         <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
-          TurboTax vs. Standalone Form 7004 E-File Providers (2027)
+          Standalone Form 7004 E-File Alternatives Compared (2027)
         </h2>
         <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
-          <table className="w-full min-w-[720px] border-collapse text-left text-[13.5px]">
+          <table className="w-full min-w-[960px] border-collapse text-left text-[13px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
-                <th className="px-4 py-3">Provider</th>
-                <th className="px-4 py-3">Standalone Form 7004?</th>
-                <th className="px-4 py-3">Account Required</th>
-                <th className="px-4 py-3">PDF / AI Input</th>
-                <th className="px-4 py-3">Notes</th>
+                <th className="px-3.5 py-3">Provider</th>
+                <th className="px-3.5 py-3">Price (1 Form)</th>
+                <th className="px-3.5 py-3">Account Required?</th>
+                <th className="px-3.5 py-3">Upload Completed PDF?</th>
+                <th className="px-3.5 py-3">AI / MCP / Deep-Link Handoff?</th>
+                <th className="px-3.5 py-3">Auto IRS Name Control Check?</th>
+                <th className="px-3.5 py-3">State Extensions / Bulk CPA Tools?</th>
+                <th className="px-3.5 py-3">Best For</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {COMPARISON_ROWS.map((row) => (
                 <tr
                   key={row.provider}
-                  className={row.highlight ? "bg-accent/[0.04]" : undefined}
+                  className={
+                    row.highlight ? "align-top bg-accent/[0.04]" : "align-top"
+                  }
                 >
-                  <td className="px-4 py-3.5 font-medium text-ink">
+                  <td className="whitespace-nowrap px-3.5 py-3.5 font-semibold text-ink">
                     {row.provider}
                   </td>
-                  <td className="px-4 py-3.5 font-mono text-[12.5px] text-accent">
-                    {row.standalone7004}
+                  <td
+                    className={`px-3.5 py-3.5 font-mono text-[12.5px] ${
+                      row.highlight
+                        ? "font-semibold text-accent"
+                        : "text-ink/85"
+                    }`}
+                  >
+                    {row.price}
                   </td>
-                  <td className="px-4 py-3.5 text-muted">
-                    {row.accountNeeded}
+                  <td
+                    className={`px-3.5 py-3.5 ${
+                      row.highlight ? "font-semibold text-ink" : "text-muted"
+                    }`}
+                  >
+                    {row.account}
                   </td>
-                  <td className="px-4 py-3.5 text-muted">{row.pdfOrAiInput}</td>
-                  <td className="px-4 py-3.5 text-muted">{row.notes}</td>
+                  <td
+                    className={`px-3.5 py-3.5 ${
+                      row.highlight ? "font-semibold text-accent" : "text-muted"
+                    }`}
+                  >
+                    {row.uploadPdf}
+                  </td>
+                  <td
+                    className={`px-3.5 py-3.5 ${
+                      row.highlight ? "font-medium text-ink" : "text-muted"
+                    }`}
+                  >
+                    {row.aiMcp}
+                  </td>
+                  <td
+                    className={`px-3.5 py-3.5 ${
+                      row.highlight ? "font-medium text-ink" : "text-muted"
+                    }`}
+                  >
+                    {row.nameControl}
+                  </td>
+                  <td className="px-3.5 py-3.5 text-muted">{row.stateBulk}</td>
+                  <td className="px-3.5 py-3.5 text-muted">{row.bestFor}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p className="mt-3 text-[12.5px] text-muted">
+          Note: TaxHoss is currently in Pre-Launch / Early Access pending IRS
+          MeF ATS certification (not yet an Authorized IRS e-file Provider).
+          Competitor prices reflect published standalone retail rates and are
+          subject to provider changes.
+        </p>
       </section>
 
       <section className="rounded-[12px] border border-line bg-surface/65 p-5 text-[14px]">
