@@ -27,7 +27,6 @@ const COMPARISON_ROWS = [
     uploadPdf: "Yes",
     aiMcp: "Yes (MCP + Deep-Link + JSON)",
     nameControl: "Yes (Pub. 4163)",
-    stateBulk: "Federal 1065, 1120-S, 1120 (V1: $0 balance due)",
     bestFor: "Solo LLCs/S-Corps/C-Corps, AI-prepared forms, & completed PDFs",
     highlight: true,
   },
@@ -38,7 +37,6 @@ const COMPARISON_ROWS = [
     uploadPdf: "No (web wizard)",
     aiMcp: "No",
     nameControl: "Standard check",
-    stateBulk: "Federal focus",
     bestFor: "Budget filers using a guided web form",
   },
   {
@@ -48,8 +46,7 @@ const COMPARISON_ROWS = [
     uploadPdf: "No (wizard / CSV)",
     aiMcp: "No",
     nameControl: "Standard check + free retransmit",
-    stateBulk: "Yes (state + bulk)",
-    bestFor: "Firms needing state extensions or bulk CSV filing",
+    bestFor: "Firms needing bulk CSV filing",
   },
   {
     provider: "TaxBandits",
@@ -58,7 +55,6 @@ const COMPARISON_ROWS = [
     uploadPdf: "No (wizard / CSV)",
     aiMcp: "Enterprise API only",
     nameControl: "Standard check + free retransmit",
-    stateBulk: "Yes (state + 1099/W-2 suite)",
     bestFor: "High-volume tax pros managing full payroll/1099 suites",
   },
   {
@@ -68,7 +64,6 @@ const COMPARISON_ROWS = [
     uploadPdf: "No (guided wizard)",
     aiMcp: "No",
     nameControl: "Standard check",
-    stateBulk: "Federal focus",
     bestFor: "Filers wanting step-by-step hand-holding",
   },
   {
@@ -78,7 +73,6 @@ const COMPARISON_ROWS = [
     uploadPdf: "Print & mail PDF",
     aiMcp: "N/A",
     nameControl: "None (manual)",
-    stateBulk: "Manual per state",
     bestFor: "Early filers who don't need instant IRS MeF confirmation",
   },
 ];
@@ -123,7 +117,7 @@ export default function TurboTaxForm7004StandalonePage() {
           Standalone Form 7004 E-File Alternatives Compared (2027)
         </h2>
         <div className="mt-5 overflow-x-auto rounded-[12px] border border-line bg-card">
-          <table className="w-full min-w-[960px] border-collapse text-left text-[13px]">
+          <table className="w-full min-w-[820px] border-collapse text-left text-[13px]">
             <thead>
               <tr className="border-b border-line bg-surface text-[12px] font-medium text-muted">
                 <th className="px-3.5 py-3">Provider</th>
@@ -132,7 +126,6 @@ export default function TurboTaxForm7004StandalonePage() {
                 <th className="px-3.5 py-3">Upload Completed PDF?</th>
                 <th className="px-3.5 py-3">AI / MCP / Deep-Link Handoff?</th>
                 <th className="px-3.5 py-3">Auto IRS Name Control Check?</th>
-                <th className="px-3.5 py-3">State Extensions / Bulk CPA Tools?</th>
                 <th className="px-3.5 py-3">Best For</th>
               </tr>
             </thead>
@@ -184,7 +177,6 @@ export default function TurboTaxForm7004StandalonePage() {
                   >
                     {row.nameControl}
                   </td>
-                  <td className="px-3.5 py-3.5 text-muted">{row.stateBulk}</td>
                   <td className="px-3.5 py-3.5 text-muted">{row.bestFor}</td>
                 </tr>
               ))}
