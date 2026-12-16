@@ -151,9 +151,9 @@ export function CompatibleAiShowcase() {
           <button
             type="button"
             onClick={handleCopyPrompt}
-            className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[13.5px] font-medium shadow-[0_1px_3px_rgba(20,20,19,0.05)] transition ${
+            className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[13.5px] font-medium shadow-[0_1px_3px_rgba(20,20,19,0.06)] transition-all duration-200 ${
               copied
-                ? "border-accent/40 bg-accent/[0.08] text-accent"
+                ? "th-copy-pop border-accent bg-accent text-card shadow-[0_4px_14px_rgba(31,107,78,0.28)]"
                 : "border-line bg-card text-ink hover:border-ink/30 hover:bg-surface"
             }`}
           >
@@ -162,16 +162,16 @@ export function CompatibleAiShowcase() {
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
-                  className="h-4 w-4 text-accent"
+                  className="h-4 w-4 text-card"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
                   <path d="M3.5 8.5L6.5 11.5L12.5 4.5" />
                 </svg>
-                <span>Prompt Copied &mdash; Paste into Your AI Assistant</span>
+                <span>Copied! Paste into {current.name}</span>
               </>
             ) : (
               <>
@@ -192,6 +192,35 @@ export function CompatibleAiShowcase() {
               </>
             )}
           </button>
+        </div>
+
+        {/* Visible Prompt Box Below Pill (with copy flash animation) */}
+        <div
+          onClick={handleCopyPrompt}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleCopyPrompt();
+            }
+          }}
+          aria-label="Click to copy AI assistant prompt"
+          className={`relative mt-5 w-full max-w-[680px] cursor-pointer overflow-hidden rounded-[14px] border p-5 text-left transition-all duration-300 ${
+            copied
+              ? "border-accent bg-accent/[0.04] ring-2 ring-accent/20"
+              : "border-line bg-card shadow-[0_1px_3px_rgba(20,20,19,0.04)] hover:border-ink/25"
+          }`}
+        >
+          {copied && (
+            <span
+              aria-hidden="true"
+              className="th-copy-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-accent/15 to-transparent"
+            />
+          )}
+          <p className="relative font-mono text-[12.5px] leading-[1.65] text-ink/85 sm:text-[13px]">
+            {AI_ASSISTANT_PROMPT}
+          </p>
         </div>
       </div>
     </section>
