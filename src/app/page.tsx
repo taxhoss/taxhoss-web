@@ -51,8 +51,8 @@ export default function HomePage() {
       <SiteHeader animateEntrance />
 
       <main className="flex-1">
-        {/* 1. Above-the-Fold Hero: Raised Transmission Box + Founder Quote + Product Table */}
-        <section className="relative overflow-hidden px-6 pb-12 pt-6 sm:pb-14 sm:pt-8">
+        {/* 1. Above-the-Fold Hero: Raised Transmission Box + Founder Quote */}
+        <section className="relative flex min-h-[calc(100svh-72px)] flex-col items-center justify-start overflow-hidden px-6 pb-20 pt-10 sm:pb-28 sm:pt-16">
           <div
             aria-hidden="true"
             className="th-hero-backdrop pointer-events-none absolute inset-0"
