@@ -77,12 +77,12 @@ export function ScrollRevealProducts() {
             transitionDelay: "960ms",
           }}
         >
-          <table className="w-full border-collapse text-left text-[15px]">
+          <table className="w-full table-fixed border-collapse text-left text-[15px]">
             <thead>
               <tr className="border-b border-line bg-surface/80 text-[12px] font-medium text-muted">
-                <th className="px-6 py-3.5">IRS Form</th>
-                <th className="px-6 py-3.5 text-right">Flat Price</th>
-                <th className="px-6 py-3.5 text-right">Action</th>
+                <th className="w-1/3 px-6 py-3.5 text-left">IRS Form</th>
+                <th className="w-1/3 px-6 py-3.5 text-center">Flat Price</th>
+                <th className="w-1/3 px-6 py-3.5 text-center">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -90,10 +90,13 @@ export function ScrollRevealProducts() {
                 <td className="whitespace-nowrap px-6 py-4 font-semibold text-ink">
                   IRS Form 7004
                 </td>
-                <td className="whitespace-nowrap px-6 py-4 text-right font-serif text-[26px] font-semibold text-accent">
-                  {SITE_CONFIG.priceDisplay}
+                <td className="whitespace-nowrap px-6 py-4 text-center font-serif text-[28px] font-semibold leading-none text-accent">
+                  <sup className="mr-0.5 align-super text-[14px] font-medium">
+                    $
+                  </sup>
+                  {SITE_CONFIG.priceUsd}
                 </td>
-                <td className="whitespace-nowrap px-6 py-4 text-right">
+                <td className="whitespace-nowrap px-6 py-4 text-center">
                   <Link
                     href="/7004"
                     className="inline-flex items-center gap-1.5 rounded-[9px] bg-ink px-4 py-2 text-[13.5px] font-medium text-card transition hover:bg-ink/90"
@@ -107,10 +110,13 @@ export function ScrollRevealProducts() {
                 <td className="whitespace-nowrap px-6 py-4 font-semibold text-ink">
                   IRS Form 4868
                 </td>
-                <td className="whitespace-nowrap px-6 py-4 text-right font-serif text-[26px] font-semibold text-accent">
-                  $5
+                <td className="whitespace-nowrap px-6 py-4 text-center font-serif text-[28px] font-semibold leading-none text-accent">
+                  <sup className="mr-0.5 align-super text-[14px] font-medium">
+                    $
+                  </sup>
+                  5
                 </td>
-                <td className="whitespace-nowrap px-6 py-4 text-right">
+                <td className="whitespace-nowrap px-6 py-4 text-center">
                   <Link
                     href="/4868"
                     className="inline-flex items-center gap-1.5 rounded-[9px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
