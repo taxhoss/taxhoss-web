@@ -132,11 +132,11 @@ export default function HomePage() {
 
             {/* 3 Hero Trust & Speed Pillars */}
             <div
-              className="th-arrive-up mt-12 grid w-full max-w-[860px] grid-cols-1 gap-4 sm:grid-cols-3"
+              className="th-arrive-up mt-12 grid w-full max-w-[760px] grid-cols-1 gap-8 sm:grid-cols-3"
               style={{ animationDelay: "640ms" }}
             >
               {/* 1. IRS MeF ATS Approval (Pending) */}
-              <div className="flex flex-col items-center rounded-[14px] border border-line bg-card/90 px-5 py-5 text-center shadow-[0_1px_3px_rgba(20,20,19,0.03)]">
+              <div className="flex flex-col items-center text-center">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full border border-amber-line bg-amber-bg text-amber-ink">
                   <svg
                     aria-hidden="true"
@@ -155,16 +155,13 @@ export default function HomePage() {
                 <p className="mt-3 text-[14.5px] font-semibold text-ink">
                   IRS MeF ATS Approval
                 </p>
-                <span className="mt-1 inline-flex items-center rounded-full border border-amber-line bg-amber-bg px-2.5 py-0.5 text-[11px] font-medium text-amber-ink">
+                <span className="mt-1.5 inline-flex items-center rounded-full border border-amber-line bg-amber-bg px-2.5 py-0.5 text-[11px] font-medium text-amber-ink">
                   Pending Certification
                 </span>
-                <p className="mt-2 text-[12.5px] leading-[1.5] text-muted">
-                  Pre-launch under IRS Pub. 3112; live validation active today.
-                </p>
               </div>
 
               {/* 2. Animated 60-Second Clock — File in Under One Minute */}
-              <div className="flex flex-col items-center rounded-[14px] border border-line bg-card/90 px-5 py-5 text-center shadow-[0_1px_3px_rgba(20,20,19,0.03)]">
+              <div className="flex flex-col items-center text-center">
                 <div className="relative flex h-11 w-11 items-center justify-center">
                   <svg
                     aria-hidden="true"
@@ -205,16 +202,10 @@ export default function HomePage() {
                 <p className="mt-3 text-[14.5px] font-semibold text-ink">
                   File in Under One Minute
                 </p>
-                <span className="mt-1 inline-flex items-center rounded-full border border-accent/25 bg-accent/[0.07] px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
-                  60-Second Flow
-                </span>
-                <p className="mt-2 text-[12.5px] leading-[1.5] text-muted">
-                  Upload a completed PDF or AI handoff&mdash;no account signup.
-                </p>
               </div>
 
               {/* 3. Maximally Secure */}
-              <div className="flex flex-col items-center rounded-[14px] border border-line bg-card/90 px-5 py-5 text-center shadow-[0_1px_3px_rgba(20,20,19,0.03)]">
+              <div className="flex flex-col items-center text-center">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] text-accent">
                   <svg
                     aria-hidden="true"
@@ -233,12 +224,6 @@ export default function HomePage() {
                 </div>
                 <p className="mt-3 text-[14.5px] font-semibold text-ink">
                   Maximally Secure
-                </p>
-                <span className="mt-1 inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink/75">
-                  TLS &middot; IRS Pub. 4557
-                </span>
-                <p className="mt-2 text-[12.5px] leading-[1.5] text-muted">
-                  Zero-PII validation &amp; hosted IRC &sect;7216 consent boundary.
                 </p>
               </div>
             </div>
