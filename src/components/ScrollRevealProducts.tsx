@@ -52,11 +52,11 @@ export function ScrollRevealProducts() {
           {PROMISE_LINES.map((line, index) => (
             <p
               key={line}
-              className="font-serif text-[clamp(30px,4.6vw,50px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink transition-all duration-700 ease-out"
+              className="font-serif text-[clamp(30px,4.6vw,50px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink transition-all duration-1000 ease-out"
               style={{
                 opacity: visible ? 1 : 0,
-                transform: visible ? "translateY(0px)" : "translateY(28px)",
-                transitionDelay: `${index * 180}ms`,
+                transform: visible ? "translateY(0px)" : "translateY(32px)",
+                transitionDelay: `${index * 320}ms`,
               }}
             >
               {index === 2 ? (
@@ -70,18 +70,17 @@ export function ScrollRevealProducts() {
 
         {/* Simple Product & Pricing Table */}
         <div
-          className="mt-12 overflow-x-auto rounded-[14px] border border-line bg-card shadow-[0_2px_10px_rgba(20,20,19,0.04)] transition-all duration-700 ease-out"
+          className="mx-auto mt-12 max-w-[580px] overflow-x-auto rounded-[14px] border border-line bg-card shadow-[0_2px_10px_rgba(20,20,19,0.04)] transition-all duration-1000 ease-out"
           style={{
             opacity: visible ? 1 : 0,
-            transform: visible ? "translateY(0px)" : "translateY(28px)",
-            transitionDelay: "540ms",
+            transform: visible ? "translateY(0px)" : "translateY(32px)",
+            transitionDelay: "960ms",
           }}
         >
-          <table className="w-full min-w-[580px] border-collapse text-left text-[14.5px]">
+          <table className="w-full border-collapse text-left text-[15px]">
             <thead>
               <tr className="border-b border-line bg-surface/80 text-[12px] font-medium text-muted">
                 <th className="px-6 py-3.5">IRS Form</th>
-                <th className="px-6 py-3.5">Who It&apos;s For</th>
                 <th className="px-6 py-3.5 text-right">Flat Price</th>
                 <th className="px-6 py-3.5 text-right">Action</th>
               </tr>
@@ -90,9 +89,6 @@ export function ScrollRevealProducts() {
               <tr className="transition hover:bg-surface/45">
                 <td className="whitespace-nowrap px-6 py-4 font-semibold text-ink">
                   IRS Form 7004
-                </td>
-                <td className="px-6 py-4 text-muted">
-                  S-Corps, C-Corps, Partnerships &amp; Multi-Member LLCs
                 </td>
                 <td className="whitespace-nowrap px-6 py-4 text-right font-serif text-[26px] font-semibold text-accent">
                   {SITE_CONFIG.priceDisplay}
@@ -111,9 +107,6 @@ export function ScrollRevealProducts() {
                 <td className="whitespace-nowrap px-6 py-4 font-semibold text-ink">
                   IRS Form 4868
                 </td>
-                <td className="px-6 py-4 text-muted">
-                  Individuals, Sole Proprietors &amp; Single-Member LLCs
-                </td>
                 <td className="whitespace-nowrap px-6 py-4 text-right font-serif text-[26px] font-semibold text-accent">
                   $5
                 </td>
@@ -131,10 +124,10 @@ export function ScrollRevealProducts() {
         </div>
 
         <p
-          className="mt-4 text-center text-[12px] text-muted transition-opacity duration-700"
+          className="mt-4 text-center text-[12px] text-muted transition-opacity duration-1000"
           style={{
             opacity: visible ? 1 : 0,
-            transitionDelay: "680ms",
+            transitionDelay: "1150ms",
           }}
         >
           Pre-launch preview pending IRS MeF ATS certification (IRS Pub. 3112).
