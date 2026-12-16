@@ -7,6 +7,7 @@ import { HeroTransmissionBox } from "@/components/HeroTransmissionBox";
 import { HeroRotatingHeadline } from "@/components/HeroRotatingHeadline";
 import { ScrollRevealProducts } from "@/components/ScrollRevealProducts";
 import { CompatibleAiShowcase } from "@/components/CompatibleAiShowcase";
+import { PriceComparisonSection } from "@/components/PriceComparisonSection";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -202,22 +203,116 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* 3. Maximally Secure */}
+            {/* 3. Animated Sealed Tax Envelope — Maximally Secure */}
             <div className="flex flex-col items-center text-center">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] text-accent sm:h-12 sm:w-12">
+              <div className="relative flex h-10 w-10 items-center justify-center sm:h-12 sm:w-12">
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4 sm:h-5 sm:w-5"
+                  viewBox="0 0 48 48"
+                  className="h-10 w-10 sm:h-12 sm:w-12"
                   fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
                 >
-                  <rect x="5" y="11" width="14" height="10" rx="2" />
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                  <circle cx="12" cy="16" r="1" fill="currentColor" />
+                  {/* Open back flap (folds down to horizon) */}
+                  <path
+                    d="M8.6 17.5 L24 9.5 L39.4 17.5 Z"
+                    fill="#F3F2EE"
+                    stroke="#141413"
+                    strokeWidth="1.9"
+                    strokeLinejoin="round"
+                    className="th-env-flap-back"
+                  />
+
+                  {/* Envelope interior back wall */}
+                  <rect
+                    x="8"
+                    y="17.5"
+                    width="32"
+                    height="21"
+                    rx="2.5"
+                    fill="#F3F2EE"
+                    stroke="#141413"
+                    strokeWidth="1.9"
+                  />
+
+                  {/* Tax return slip sliding inside */}
+                  <g className="th-env-doc">
+                    <rect
+                      x="14"
+                      y="10.5"
+                      width="20"
+                      height="15"
+                      rx="1.5"
+                      fill="#FFFFFF"
+                      stroke="#141413"
+                      strokeWidth="1.6"
+                    />
+                    <line
+                      x1="18"
+                      y1="14.5"
+                      x2="30"
+                      y2="14.5"
+                      stroke="#1F6B4E"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="18"
+                      y1="18"
+                      x2="26.5"
+                      y2="18"
+                      stroke="#65645F"
+                      strokeWidth="1.3"
+                      strokeLinecap="round"
+                    />
+                  </g>
+
+                  {/* Envelope front pocket (covers tucked slip) */}
+                  <path
+                    d="M8 18.5 L24 29 L40 18.5 L40 36 A2.5 2.5 0 0 1 37.5 38.5 L10.5 38.5 A2.5 2.5 0 0 1 8 36 Z"
+                    fill="#FFFFFF"
+                    stroke="#141413"
+                    strokeWidth="1.9"
+                    strokeLinejoin="round"
+                  />
+
+                  {/* Closing front flap */}
+                  <path
+                    d="M8.6 17.5 L24 29 L39.4 17.5 Z"
+                    fill="#FFFFFF"
+                    stroke="#141413"
+                    strokeWidth="1.9"
+                    strokeLinejoin="round"
+                    className="th-env-flap-front"
+                  />
+
+                  {/* Subtle emerald pulse ring on seal stamp */}
+                  <circle
+                    cx="24"
+                    cy="28.5"
+                    r="6.5"
+                    stroke="#1F6B4E"
+                    strokeWidth="1.4"
+                    className="th-env-ring"
+                  />
+
+                  {/* Forest-emerald security wax seal + checkmark */}
+                  <g className="th-env-seal">
+                    <circle
+                      cx="24"
+                      cy="28.5"
+                      r="6.5"
+                      fill="#1F6B4E"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.6"
+                    />
+                    <path
+                      d="M21.2 28.6 L23.1 30.5 L27 26.5"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </g>
                 </svg>
               </div>
               <p className="mt-2.5 text-[12px] font-semibold leading-snug text-ink sm:mt-3.5 sm:text-[15.5px]">
@@ -232,6 +327,9 @@ export default function HomePage() {
 
         {/* Page 3: Animated Compatible AI Assistants Showcase */}
         <CompatibleAiShowcase />
+
+        {/* Page 4: Minimalist Price Comparison */}
+        <PriceComparisonSection />
       </main>
 
       <SiteFooter />
