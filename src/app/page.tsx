@@ -7,6 +7,7 @@ import { HeroTransmissionBox } from "@/components/HeroTransmissionBox";
 import { HeroRotatingHeadline } from "@/components/HeroRotatingHeadline";
 import { TransmissionFlowDiagram } from "@/components/TransmissionFlowDiagram";
 import { ScrollRevealProducts } from "@/components/ScrollRevealProducts";
+import { CompatibleAiShowcase } from "@/components/CompatibleAiShowcase";
 import { ReviewerBanner } from "@/components/ReviewerBanner";
 import {
   COMPARISON_ROWS,
@@ -232,6 +233,9 @@ export default function HomePage() {
 
         {/* Page 2: Scroll-Reveal Promises + Simple Form 7004 / 4868 Product Table */}
         <ScrollRevealProducts />
+
+        {/* Page 3: Animated Compatible AI Assistants Showcase */}
+        <CompatibleAiShowcase />
 
         {/* Below-the-Fold Strategy Sections (Items 2, 3, 4) */}
         <div className="mx-auto max-w-[920px] space-y-24 border-t border-line px-6 pt-16 sm:pt-20">
