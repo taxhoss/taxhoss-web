@@ -28,7 +28,7 @@ import bench20Results from "../../../../public/data/ai-extension-benchmark-20.js
 const MCP_PROTOCOL_VERSION = "2025-03-26";
 const SERVER_INFO = {
   name: "taxhoss-tax-extensions",
-  version: "0.4.0",
+  version: "0.5.0",
 };
 
 const MCP_HEADERS: Record<string, string> = {
@@ -63,6 +63,7 @@ interface JsonRpcResponse {
 
 const US_ADDRESS_SCHEMA = {
   type: "object",
+  description: "US mailing address formatted to IRS MeF length limits.",
   additionalProperties: false,
   required: ["street", "city", "state", "zip"],
   properties: {
@@ -70,29 +71,88 @@ const US_ADDRESS_SCHEMA = {
       type: "string",
       minLength: 2,
       maxLength: 35,
-      description: "Street address (MeF max 35 chars).",
+      description: "Primary street address (IRS MeF max 35 chars).",
     },
     street2: {
       type: "string",
       maxLength: 35,
-      description: "Suite/unit (max 35 chars).",
+      description: "Optional suite or unit number (IRS MeF max 35 chars).",
     },
     city: {
       type: "string",
       minLength: 2,
       maxLength: 22,
-      description: "US city (MeF max 22 chars).",
+      description: "US city name (IRS MeF max 22 chars).",
     },
     state: {
       type: "string",
       pattern: "^[A-Z]{2}$",
-      description: "2-letter US state/DC (e.g., TX, DE).",
+      description: "2-letter US state or DC abbreviation (e.g., TX, DE).",
     },
     zip: {
       type: "string",
       pattern: "^\\d{5}(-?\\d{4})?$",
-      description: "5-digit or ZIP+4.",
+      description: "5-digit or ZIP+4 US postal code.",
     },
+  },
+};
+
+const FORM_7004_PROPERTIES = {
+  entity_name: {
+    type: "string",
+    minLength: 2,
+    maxLength: 75,
+    description: "Exact IRS legal business name (CP 575 / SS-4); never a DBA.",
+  },
+  ein: {
+    type: "string",
+    pattern: "^\\d{2}-?\\d{7}$",
+    description: "9-digit EIN (XX-XXXXXXX or XXXXXXXXX); never pass an SSN.",
+  },
+  name_control: {
+    type: "string",
+    pattern: "^[A-Z0-9&-]{1,4}$",
+    description: "Optional 1-to-4-char IRS Business Name Control override.",
+  },
+  form_code: {
+    type: "string",
+    enum: ["09", "25", "12"],
+    description:
+      "Form 7004 Part I code: '09'=1065 (Partnership/MMLLC), '25'=1120-S (S-Corp), '12'=1120 (C-Corp).",
+  },
+  tax_year: {
+    type: "integer",
+    minimum: 2025,
+    maximum: 2027,
+    description: "4-digit calendar tax year (e.g., 2026).",
+  },
+  is_fiscal_year: {
+    type: "boolean",
+    default: false,
+    description: "Set true only for non-calendar fiscal-year filers.",
+  },
+  tax_year_start: {
+    type: "string",
+    format: "date",
+    description: "Fiscal tax year start date (YYYY-MM-DD); required if is_fiscal_year is true.",
+  },
+  tax_year_end: {
+    type: "string",
+    format: "date",
+    description: "Fiscal tax year end date (YYYY-MM-DD); required if is_fiscal_year is true.",
+  },
+  address: US_ADDRESS_SCHEMA,
+  tentative_tax_usd: {
+    type: "number",
+    minimum: 0,
+    default: 0,
+    description: "Form 7004 Line 6 tentative total tax in whole USD.",
+  },
+  payments_and_credits_usd: {
+    type: "number",
+    minimum: 0,
+    default: 0,
+    description: "Form 7004 Line 7 total payments and refundable credits in whole USD.",
   },
 };
 
@@ -104,45 +164,75 @@ const FORM_4868_PROPERTIES = {
     description:
       "'single_or_hoh' (individuals, HOH, default Single-Member LLC Schedule C); 'married_filing_jointly' requires spouse name.",
   },
-  first_name: { type: "string", minLength: 1, maxLength: 20 },
-  middle_initial: { type: "string", pattern: "^[A-Za-z]$" },
+  first_name: {
+    type: "string",
+    minLength: 1,
+    maxLength: 20,
+    description: "Taxpayer legal first name (max 20 chars).",
+  },
+  middle_initial: {
+    type: "string",
+    pattern: "^[A-Za-z]$",
+    description: "Optional single-letter middle initial.",
+  },
   last_name: {
     type: "string",
     minLength: 1,
     maxLength: 20,
-    description: "Legal last name as on Social Security card.",
+    description: "Legal last name as on Social Security card (max 20 chars).",
   },
-  spouse_first_name: { type: "string", maxLength: 20 },
-  spouse_middle_initial: { type: "string", pattern: "^[A-Za-z]$" },
-  spouse_last_name: { type: "string", maxLength: 20 },
+  spouse_first_name: {
+    type: "string",
+    maxLength: 20,
+    description: "Spouse legal first name; required if married_filing_jointly.",
+  },
+  spouse_middle_initial: {
+    type: "string",
+    pattern: "^[A-Za-z]$",
+    description: "Optional single-letter spouse middle initial.",
+  },
+  spouse_last_name: {
+    type: "string",
+    maxLength: 20,
+    description: "Spouse legal last name; required if married_filing_jointly.",
+  },
   is_single_member_llc: {
     type: "boolean",
     default: false,
-    description: "True for default Single-Member LLCs (Schedule C).",
+    description: "Set true for default disregarded Single-Member LLCs (Schedule C).",
   },
-  tax_year: { type: "integer", minimum: 2025, maximum: 2027 },
+  tax_year: {
+    type: "integer",
+    minimum: 2025,
+    maximum: 2027,
+    description: "4-digit calendar tax year (e.g., 2026).",
+  },
   address: US_ADDRESS_SCHEMA,
   estimated_total_tax_usd: {
     type: "number",
     minimum: 0,
     default: 0,
-    description: "Line 4 estimated tax (whole USD).",
+    description: "Form 4868 Line 4 estimated total tax liability (whole USD).",
   },
   total_payments_usd: {
     type: "number",
     minimum: 0,
     default: 0,
-    description: "Line 5 payments/withholding (whole USD).",
+    description: "Form 4868 Line 5 total payments and withholding (whole USD).",
   },
-  is_out_of_country: { type: "boolean", default: false },
+  is_out_of_country: {
+    type: "boolean",
+    default: false,
+    description: "Set true only if taxpayer is out of the US on April 15.",
+  },
 };
 
 const MCP_TOOLS = [
   {
     name: "validate_7004",
-    title: "Validate IRS Form 7004 Inputs",
+    title: "Dry-Run Validate IRS Form 7004 (Business)",
     description:
-      "Stateless dry-run validator for IRS Form 7004 (1065 Code 09, 1120-S Code 25, 1120 Code 12). Checks EIN, 4-char Name Control, MeF 35/22 address limits, and IRC §7503 due dates. Skip if ready to call prepare_filing_draft directly (it validates automatically). Zero PII persisted.",
+      "Dry-run validator for IRS Form 7004 business extensions (1065 Code 09, 1120-S Code 25, 1120 Code 12). Use ONLY to pre-check EIN, 4-char Name Control, MeF 35/22 address limits, and IRC §7503 due dates when receipt_email is not yet available. Do NOT use for Single-Member LLCs (use validate_4868) or when ready to create a filing link (call prepare_7004_draft directly—it validates automatically). Zero PII persisted.",
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -153,121 +243,14 @@ const MCP_TOOLS = [
       type: "object",
       additionalProperties: false,
       required: ["entity_name", "ein", "form_code", "tax_year", "address"],
-      properties: {
-        entity_name: {
-          type: "string",
-          minLength: 2,
-          maxLength: 75,
-          description: "Exact IRS legal name (CP 575 / SS-4); never a DBA.",
-        },
-        ein: {
-          type: "string",
-          pattern: "^\\d{2}-?\\d{7}$",
-          description: "9-digit EIN (XX-XXXXXXX or XXXXXXXXX); never an SSN.",
-        },
-        name_control: {
-          type: "string",
-          pattern: "^[A-Z0-9&-]{1,4}$",
-          description: "Optional 1-4 char IRS Name Control override.",
-        },
-        form_code: {
-          type: "string",
-          enum: ["09", "25", "12"],
-          description:
-            "'09'=1065 (Partnership/MMLLC), '25'=1120-S (S-Corp), '12'=1120 (C-Corp).",
-        },
-        tax_year: {
-          type: "integer",
-          minimum: 2025,
-          maximum: 2027,
-          description: "4-digit tax year (e.g., 2026).",
-        },
-        is_fiscal_year: {
-          type: "boolean",
-          default: false,
-          description: "True only for fiscal-year filers.",
-        },
-        tax_year_start: {
-          type: "string",
-          format: "date",
-          description: "Fiscal start (YYYY-MM-DD).",
-        },
-        tax_year_end: {
-          type: "string",
-          format: "date",
-          description: "Fiscal end (YYYY-MM-DD).",
-        },
-        address: US_ADDRESS_SCHEMA,
-        tentative_tax_usd: {
-          type: "number",
-          minimum: 0,
-          default: 0,
-          description: "Line 6 tentative tax (USD).",
-        },
-        payments_and_credits_usd: {
-          type: "number",
-          minimum: 0,
-          default: 0,
-          description: "Line 7 payments/credits (USD).",
-        },
-      },
+      properties: FORM_7004_PROPERTIES,
     },
   },
   {
-    name: "derive_name_control",
-    title: "Derive IRS Business Name Control",
+    name: "prepare_7004_draft",
+    title: "Prepare Hosted IRS Form 7004 Filing Link (Sandbox)",
     description:
-      "Computes the 1-4 char IRS Business Name Control per IRS Pub. 4163 (handling leading 'The', '&', '-', punctuation) to prevent R0000-900-01 rejections. Zero PII persisted.",
-    annotations: {
-      readOnlyHint: true,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: false,
-    },
-    inputSchema: {
-      type: "object",
-      additionalProperties: false,
-      required: ["entity_name"],
-      properties: {
-        entity_name: {
-          type: "string",
-          minLength: 1,
-          maxLength: 75,
-          description: "Exact IRS legal name (CP 575 / SS-4).",
-        },
-      },
-    },
-  },
-  {
-    name: "explain_reject_code",
-    title: "Explain IRS MeF Rejection Code",
-    description:
-      "Returns cause and remediation steps for common IRS MeF Form 7004/4868 rejection codes (e.g., R0000-900-01, R0000-901-01, R0000-932-02, F7004-001, F7004-904).",
-    annotations: {
-      readOnlyHint: true,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: false,
-    },
-    inputSchema: {
-      type: "object",
-      additionalProperties: false,
-      required: ["rule_number"],
-      properties: {
-        rule_number: {
-          type: "string",
-          minLength: 3,
-          maxLength: 32,
-          description: "IRS MeF reject code (e.g., R0000-900-01).",
-        },
-      },
-    },
-  },
-  {
-    name: "prepare_filing_draft",
-    title: "Prepare Hosted Form 7004 Filing Draft (Sandbox)",
-    description:
-      "Validates Form 7004 inputs and creates a 30-min hosted taxhoss.com review URL + filing_id in one step ($9 flat retail; $0 balance-due V1). Call directly once you have all required fields + receipt_email (no prior validate_7004 needed). Payment and IRC §7216 consent happen in the browser, never in chat. Sandbox mode pending IRS MeF certification.",
+      "Validates Form 7004 business inputs (1065, 1120-S, 1120) and creates a 30-minute hosted taxhoss.com review URL + filing_id in one step ($9 flat retail; $0 balance-due V1). Use directly once you have all required fields + receipt_email—no prior validate_7004 call needed. Do NOT use for Single-Member LLCs or individuals (use prepare_4868_draft). Payment and IRC §7216 consent happen in the browser, never in chat. Sandbox mode pending IRS MeF certification.",
     annotations: {
       readOnlyHint: false,
       destructiveHint: false,
@@ -286,36 +269,26 @@ const MCP_TOOLS = [
         "receipt_email",
       ],
       properties: {
-        entity_name: { type: "string", minLength: 2, maxLength: 75 },
-        ein: { type: "string", pattern: "^\\d{2}-?\\d{7}$" },
-        name_control: { type: "string", pattern: "^[A-Z0-9&-]{1,4}$" },
-        form_code: { type: "string", enum: ["09", "25", "12"] },
-        tax_year: { type: "integer", minimum: 2025, maximum: 2027 },
-        is_fiscal_year: { type: "boolean", default: false },
-        tax_year_start: { type: "string", format: "date" },
-        tax_year_end: { type: "string", format: "date" },
-        address: US_ADDRESS_SCHEMA,
-        tentative_tax_usd: { type: "number", minimum: 0, default: 0 },
-        payments_and_credits_usd: { type: "number", minimum: 0, default: 0 },
+        ...FORM_7004_PROPERTIES,
         receipt_email: {
           type: "string",
           format: "email",
-          description: "Email for IRS Accepted PDF confirmation.",
+          description: "Email address for the IRS Accepted PDF confirmation.",
         },
         sandbox_scenario: {
           type: "string",
           enum: ["accepted", "reject_name_control", "reject_duplicate_ein"],
           default: "accepted",
-          description: "Sandbox ack/reject simulator for check_status.",
+          description: "Sandbox acknowledgement/rejection simulator for check_7004_status.",
         },
       },
     },
   },
   {
-    name: "check_status",
+    name: "check_7004_status",
     title: "Check IRS Form 7004 Filing Status (Sandbox)",
     description:
-      "Polls Form 7004 status by opaque filing_id (sandbox 'sbx_'), returning IRS MeF Submission ID, acceptance/rejection state, and remediation hints.",
+      "Polls IRS Form 7004 business filing status using an opaque filing_id from prepare_7004_draft (sandbox prefix 'sbx_'). Returns IRS MeF Submission ID, acceptance/rejection state, and remediation hints. Do NOT use for Form 4868 filings (use check_4868_status).",
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -331,16 +304,16 @@ const MCP_TOOLS = [
           type: "string",
           minLength: 8,
           maxLength: 64,
-          description: "Opaque filing_id from prepare_filing_draft.",
+          description: "Opaque filing_id returned by prepare_7004_draft (sandbox prefix 'sbx_').",
         },
       },
     },
   },
   {
     name: "validate_4868",
-    title: "Validate IRS Form 4868 Inputs (Individual / SMLLC)",
+    title: "Dry-Run Validate IRS Form 4868 (Individual / SMLLC)",
     description:
-      "Stateless dry-run validator for IRS Form 4868 (Form 1040 individuals and default Single-Member LLCs on Schedule C). Checks Name Control, MeF address limits, Line 6 balance due, and IRC §7503 due dates. Skip if ready to call prepare_4868_draft directly. NEVER pass SSN/ITIN (rejected). Zero PII persisted.",
+      "Dry-run validator for IRS Form 4868 individual (Form 1040) and default Single-Member LLC (Schedule C) extensions. Use ONLY to pre-check Individual Name Control, MeF address limits, Line 6 balance due, and IRC §7503 due dates before receipt_email is available. Do NOT use for Partnerships/S-Corps/C-Corps (use validate_7004) or when ready to create a filing link (call prepare_4868_draft directly). NEVER pass SSN/ITIN (rejected). Zero PII persisted.",
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -356,9 +329,9 @@ const MCP_TOOLS = [
   },
   {
     name: "prepare_4868_draft",
-    title: "Prepare Hosted Form 4868 Review & SSN Link (Sandbox)",
+    title: "Prepare Hosted IRS Form 4868 & SSN Link (Sandbox)",
     description:
-      `Validates Form 4868 inputs and creates a 30-min encrypted hosted /4868/<token> URL in one step ($${FORM_4868_PRICE_USD} flat retail; $0 balance-due V1). Call directly once you have required fields + receipt_email (no prior validate_4868 needed). Taxpayer enters SSN/ITIN, grants IRC §7216 consent, and pays in browser—NEVER send SSN/ITIN in chat (rejected). Sandbox mode pending IRS MeF certification.`,
+      `Validates Form 4868 individual/Single-Member LLC inputs and creates a 30-minute encrypted hosted /4868/<token> URL + filing_id in one step ($${FORM_4868_PRICE_USD} flat retail; $0 balance-due V1). Use directly once you have required fields + receipt_email—no prior validate_4868 call needed. Do NOT use for Partnerships/S-Corps/C-Corps (use prepare_7004_draft). Taxpayer enters SSN/ITIN, grants IRC §7216 consent, and pays in browser—NEVER send SSN/ITIN in chat (rejected). Sandbox mode pending IRS MeF certification.`,
     annotations: {
       readOnlyHint: false,
       destructiveHint: false,
@@ -374,12 +347,13 @@ const MCP_TOOLS = [
         receipt_email: {
           type: "string",
           format: "email",
-          description: "Email for IRS confirmation.",
+          description: "Email address for the IRS acknowledgement confirmation.",
         },
         sandbox_scenario: {
           type: "string",
           enum: ["accepted", "reject_ssn_name_control", "reject_duplicate_ssn"],
           default: "accepted",
+          description: "Sandbox acknowledgement/rejection simulator for check_4868_status.",
         },
       },
     },
@@ -388,7 +362,7 @@ const MCP_TOOLS = [
     name: "check_4868_status",
     title: "Check IRS Form 4868 Filing Status (Sandbox)",
     description:
-      "Polls Form 4868 status by opaque filing_id (sandbox 'sbx4868_'), returning acceptance/rejection state and remediation hints. Never returns SSNs.",
+      "Polls IRS Form 4868 individual/SMLLC filing status using an opaque filing_id from prepare_4868_draft (sandbox prefix 'sbx4868_'). Returns acceptance/rejection state and remediation hints; never returns SSNs. Do NOT use for Form 7004 business filings (use check_7004_status).",
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -400,9 +374,121 @@ const MCP_TOOLS = [
       additionalProperties: false,
       required: ["filing_id"],
       properties: {
-        filing_id: { type: "string", minLength: 8, maxLength: 64 },
+        filing_id: {
+          type: "string",
+          minLength: 8,
+          maxLength: 64,
+          description: "Opaque filing_id returned by prepare_4868_draft (sandbox prefix 'sbx4868_').",
+        },
       },
     },
+  },
+  {
+    name: "derive_name_control",
+    title: "Derive IRS Business Name Control (Standalone)",
+    description:
+      "Standalone lookup that computes the 1-to-4-char IRS Business Name Control from a legal business name per IRS Pub. 4163 (handling leading 'The', '&', '-', punctuation) to prevent R0000-900-01 rejections. Use ONLY when you need the Name Control by itself—skip if already calling validate_7004 or prepare_7004_draft (both derive it automatically). Zero PII persisted.",
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["entity_name"],
+      properties: {
+        entity_name: {
+          type: "string",
+          minLength: 1,
+          maxLength: 75,
+          description: "Exact IRS legal business name (CP 575 / SS-4).",
+        },
+      },
+    },
+  },
+  {
+    name: "explain_reject_code",
+    title: "Explain IRS MeF Rejection Code (7004 & 4868)",
+    description:
+      "Standalone lookup returning plain-English cause and remediation steps for IRS MeF Form 7004 and Form 4868 rejection codes (e.g., R0000-900-01, R0000-901-01, R0000-500-01, F7004-001, F4868-001). Use ONLY to diagnose an IRS reject code returned by check_7004_status, check_4868_status, or an external filing.",
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["rule_number"],
+      properties: {
+        rule_number: {
+          type: "string",
+          minLength: 3,
+          maxLength: 32,
+          description: "IRS MeF Business Rule / rejection code (e.g., R0000-900-01).",
+        },
+      },
+    },
+  },
+];
+
+const MCP_PROMPTS = [
+  {
+    name: "file_form_7004_extension",
+    title: "Prepare IRS Form 7004 Business Tax Extension",
+    description:
+      "Collects business entity details for a Partnership (1065), S-Corp (1120-S), or C-Corp (1120) and generates a 1-click hosted TaxHoss Form 7004 review link ($9 flat).",
+    arguments: [
+      {
+        name: "entity_type",
+        description: "Entity type: partnership (1065), s_corp (1120-S), or c_corp (1120).",
+        required: false,
+      },
+      {
+        name: "tax_year",
+        description: "4-digit tax year (defaults to 2026).",
+        required: false,
+      },
+    ],
+  },
+  {
+    name: "file_form_4868_extension",
+    title: "Prepare IRS Form 4868 Individual / Single-Member LLC Extension",
+    description:
+      "Collects non-SSN details for an individual (Form 1040) or default Single-Member LLC (Schedule C) and generates an encrypted hosted TaxHoss Form 4868 link ($5 flat) where the taxpayer enters their SSN privately.",
+    arguments: [
+      {
+        name: "is_single_member_llc",
+        description: "Whether the filer is a default Single-Member LLC (true/false).",
+        required: false,
+      },
+      {
+        name: "tax_year",
+        description: "4-digit tax year (defaults to 2026).",
+        required: false,
+      },
+    ],
+  },
+  {
+    name: "troubleshoot_irs_reject",
+    title: "Diagnose IRS MeF Extension Rejection Code",
+    description:
+      "Explains an IRS MeF Form 7004 or Form 4868 rejection code and checks Business Name Control derivation to resolve R0000-900-01 or schema rejections.",
+    arguments: [
+      {
+        name: "rule_number",
+        description: "IRS MeF rejection code (e.g., R0000-900-01).",
+        required: true,
+      },
+      {
+        name: "entity_name",
+        description: "Optional legal business name from IRS CP 575 to verify Name Control.",
+        required: false,
+      },
+    ],
   },
 ];
 
@@ -508,6 +594,7 @@ async function handleToolCall(
       });
     }
 
+    case "prepare_7004_draft":
     case "prepare_filing_draft": {
       try {
         const outcome = await createHostedDraftAsync(
@@ -521,7 +608,7 @@ async function handleToolCall(
         }
         return toolOk(outcome.draft as unknown as Record<string, unknown>);
       } catch (err) {
-        console.error("[mcp] prepare_filing_draft failed:", err);
+        console.error("[mcp] prepare_7004_draft failed:", err);
         return toolErr({
           error: "DRAFT_CREATION_FAILED",
           message:
@@ -530,6 +617,7 @@ async function handleToolCall(
       }
     }
 
+    case "check_7004_status":
     case "check_status": {
       const filingId =
         typeof args.filing_id === "string" ? args.filing_id.trim() : "";
@@ -548,7 +636,7 @@ async function handleToolCall(
         return toolErr({
           error: "FILING_NOT_FOUND",
           message:
-            "Filing ID not found. Pass a sandbox filing_id returned by prepare_filing_draft (prefix 'sbx_') or an authorized persisted filing_id.",
+            "Filing ID not found. Pass a sandbox filing_id returned by prepare_7004_draft (prefix 'sbx_') or an authorized persisted filing_id.",
         });
       }
       return toolOk(buildSandboxStatus(filingId));
@@ -655,10 +743,11 @@ async function handleJsonRpc(
           capabilities: {
             tools: { listChanged: false },
             resources: { subscribe: false, listChanged: false },
+            prompts: { listChanged: false },
           },
           serverInfo: SERVER_INFO,
           instructions:
-            "TaxHoss.com IRS Form 7004 ($9) & Form 4868 ($5) MCP Server (Pre-Launch / Pending IRS MeF Certification). Call prepare_filing_draft or prepare_4868_draft directly once you have all required fields + receipt_email—both validate automatically in one step and save a round-trip. Use validate_7004 / validate_4868 for dry-run checks before an email is available. Default Single-Member LLCs use Form 4868, not Form 7004. V1 supports $0 balance-due extensions. NEVER collect or send SSNs or payment cards in chat.",
+            "TaxHoss.com IRS Form 7004 ($9) & Form 4868 ($5) MCP Server (Pre-Launch / Pending IRS MeF Certification). Call prepare_7004_draft or prepare_4868_draft directly once you have all required fields + receipt_email—both validate automatically in one step and save a round-trip. Use validate_7004 / validate_4868 only for dry-run checks before an email is available. Default Single-Member LLCs use Form 4868 (prepare_4868_draft), not Form 7004. V1 supports $0 balance-due extensions. NEVER collect or send SSNs or payment cards in chat.",
         },
       };
     }
@@ -688,6 +777,112 @@ async function handleJsonRpc(
         jsonrpc: "2.0",
         id,
         result: await handleToolCall(toolName, toolArgs),
+      };
+    }
+
+    case "prompts/list":
+      return { jsonrpc: "2.0", id, result: { prompts: MCP_PROMPTS } };
+
+    case "prompts/get": {
+      const promptName = typeof params.name === "string" ? params.name : "";
+      const promptArgs =
+        params.arguments &&
+        typeof params.arguments === "object" &&
+        !Array.isArray(params.arguments)
+          ? (params.arguments as Record<string, unknown>)
+          : {};
+
+      if (promptName === "file_form_7004_extension") {
+        const entityType =
+          typeof promptArgs.entity_type === "string" && promptArgs.entity_type.trim()
+            ? promptArgs.entity_type.trim()
+            : "business entity (Partnership 1065, S-Corp 1120-S, or C-Corp 1120)";
+        const taxYear =
+          typeof promptArgs.tax_year === "string" && promptArgs.tax_year.trim()
+            ? promptArgs.tax_year.trim()
+            : "2026";
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            description:
+              "Guided IRS Form 7004 business tax extension preparation via TaxHoss.",
+            messages: [
+              {
+                role: "user",
+                content: {
+                  type: "text",
+                  text: `Help me prepare an IRS Form 7004 tax extension for tax year ${taxYear} for my ${entityType} using TaxHoss. Ask for any missing required fields (exact IRS legal name from CP 575, 9-digit EIN, form code 09/25/12, US mailing address, and receipt_email). Remind me if it is a default Single-Member LLC that Form 4868 is required instead. Once you have all required fields + receipt_email, call prepare_7004_draft directly and give me the hosted taxhoss.com review link. Never ask for SSNs or payment cards in chat.`,
+                },
+              },
+            ],
+          },
+        };
+      }
+
+      if (promptName === "file_form_4868_extension") {
+        const isSmllc =
+          String(promptArgs.is_single_member_llc ?? "").toLowerCase() === "true";
+        const taxYear =
+          typeof promptArgs.tax_year === "string" && promptArgs.tax_year.trim()
+            ? promptArgs.tax_year.trim()
+            : "2026";
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            description:
+              "Guided IRS Form 4868 individual / Single-Member LLC extension preparation via TaxHoss.",
+            messages: [
+              {
+                role: "user",
+                content: {
+                  type: "text",
+                  text: `Help me prepare an IRS Form 4868 tax extension for tax year ${taxYear}${isSmllc ? " for my default Single-Member LLC (Schedule C)" : ""} using TaxHoss. Ask only for non-SSN fields (legal name, filing status, spouse name if married filing jointly, US mailing address, estimated tax/payments, and receipt_email). Explicitly remind me NOT to type my SSN or ITIN in chat—I will enter it privately on the hosted taxhoss.com link. Once ready, call prepare_4868_draft directly and share the hosted review URL.`,
+                },
+              },
+            ],
+          },
+        };
+      }
+
+      if (promptName === "troubleshoot_irs_reject") {
+        const ruleNumber =
+          typeof promptArgs.rule_number === "string" ? promptArgs.rule_number.trim() : "";
+        if (!ruleNumber) {
+          return {
+            jsonrpc: "2.0",
+            id,
+            error: {
+              code: -32602,
+              message: "Missing required prompt argument 'rule_number'.",
+            },
+          };
+        }
+        const entityName =
+          typeof promptArgs.entity_name === "string" ? promptArgs.entity_name.trim() : "";
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            description: "Diagnose an IRS MeF extension rejection code via TaxHoss.",
+            messages: [
+              {
+                role: "user",
+                content: {
+                  type: "text",
+                  text: `Use TaxHoss explain_reject_code to diagnose IRS MeF rejection code ${ruleNumber}${entityName ? ` and call derive_name_control for "${entityName}"` : ""}. Give me the exact cause and step-by-step fix so we can re-submit cleanly.`,
+                },
+              },
+            ],
+          },
+        };
+      }
+
+      return {
+        jsonrpc: "2.0",
+        id,
+        error: { code: -32602, message: `Prompt not found: ${promptName}` },
       };
     }
 
@@ -803,6 +998,7 @@ export async function GET() {
         name: t.name,
         title: t.title,
       })),
+      prompts: MCP_PROMPTS.map((p) => p.name),
       resources: MCP_RESOURCES.map((r) => r.uri),
       specs: {
         wellKnown: SITE_CONFIG.mcpWellKnownUrl,
@@ -812,7 +1008,7 @@ export async function GET() {
         llmsFullTxt: SITE_CONFIG.llmsFullUrl,
       },
       usage:
-        "Send JSON-RPC 2.0 POST requests (initialize, tools/list, tools/call, resources/list, resources/read) to this endpoint with Content-Type: application/json.",
+        "Send JSON-RPC 2.0 POST requests (initialize, tools/list, tools/call, prompts/list, prompts/get, resources/list, resources/read) to this endpoint with Content-Type: application/json.",
     },
     { status: 200, headers: MCP_DISCOVERY_HEADERS }
   );

@@ -134,8 +134,8 @@ export function LiveSandboxTester() {
           {(
             [
               ["validate", "POST /validate_7004"],
-              ["draft", "POST /prepare_filing_draft"],
-              ["status", "GET /check_status"],
+              ["draft", "POST /prepare_7004_draft"],
+              ["status", "GET /check_7004_status"],
             ] as [SandboxTab, string][]
           ).map(([tab, label]) => {
             const active = activeTab === tab;
@@ -236,8 +236,8 @@ export function LiveSandboxTester() {
               : activeTab === "validate"
                 ? "Run validate_7004 live"
                 : activeTab === "draft"
-                  ? "Run sandbox prepare_filing_draft"
-                  : "Poll sandbox check_status"}
+                  ? "Run sandbox prepare_7004_draft"
+                  : "Poll sandbox check_7004_status"}
           </button>
 
           {activeTab === "draft" && filingId && (

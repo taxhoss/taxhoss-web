@@ -474,7 +474,7 @@ export function Form7004ReviewAuth({
               onClick={() => void handleCopyStatusUrl()}
               className="rounded-[10px] border border-line bg-canvas px-4 py-2.5 font-mono text-[12.5px] text-ink transition hover:border-ink/40"
             >
-              {copiedStatusUrl ? "Copied status_url" : "Copy check_status URL"}
+              {copiedStatusUrl ? "Copied status_url" : "Copy check_7004_status URL"}
             </button>
             <button
               type="button"
@@ -496,7 +496,7 @@ export function Form7004ReviewAuth({
               onClick={() => setShowRawStatus((prev) => !prev)}
               className="font-mono text-[12px] text-muted underline decoration-line underline-offset-4 transition hover:text-ink"
             >
-              {showRawStatus ? "Hide agent JSON" : "Inspect check_status JSON"}
+              {showRawStatus ? "Hide agent JSON" : "Inspect check_7004_status JSON"}
             </button>
           </div>
 

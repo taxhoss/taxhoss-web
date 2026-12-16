@@ -22,7 +22,7 @@ const ENDPOINTS = [
     path: "/api/mcp",
     status: "Live · Streamable HTTP MCP",
     summary:
-      "Zero-auth JSON-RPC 2.0 MCP server exposing validate_7004, derive_name_control, explain_reject_code, prepare_filing_draft, and check_status.",
+      "Zero-auth JSON-RPC 2.0 MCP server exposing validate_7004, prepare_7004_draft, check_7004_status, validate_4868, prepare_4868_draft, check_4868_status, derive_name_control, and explain_reject_code.",
   },
   {
     method: "POST",

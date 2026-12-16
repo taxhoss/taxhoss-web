@@ -187,7 +187,7 @@ export function prepareSandboxDraft(input: PrepareDraftInput):
       extended_due_date: validation.extended_due_date,
       sandbox_scenario: requestedScenario,
       sandbox_notice:
-        "Sandbox mode active (pending IRS MeF certification). Zero PII was stored, no card was charged, and nothing was transmitted to the IRS. Poll status_url with check_status to test simulated IRS MeF acknowledgements or rejections.",
+        "Sandbox mode active (pending IRS MeF certification). Zero PII was stored, no card was charged, and nothing was transmitted to the IRS. Poll status_url with check_7004_status to test simulated IRS MeF acknowledgements or rejections.",
     },
   };
 }

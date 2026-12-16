@@ -203,7 +203,7 @@ export const REFERENCE_GUIDES: ReferenceGuide[] = [
     shortTitle: "AI Agent Guide & Sandbox",
     title: "AI Agent Integration Guide & Live Form 7004 Sandbox",
     description:
-      "Caller specification and live sandbox API for AI agents, accounting platforms, Claude, Cursor, and MCP clients: validate_7004, prepare_filing_draft, check_status, and IRS MeF rejection recovery.",
+      "Caller specification and live sandbox API for AI agents, accounting platforms, Claude, Cursor, and MCP clients: validate_7004, prepare_7004_draft, check_7004_status, and IRS MeF rejection recovery.",
     lastModified: "2026-12-11",
   },
   {
@@ -405,7 +405,7 @@ export const FAQ_ITEMS = [
   {
     question: "How do AI agents and platforms pay for filings?",
     answer:
-      "TaxHoss never collects payment cards inside a chatbot conversation. For solo business filers, an AI agent validates inputs via validate_7004 and calls prepare_filing_draft to generate a hosted taxhoss.com review URL where the taxpayer reviews Form 7004, grants IRC §7216 consent, and completes $9 Apple Pay / Stripe checkout in their browser. For AI accounting, bookkeeping, and tax platforms filing at volume, TaxHoss is adding self-serve prepaid API keys and wholesale MeF transmission.",
+      "TaxHoss never collects payment cards inside a chatbot conversation. For solo business filers, an AI agent validates inputs and calls prepare_7004_draft to generate a hosted taxhoss.com review URL where the taxpayer reviews Form 7004, grants IRC §7216 consent, and completes $9 Apple Pay / Stripe checkout in their browser. For AI accounting, bookkeeping, and tax platforms filing at volume, TaxHoss is adding self-serve prepaid API keys and wholesale MeF transmission.",
   },
   {
     question: "How is my EIN and business data protected?",

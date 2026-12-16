@@ -46,7 +46,7 @@ const DATA_BOUNDARY_ROWS = [
   },
   {
     dataType: "IRS acceptance status & receipt",
-    aiChat: "Read-only non-PII status via check_status",
+    aiChat: "Read-only non-PII status via check_7004_status / check_4868_status",
     mcpServer: "Opaque filing_id lookup (no EIN echoed)",
     hostedCheckout: "Official IRS Accepted PDF emailed to receipt_email",
   },
@@ -94,7 +94,7 @@ const FAQS = [
   {
     question: "Can an AI agent submit a filing or charge my card without my approval?",
     answer:
-      "No. The MCP server has no in-chat billing authority and cannot transmit unauthorized filings to the IRS. Calling prepare_filing_draft only creates an encrypted, 30-minute hosted review URL on taxhoss.com. Nothing is charged and nothing is transmitted until the human taxpayer opens the URL in their browser, reviews the Form 7004 preview, grants explicit IRC §7216 consent, and completes filing.",
+      "No. The MCP server has no in-chat billing authority and cannot transmit unauthorized filings to the IRS. Calling prepare_7004_draft only creates an encrypted, 30-minute hosted review URL on taxhoss.com. Nothing is charged and nothing is transmitted until the human taxpayer opens the URL in their browser, reviews the Form 7004 preview, grants explicit IRC §7216 consent, and completes filing.",
   },
   {
     question: "Should I ever paste my personal SSN into an AI chatbot for a tax extension?",

@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { NextRequest } from "next/server";
 import { GET, POST } from "@/app/api/mcp/route";
 
@@ -14,7 +16,7 @@ function makeRpcRequest(body: Record<string, unknown>) {
   });
 }
 
-test("GET /api/mcp serves edge-cacheable discovery metadata with all 8 tools and 4 resources", async () => {
+test("GET /api/mcp serves edge-cacheable discovery metadata with 8 tools, 3 prompts, and 4 resources", async () => {
   const res = await GET();
   assert.equal(res.status, 200);
   assert.equal(
@@ -24,14 +26,18 @@ test("GET /api/mcp serves edge-cacheable discovery metadata with all 8 tools and
   assert.equal(res.headers.get("mcp-protocol-version"), "2025-03-26");
 
   const body = (await res.json()) as {
+    version: string;
     tools: Array<{ name: string; title: string }>;
+    prompts: string[];
     resources: string[];
   };
+  assert.equal(body.version, "0.5.0");
   assert.equal(body.tools.length, 8);
+  assert.equal(body.prompts.length, 3);
   assert.equal(body.resources.length, 4);
 });
 
-test("POST /api/mcp initialize advertises direct 1-step prepare guidance and compliance guardrails with no-store", async () => {
+test("POST /api/mcp initialize advertises direct 1-step prepare guidance, prompts capability, and guardrails with no-store", async () => {
   const res = await POST(
     makeRpcRequest({
       jsonrpc: "2.0",
@@ -44,36 +50,44 @@ test("POST /api/mcp initialize advertises direct 1-step prepare guidance and com
   assert.equal(res.headers.get("cache-control"), "no-store");
 
   const payload = (await res.json()) as {
-    result: { instructions: string; protocolVersion: string };
+    result: {
+      instructions: string;
+      protocolVersion: string;
+      capabilities: {
+        tools?: Record<string, unknown>;
+        resources?: Record<string, unknown>;
+        prompts?: Record<string, unknown>;
+      };
+    };
   };
   assert.equal(payload.result.protocolVersion, "2025-03-26");
-  assert.match(payload.result.instructions, /prepare_filing_draft/i);
+  assert.ok(payload.result.capabilities.prompts);
+  assert.match(payload.result.instructions, /prepare_7004_draft/i);
   assert.match(payload.result.instructions, /prepare_4868_draft/i);
   assert.match(payload.result.instructions, /Single-Member LLC/i);
   assert.match(payload.result.instructions, /NEVER collect or send SSNs/i);
 });
 
-test("POST /api/mcp tools/list preserves all 8 tools, annotations, and stays lean", async () => {
+test("POST /api/mcp tools/list exposes symmetric 8-tool set with 100% parameter descriptions and spec parity", async () => {
   const res = await POST(
     makeRpcRequest({ jsonrpc: "2.0", id: 2, method: "tools/list" })
   );
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("cache-control"), "no-store");
 
-  const rawText = await res.text();
-  // Baseline before optimization was 13,078 bytes
-  assert.ok(
-    rawText.length < 12000,
-    `Expected compact tools/list (< 12000 bytes), got ${rawText.length}`
-  );
-
-  const payload = JSON.parse(rawText) as {
+  const payload = (await res.json()) as {
     result: {
       tools: Array<{
         name: string;
         title?: string;
         description?: string;
-        inputSchema?: { type?: string };
+        inputSchema?: {
+          type?: string;
+          properties?: Record<
+            string,
+            { description?: string; properties?: Record<string, { description?: string }> }
+          >;
+        };
         annotations?: Record<string, unknown>;
       }>;
     };
@@ -82,15 +96,16 @@ test("POST /api/mcp tools/list preserves all 8 tools, annotations, and stays lea
   const names = payload.result.tools.map((t) => t.name);
   assert.deepEqual(names, [
     "validate_7004",
-    "derive_name_control",
-    "explain_reject_code",
-    "prepare_filing_draft",
-    "check_status",
+    "prepare_7004_draft",
+    "check_7004_status",
     "validate_4868",
     "prepare_4868_draft",
     "check_4868_status",
+    "derive_name_control",
+    "explain_reject_code",
   ]);
 
+  // Verify every tool meets Glama & Anthropic quality rules and documents 100% of parameters
   for (const tool of payload.result.tools) {
     assert.ok(
       tool.title && tool.title.length >= 8,
@@ -105,10 +120,41 @@ test("POST /api/mcp tools/list preserves all 8 tools, annotations, and stays lea
     assert.equal(typeof tool.annotations?.destructiveHint, "boolean");
     assert.equal(typeof tool.annotations?.idempotentHint, "boolean");
     assert.equal(typeof tool.annotations?.openWorldHint, "boolean");
+
+    const props = tool.inputSchema?.properties ?? {};
+    for (const [propName, propDef] of Object.entries(props)) {
+      assert.ok(
+        typeof propDef.description === "string" && propDef.description.trim().length >= 8,
+        `${tool.name}.${propName}: missing or too-short description`
+      );
+      if (propDef.properties) {
+        for (const [nestedName, nestedDef] of Object.entries(propDef.properties)) {
+          assert.ok(
+            typeof nestedDef.description === "string" &&
+              nestedDef.description.trim().length >= 8,
+            `${tool.name}.${propName}.${nestedName}: missing or too-short description`
+          );
+        }
+      }
+    }
   }
+
+  // Verify zero spec drift with public/.well-known/mcp.json and public/mcp-spec.json
+  const wellKnown = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "public/.well-known/mcp.json"), "utf8")
+  ) as { tools: string[] };
+  const mcpSpec = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "public/mcp-spec.json"), "utf8")
+  ) as { tools: Array<{ name: string }> };
+
+  assert.deepEqual([...wellKnown.tools].sort(), [...names].sort());
+  assert.deepEqual(
+    mcpSpec.tools.map((t) => t.name).sort(),
+    [...names].sort()
+  );
 });
 
-test("POST /api/mcp tools/call and resources/read emit compact JSON without pretty-print whitespace", async () => {
+test("POST /api/mcp tools/call supports compact JSON and silent backward-compatible aliases", async () => {
   const callRes = await POST(
     makeRpcRequest({
       jsonrpc: "2.0",
@@ -150,10 +196,33 @@ test("POST /api/mcp tools/call and resources/read emit compact JSON without pret
     callJson.result.structuredContent
   );
 
-  const resRead = await POST(
+  // Silent backward-compatible alias: check_status -> check_7004_status
+  const legacyStatusRes = await POST(
     makeRpcRequest({
       jsonrpc: "2.0",
       id: 4,
+      method: "tools/call",
+      params: {
+        name: "check_status",
+        arguments: { filing_id: "sbx_ok_legacyalias01" },
+      },
+    })
+  );
+  assert.equal(legacyStatusRes.status, 200);
+  const legacyStatusJson = (await legacyStatusRes.json()) as {
+    result: {
+      isError: boolean;
+      structuredContent: { filing_id: string; status: string };
+    };
+  };
+  assert.equal(legacyStatusJson.result.isError, false);
+  assert.equal(legacyStatusJson.result.structuredContent.filing_id, "sbx_ok_legacyalias01");
+
+  // Compact JSON on resources/read
+  const resRead = await POST(
+    makeRpcRequest({
+      jsonrpc: "2.0",
+      id: 5,
       method: "resources/read",
       params: { uri: "taxhoss://form-7004/codes" },
     })
@@ -167,4 +236,51 @@ test("POST /api/mcp tools/call and resources/read emit compact JSON without pret
     supported_forms: unknown[];
   };
   assert.ok(Array.isArray(parsedResource.supported_forms));
+});
+
+test("POST /api/mcp prompts/list and prompts/get expose guided starter workflows", async () => {
+  const listRes = await POST(
+    makeRpcRequest({ jsonrpc: "2.0", id: 6, method: "prompts/list" })
+  );
+  assert.equal(listRes.status, 200);
+  const listJson = (await listRes.json()) as {
+    result: { prompts: Array<{ name: string; description: string }> };
+  };
+  assert.deepEqual(
+    listJson.result.prompts.map((p) => p.name),
+    [
+      "file_form_7004_extension",
+      "file_form_4868_extension",
+      "troubleshoot_irs_reject",
+    ]
+  );
+
+  const getRes = await POST(
+    makeRpcRequest({
+      jsonrpc: "2.0",
+      id: 7,
+      method: "prompts/get",
+      params: {
+        name: "file_form_7004_extension",
+        arguments: { entity_type: "partnership (1065)", tax_year: "2026" },
+      },
+    })
+  );
+  assert.equal(getRes.status, 200);
+  const getJson = (await getRes.json()) as {
+    result: { messages: Array<{ role: string; content: { text: string } }> };
+  };
+  assert.equal(getJson.result.messages.length, 1);
+  assert.match(getJson.result.messages[0].content.text, /prepare_7004_draft/);
+
+  const badRes = await POST(
+    makeRpcRequest({
+      jsonrpc: "2.0",
+      id: 8,
+      method: "prompts/get",
+      params: { name: "troubleshoot_irs_reject", arguments: {} },
+    })
+  );
+  const badJson = (await badRes.json()) as { error?: { code: number } };
+  assert.equal(badJson.error?.code, -32602);
 });

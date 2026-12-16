@@ -1,5 +1,5 @@
 {
-  "specVersion": "0.4.0-sandbox",
+  "specVersion": "0.5.0-sandbox",
   "status": "live-validator-and-sandbox-pending-irs-mef-certification",
   "server": {
     "name": "taxhoss-tax-extensions",
@@ -216,9 +216,9 @@
       }
     },
     {
-      "name": "prepare_filing_draft",
-      "title": "Prepare Hosted Form 7004 Review & Filing Draft",
-      "description": "Prepares an encrypted, short-lived (30-minute TTL) hosted Form 7004 review URL on taxhoss.com for a validated filing. Does not charge a payment method or transmit to the IRS inside the AI chat—the taxpayer opens the link in their browser to visually verify the Form 7004 summary, grant explicit IRC §7216 consent, and authorize transmission ($9 flat retail). Live sandbox available today at POST https://www.taxhoss.com/api/v1/7004/draft.",
+      "name": "prepare_7004_draft",
+      "title": "Prepare Hosted IRS Form 7004 Filing Link (Sandbox)",
+      "description": "Validates Form 7004 business inputs (1065, 1120-S, 1120) and creates an encrypted, 30-minute hosted taxhoss.com review URL + filing_id in one step ($9 flat retail; $0 balance-due V1). Call directly once you have all required fields + receipt_email—no prior validate_7004 call needed. Do NOT use for Single-Member LLCs or individuals (use prepare_4868_draft). Payment and IRC §7216 consent happen in the browser, never in chat. Live sandbox available at POST https://www.taxhoss.com/api/v1/7004/draft.",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
@@ -261,7 +261,7 @@
             "type": "string",
             "enum": ["accepted", "reject_name_control", "reject_duplicate_ein"],
             "default": "accepted",
-            "description": "Sandbox-only selector to simulate IRS MeF acknowledgement or rejection codes when testing check_status."
+            "description": "Sandbox-only selector to simulate IRS MeF acknowledgement or rejection codes when testing check_7004_status."
           }
         }
       },
@@ -271,7 +271,7 @@
         "properties": {
           "filing_id": {
             "type": "string",
-            "description": "Opaque filing identifier used with check_status."
+            "description": "Opaque filing identifier used with check_7004_status."
           },
           "review_url": {
             "type": "string",
@@ -299,9 +299,9 @@
       }
     },
     {
-      "name": "check_status",
-      "title": "Check IRS Form 7004 MeF Filing Status",
-      "description": "Returns the current status of a TaxHoss.com Form 7004 filing by opaque filing_id, including IRS MeF Submission ID, acceptance/rejection status, structured IRS rejection error codes with plain-English remediation hints, and the Accepted PDF confirmation download URL once acknowledged. Live sandbox available at GET https://www.taxhoss.com/api/v1/7004/status/{filing_id}.",
+      "name": "check_7004_status",
+      "title": "Check IRS Form 7004 Filing Status (Sandbox)",
+      "description": "Returns the current status of a TaxHoss.com Form 7004 business filing by opaque filing_id from prepare_7004_draft, including IRS MeF Submission ID, acceptance/rejection status, structured IRS rejection error codes with plain-English remediation hints, and the Accepted PDF confirmation download URL once acknowledged. Do NOT use for Form 4868 filings (use check_4868_status). Live sandbox available at GET https://www.taxhoss.com/api/v1/7004/status/{filing_id}.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -317,7 +317,7 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 64,
-            "description": "Opaque filing_id returned by prepare_filing_draft."
+            "description": "Opaque filing_id returned by prepare_7004_draft (sandbox prefix 'sbx_')."
           }
         }
       },

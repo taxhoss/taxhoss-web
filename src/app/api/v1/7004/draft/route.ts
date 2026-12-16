@@ -13,7 +13,7 @@ export async function OPTIONS() {
 export async function GET() {
   return NextResponse.json(
     {
-      tool: "prepare_filing_draft",
+      tool: "prepare_7004_draft",
       mode: "sandbox",
       irs_mef_transmission_active: false,
       description:

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title:
     "AI Agent Integration Guide & Live Form 7004 Sandbox",
   description:
-    "Caller specification and live free Form 7004 validation & sandbox API for AI agents, accounting platforms, Claude, Cursor, and MCP clients: validate_7004, prepare_filing_draft, and check_status.",
+    "Caller specification and live free Form 7004 validation & sandbox API for AI agents, accounting platforms, Claude, Cursor, and MCP clients: validate_7004, prepare_7004_draft, and check_7004_status.",
   alternates: {
     canonical: "/chatbot-form-7004-4868",
   },
@@ -26,7 +26,7 @@ const FAQS = [
     question:
       "How does an AI agent or accounting platform file an IRS Form 7004 through TaxHoss?",
     answer:
-      "The caller invokes validate_7004 (live and free today at POST /api/v1/7004/validate) to verify the entity name, EIN, Form 7004 code, tax year, and US address, calls prepare_filing_draft to generate a short-lived hosted review URL on taxhoss.com (where the taxpayer reviews Form 7004, grants IRC §7216 consent, and completes $9 Apple Pay / Stripe payment), and polls check_status using the returned opaque filing_id.",
+      "The caller invokes validate_7004 (or calls prepare_7004_draft directly once receipt_email is ready) to verify the entity name, EIN, Form 7004 code, tax year, and US address, generate a short-lived hosted review URL on taxhoss.com (where the taxpayer reviews Form 7004, grants IRC §7216 consent, and completes $9 Apple Pay / Stripe payment), and polls check_7004_status using the returned opaque filing_id.",
   },
   {
     question:
@@ -69,14 +69,14 @@ const AGENT_CALL_SEQUENCE = [
   },
   {
     step: "03",
-    tool: "prepare_filing_draft",
+    tool: "prepare_7004_draft",
     mode: "SANDBOX LIVE · POST /api/v1/7004/draft · 30-Min Hosted URL",
     detail:
       "Once validate_7004 passes and receipt_email is provided, prepare an encrypted hosted review URL (https://www.taxhoss.com/7004/<token>). Nothing is charged and nothing is transmitted inside the LLM—the taxpayer reviews the Form 7004 summary, grants IRC §7216 consent, and completes $9 filing on taxhoss.com. In sandbox mode, pass sandbox_scenario ('accepted' | 'reject_name_control' | 'reject_duplicate_ein') to test downstream status handling.",
   },
   {
     step: "04",
-    tool: "check_status",
+    tool: "check_7004_status",
     mode: "SANDBOX LIVE · GET /api/v1/7004/status/{filing_id}",
     detail:
       "Poll filing status using only the opaque filing_id returned in Step 03. Returns acceptance status, IRS acknowledgement timestamp, or structured IRS rejection codes (like R0000-900-01) with plain-English remediation hints so your agent can self-heal and re-validate.",
@@ -149,7 +149,7 @@ export default function ChatbotForm7004AgentGuidePage() {
       currentPath="/chatbot-form-7004-4868"
       eyebrow="AI Agent & Platform Integration"
       title="AI Agent Integration Guide & Live Form 7004 Sandbox"
-      summary="IRS MeF Form 7004 transmission spec and live zero-PII sandbox for AI accounting platforms, Claude, Cursor, Antigravity, and MCP agents: entity routing, live validate_7004, prepare_filing_draft handoff, and IRS rejection recovery."
+      summary="IRS MeF Form 7004 transmission spec and live zero-PII sandbox for AI accounting platforms, Claude, Cursor, Antigravity, and MCP agents: entity routing, live validate_7004, prepare_7004_draft handoff, and IRS rejection recovery."
       lastUpdated="2026-12-11"
       faqs={FAQS}
     >
@@ -195,10 +195,10 @@ export default function ChatbotForm7004AgentGuidePage() {
           </code>{" "}
           validator or simulate{" "}
           <code className="font-mono text-[13.5px] text-ink">
-            prepare_filing_draft
+            prepare_7004_draft
           </code>{" "}
           and{" "}
-          <code className="font-mono text-[13.5px] text-ink">check_status</code>{" "}
+          <code className="font-mono text-[13.5px] text-ink">check_7004_status</code>{" "}
           (including IRS MeF{" "}
           <code className="font-mono text-[13px] text-ink">R0000-900-01</code>{" "}
           rejection recovery) directly from your browser or terminal:

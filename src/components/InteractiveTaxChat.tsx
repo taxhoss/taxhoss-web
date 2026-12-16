@@ -183,7 +183,7 @@ export function InteractiveTaxChat() {
               {toolDone && (
                 <div className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-surface px-3 py-2 font-mono text-[12.5px] text-muted">
                   <span className="h-2 w-2 rounded-full bg-accent" />
-                  <span>taxhoss.prepare_filing_draft</span>
+                  <span>taxhoss.prepare_7004_draft</span>
                 </div>
               )}
             </div>

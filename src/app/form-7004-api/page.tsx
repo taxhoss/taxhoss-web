@@ -102,7 +102,7 @@ const FAQS = [
   {
     question: "Can I call the TaxHoss Form 7004 validation API without signing up?",
     answer:
-      "Yes. POST https://www.taxhoss.com/api/v1/7004/validate is live today with zero authentication, CORS enabled, and zero PII persisted. You can also test prepare_filing_draft (POST /api/v1/7004/draft) and check_status (GET /api/v1/7004/status/{filing_id}) in zero-PII sandbox mode right now.",
+      "Yes. POST https://www.taxhoss.com/api/v1/7004/validate is live today with zero authentication, CORS enabled, and zero PII persisted. You can also test prepare_7004_draft (POST /api/v1/7004/draft) and check_7004_status (GET /api/v1/7004/status/{filing_id}) in zero-PII sandbox mode right now.",
   },
   {
     question: "Do I need my own IRS EFIN or ETIN to integrate the Form 7004 API?",

@@ -48,9 +48,9 @@
     },
     "/v1/7004/draft": {
       "post": {
-        "operationId": "prepare_filing_draft",
+        "operationId": "prepare_7004_draft",
         "summary": "Prepare a hosted Form 7004 review & filing draft URL (sandbox live)",
-        "description": "Creates a 30-minute ephemeral review URL on taxhoss.com. Payment ($9 flat retail), IRC §7216 consent, and IRS anti-fraud telemetry are captured in the taxpayer's browser before IRS MeF transmission—never inside AI chat. In pre-launch sandbox mode, returns a simulated filing_id for testing check_status.",
+        "description": "Creates a 30-minute ephemeral review URL on taxhoss.com. Payment ($9 flat retail), IRC §7216 consent, and IRS anti-fraud telemetry are captured in the taxpayer's browser before IRS MeF transmission—never inside AI chat. In pre-launch sandbox mode, returns a simulated filing_id for testing check_7004_status.",
         "requestBody": {
           "required": true,
           "content": {
@@ -81,7 +81,7 @@
     },
     "/v1/7004/status/{filing_id}": {
       "get": {
-        "operationId": "check_status",
+        "operationId": "check_7004_status",
         "summary": "Check IRS MeF filing and acknowledgement status (sandbox live)",
         "parameters": [
           {

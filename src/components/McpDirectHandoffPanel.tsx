@@ -34,13 +34,13 @@ export function McpDirectHandoffPanel({ form }: McpDirectHandoffPanelProps) {
   const mcpUrl = SITE_CONFIG.mcpEndpoint;
   const openApiUrl = `${SITE_CONFIG.url}/openapi.json`;
   const toolValidate = is4868 ? "validate_4868" : "validate_7004";
-  const toolPrepare = is4868 ? "prepare_4868_draft" : "prepare_filing_draft";
-  const toolStatus = is4868 ? "check_4868_status" : "check_status";
+  const toolPrepare = is4868 ? "prepare_4868_draft" : "prepare_7004_draft";
+  const toolStatus = is4868 ? "check_4868_status" : "check_7004_status";
   const priceLabel = is4868 ? "$5" : "$9";
 
   const chatPrompt = is4868
     ? `Use the TaxHoss MCP server to validate my IRS Form 4868 extension with validate_4868 and then call prepare_4868_draft so I get a 1-click hosted review link. Do NOT ask for my SSN in chat—I will enter my SSN directly on the TaxHoss review page.`
-    : `Use the TaxHoss MCP server to validate my IRS Form 7004 business extension with validate_7004 and then call prepare_filing_draft so I get a 1-click hosted review & IRC §7216 authorization link.`;
+    : `Use the TaxHoss MCP server to call prepare_7004_draft (which validates my IRS Form 7004 business extension automatically) so I get a 1-click hosted review & IRC §7216 authorization link.`;
 
   const mcpConfigJson = JSON.stringify(
     {

@@ -14,13 +14,13 @@
   },
   "tools": [
     "validate_7004",
-    "derive_name_control",
-    "explain_reject_code",
-    "prepare_filing_draft",
-    "check_status",
+    "prepare_7004_draft",
+    "check_7004_status",
     "validate_4868",
     "prepare_4868_draft",
-    "check_4868_status"
+    "check_4868_status",
+    "derive_name_control",
+    "explain_reject_code"
   ],
   "pricing": {
     "validatorAndMcpSandbox": "free",

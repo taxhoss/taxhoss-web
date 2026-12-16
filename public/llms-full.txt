@@ -17,7 +17,7 @@
 
 - **Current Status:** Pre-Launch / Early Access — Pending IRS MeF Certification.
 - **What is 100% LIVE today:**
-  - Free Streamable HTTP MCP server (`POST https://www.taxhoss.com/api/mcp`) with 5 tools (`validate_7004`, `derive_name_control`, `explain_reject_code`, `prepare_filing_draft`, `check_status`).
+  - Free Streamable HTTP MCP server (`POST https://www.taxhoss.com/api/mcp`) with 8 tools (`validate_7004`, `prepare_7004_draft`, `check_7004_status`, `validate_4868`, `prepare_4868_draft`, `check_4868_status`, `derive_name_control`, `explain_reject_code`).
   - Free stateless REST validator (`POST https://www.taxhoss.com/api/v1/7004/validate`) persisting ZERO PII.
   - Zero-PII sandbox endpoints (`POST /api/v1/7004/draft`, `GET /api/v1/7004/status/{filing_id}`) supporting simulated IRS MeF acceptance and rejections (`R0000-900-01`, `R0000-932-02`).
   - Browser-only client-side Pre-Flight Checker (`https://www.taxhoss.com/form-7004-checker`) and IRS Name Control Lookup (`https://www.taxhoss.com/irs-name-control`).
