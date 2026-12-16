@@ -50,6 +50,7 @@ export function CompatibleAiShowcase() {
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<"in" | "out">("in");
   const [copied, setCopied] = useState(false);
+  const [promptOpen, setPromptOpen] = useState(false);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -85,12 +86,12 @@ export function CompatibleAiShowcase() {
   const current = AI_PLATFORMS[index];
 
   return (
-    <section className="border-t border-line bg-canvas px-6 py-20 sm:py-24">
+    <section className="border-t border-line bg-canvas px-4 py-14 sm:px-6 sm:py-24">
       <div className="mx-auto flex max-w-[920px] flex-col items-center text-center">
-        <h2 className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 font-serif text-[clamp(30px,4.8vw,54px)] font-medium leading-[1.15] tracking-[-0.025em] text-ink">
+        <h2 className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 font-serif text-[clamp(26px,7vw,54px)] font-medium leading-[1.15] tracking-[-0.025em] text-ink sm:gap-x-3.5 sm:gap-y-2 sm:text-[clamp(30px,4.8vw,54px)]">
           <span>Compatible with</span>
           <span
-            className="inline-flex min-w-[240px] items-center justify-center gap-3.5 transition-all duration-300 ease-out sm:min-w-[290px] sm:justify-start"
+            className="inline-flex min-w-[200px] items-center justify-center gap-2.5 transition-all duration-300 ease-out sm:min-w-[290px] sm:justify-start sm:gap-3.5"
             style={{
               opacity: phase === "in" ? 1 : 0,
               transform:
@@ -105,14 +106,14 @@ export function CompatibleAiShowcase() {
               alt={current.logoAlt}
               width={44}
               height={44}
-              className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
+              className="h-8 w-8 shrink-0 object-contain sm:h-11 sm:w-11"
             />
           </span>
         </h2>
 
         {/* Interactive platform indicator pills */}
         <div
-          className="mt-8 flex flex-wrap items-center justify-center gap-2.5"
+          className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-2.5"
           aria-label="Supported AI assistants"
         >
           {AI_PLATFORMS.map((platform, idx) => {
@@ -125,7 +126,7 @@ export function CompatibleAiShowcase() {
                   setPhase("in");
                   setIndex(idx);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[13px] font-medium transition ${
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition sm:px-3.5 sm:py-1 ${
                   isActive
                     ? "border-ink/25 bg-card text-ink shadow-[0_1px_3px_rgba(20,20,19,0.06)]"
                     : "border-transparent bg-transparent text-muted hover:text-ink"
@@ -146,15 +147,15 @@ export function CompatibleAiShowcase() {
           })}
         </div>
 
-        {/* Copy Prompt for AI Assistant Pill */}
-        <div className="mt-8">
+        {/* Copy Prompt for AI Assistant Split Pill with Expand Arrow */}
+        <div className="mt-7 inline-flex w-full max-w-[340px] items-stretch overflow-hidden rounded-full border border-line bg-card shadow-[0_1px_3px_rgba(20,20,19,0.06)] sm:mt-8 sm:w-auto sm:max-w-none">
           <button
             type="button"
             onClick={handleCopyPrompt}
-            className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[13.5px] font-medium shadow-[0_1px_3px_rgba(20,20,19,0.06)] transition-all duration-200 ${
+            className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 px-4 py-2.5 text-center text-[13.5px] font-medium transition-all duration-200 sm:flex-initial sm:px-5 ${
               copied
-                ? "th-copy-pop border-accent bg-accent text-card shadow-[0_4px_14px_rgba(31,107,78,0.28)]"
-                : "border-line bg-card text-ink hover:border-ink/30 hover:bg-surface"
+                ? "th-copy-pop bg-accent text-card"
+                : "text-ink hover:bg-surface"
             }`}
           >
             {copied ? (
@@ -192,36 +193,62 @@ export function CompatibleAiShowcase() {
               </>
             )}
           </button>
+
+          <button
+            type="button"
+            onClick={() => setPromptOpen((prev) => !prev)}
+            aria-expanded={promptOpen}
+            aria-label={promptOpen ? "Hide AI prompt" : "View AI prompt"}
+            title={promptOpen ? "Hide prompt" : "View prompt"}
+            className="inline-flex min-h-[44px] items-center justify-center border-l border-line px-3.5 text-muted transition hover:bg-surface hover:text-ink"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              className={`h-4 w-4 transition-transform duration-200 ${
+                promptOpen ? "rotate-180" : ""
+              }`}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
         </div>
 
-        {/* Visible Prompt Box Below Pill (with copy flash animation) */}
-        <div
-          onClick={handleCopyPrompt}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              handleCopyPrompt();
-            }
-          }}
-          aria-label="Click to copy AI assistant prompt"
-          className={`relative mt-5 w-full max-w-[680px] cursor-pointer overflow-hidden rounded-[14px] border p-5 text-left transition-all duration-300 ${
-            copied
-              ? "border-accent bg-accent/[0.04] ring-2 ring-accent/20"
-              : "border-line bg-card shadow-[0_1px_3px_rgba(20,20,19,0.04)] hover:border-ink/25"
-          }`}
-        >
-          {copied && (
-            <span
-              aria-hidden="true"
-              className="th-copy-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-accent/15 to-transparent"
-            />
-          )}
-          <p className="relative font-mono text-[12.5px] leading-[1.65] text-ink/85 sm:text-[13px]">
-            {AI_ASSISTANT_PROMPT}
-          </p>
-        </div>
+        {/* Collapsible Prompt Box Below Pill */}
+        {promptOpen && (
+          <div
+            onClick={handleCopyPrompt}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleCopyPrompt();
+              }
+            }}
+            aria-label="Click to copy AI assistant prompt"
+            className={`relative mt-5 w-full max-w-[680px] cursor-pointer overflow-hidden rounded-[14px] border p-5 text-left transition-all duration-300 ${
+              copied
+                ? "border-accent bg-accent/[0.04] ring-2 ring-accent/20"
+                : "border-line bg-card shadow-[0_1px_3px_rgba(20,20,19,0.04)] hover:border-ink/25"
+            }`}
+          >
+            {copied && (
+              <span
+                aria-hidden="true"
+                className="th-copy-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-accent/15 to-transparent"
+              />
+            )}
+            <p className="relative font-mono text-[12.5px] leading-[1.65] text-ink/85 sm:text-[13px]">
+              {AI_ASSISTANT_PROMPT}
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );
