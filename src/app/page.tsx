@@ -50,8 +50,8 @@ export default function HomePage() {
       <SiteHeader animateEntrance />
 
       <main className="flex-1">
-        {/* 1. Above-the-Fold Hero: Orbiting Transmission Box + Founder Quote */}
-        <section className="relative flex min-h-[calc(100svh-72px)] flex-col items-center justify-center overflow-hidden px-6 py-10">
+        {/* 1. Above-the-Fold Hero: Raised Transmission Box + Founder Quote + Product Table */}
+        <section className="relative overflow-hidden px-6 pb-12 pt-6 sm:pb-14 sm:pt-8">
           <div
             aria-hidden="true"
             className="th-hero-backdrop pointer-events-none absolute inset-0"
@@ -61,13 +61,13 @@ export default function HomePage() {
             className="th-hero-aura pointer-events-none absolute inset-0"
           />
 
-          <div className="relative z-10 flex flex-col items-center">
+          <div className="relative z-10 mx-auto flex max-w-[820px] flex-col items-center">
             <HeroTransmissionBox>
               <HeroRotatingHeadline />
             </HeroTransmissionBox>
 
             <figure
-              className="th-arrive-up mt-7 flex max-w-[560px] flex-col items-center text-center"
+              className="th-arrive-up mt-6 flex max-w-[560px] flex-col items-center text-center"
               style={{ animationDelay: "480ms" }}
             >
               <blockquote className="font-serif text-[18px] italic leading-[1.5] text-ink/90 sm:text-[20px]">
@@ -75,7 +75,7 @@ export default function HomePage() {
                 seconds&mdash;it just can&apos;t file it. TaxHoss is built to
                 validate and transmit it to the IRS.&rdquo;
               </blockquote>
-              <figcaption className="mt-3 flex items-center gap-2.5 text-[13.5px]">
+              <figcaption className="mt-2.5 flex items-center gap-2.5 text-[13.5px]">
                 <Image
                   src="/images/james-speroni.jpg"
                   alt={SITE_CONFIG.reviewer.displayTitle}
@@ -99,35 +99,97 @@ export default function HomePage() {
             </figure>
 
             <div
-              className="th-arrive-up mt-7 flex flex-wrap items-center justify-center gap-3"
+              className="th-arrive-up mt-6 flex flex-wrap items-center justify-center gap-3.5"
               style={{ animationDelay: "560ms" }}
             >
               <Link
                 href="/7004"
-                className="group inline-flex items-center gap-2 rounded-[10px] bg-ink px-5 py-2.5 text-[14px] font-medium text-card shadow-[0_1px_2px_rgba(20,20,19,0.12)] transition hover:bg-ink/90"
+                className="group inline-flex items-center gap-2.5 rounded-[12px] bg-ink px-8 py-3.5 text-[16px] font-semibold text-card shadow-[0_2px_8px_rgba(20,20,19,0.16)] transition hover:bg-ink/90"
               >
                 <span>File Now</span>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="th-arrow-nudge h-4 w-4"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.7"
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" />
+                  <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" />
                 </svg>
               </Link>
 
               <a
                 href="#products"
-                className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-card px-5 py-2.5 text-[14px] font-medium text-ink transition hover:border-ink/25 hover:bg-surface"
+                className="inline-flex items-center gap-2 rounded-[12px] border border-line bg-card px-5 py-3.5 text-[14.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-surface"
               >
                 <span>Products</span>
               </a>
             </div>
+
+            {/* Easy-to-Read Product & Pricing Table */}
+            <div
+              className="th-arrive-up mt-8 w-full overflow-x-auto rounded-[14px] border border-line bg-card shadow-[0_2px_8px_rgba(20,20,19,0.04)]"
+              style={{ animationDelay: "640ms" }}
+            >
+              <table className="w-full min-w-[560px] border-collapse text-left text-[14px]">
+                <thead>
+                  <tr className="border-b border-line bg-surface/80 text-[12px] font-medium text-muted">
+                    <th className="px-5 py-3">IRS Form</th>
+                    <th className="px-5 py-3">Who It&apos;s For</th>
+                    <th className="px-5 py-3 text-right">Flat Price</th>
+                    <th className="px-5 py-3 text-right">Start</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  <tr className="transition hover:bg-surface/50">
+                    <td className="whitespace-nowrap px-5 py-3.5 font-semibold text-ink">
+                      IRS Form 7004
+                    </td>
+                    <td className="px-5 py-3.5 text-muted">
+                      S-Corps, C-Corps, Partnerships &amp; Multi-Member LLCs
+                    </td>
+                    <td className="whitespace-nowrap px-5 py-3.5 text-right font-serif text-[22px] font-semibold text-accent">
+                      {SITE_CONFIG.priceDisplay}
+                    </td>
+                    <td className="whitespace-nowrap px-5 py-3.5 text-right">
+                      <Link
+                        href="/7004"
+                        className="inline-flex items-center gap-1 rounded-[8px] border border-accent/30 bg-accent/[0.06] px-3 py-1.5 text-[13px] font-medium text-accent transition hover:bg-accent hover:text-card"
+                      >
+                        Preview &rarr;
+                      </Link>
+                    </td>
+                  </tr>
+                  <tr className="transition hover:bg-surface/50">
+                    <td className="whitespace-nowrap px-5 py-3.5 font-semibold text-ink">
+                      IRS Form 4868
+                    </td>
+                    <td className="px-5 py-3.5 text-muted">
+                      Individuals, Sole Proprietors &amp; Single-Member LLCs
+                    </td>
+                    <td className="whitespace-nowrap px-5 py-3.5 text-right font-serif text-[22px] font-semibold text-accent">
+                      $5
+                    </td>
+                    <td className="whitespace-nowrap px-5 py-3.5 text-right">
+                      <Link
+                        href="/4868"
+                        className="inline-flex items-center gap-1 rounded-[8px] border border-line bg-surface px-3 py-1.5 text-[13px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
+                      >
+                        Preview &rarr;
+                      </Link>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p className="mt-3 text-center text-[12px] text-muted">
+              No account required &middot; No subscriptions &middot; Pre-launch
+              preview pending IRS MeF ATS certification ($0 charged today)
+            </p>
           </div>
         </section>
 

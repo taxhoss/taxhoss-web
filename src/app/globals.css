@@ -325,6 +325,20 @@
   }
 }
 
+@keyframes th-arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.th-arrow-nudge {
+  animation: th-arrow-nudge 1.5s ease-in-out infinite;
+}
+
 .th-flow-packet {
   background: linear-gradient(
     90deg,
@@ -353,22 +367,7 @@
   animation: th-word-shimmer 8s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .th-fade-msg,
-  .th-fade-check,
-  .th-dropdown {
-    transition: none;
-  }
-
-  .th-arrive-down,
-  .th-arrive-up,
-  .th-hero-word,
-  .th-hero-backdrop,
-  .th-hero-aura,
-  .th-box-draw,
-  .th-orbit-runner,
-  .th-hub-node,
-  @keyframes th-flow-pulse {
+@keyframes th-flow-pulse {
   0% {
     opacity: 0;
     transform: translateX(-100%);
@@ -396,7 +395,36 @@
   animation: th-flow-pulse 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
 }
 
-.th-corner-tick {
+@keyframes th-arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.th-arrow-nudge {
+  animation: th-arrow-nudge 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-fade-msg,
+  .th-fade-check,
+  .th-dropdown {
+    transition: none;
+  }
+
+  .th-arrive-down,
+  .th-arrive-up,
+  .th-hero-word,
+  .th-hero-backdrop,
+  .th-hero-aura,
+  .th-box-draw,
+  .th-orbit-runner,
+  .th-hub-node,
+  .th-corner-tick {
     animation: none;
     opacity: 1;
     transform: none;
@@ -422,5 +450,9 @@
   .th-hero-word-ink {
     animation: none;
     color: #111111;
+  }
+
+  .th-arrow-nudge {
+    animation: none;
   }
 }
