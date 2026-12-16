@@ -26,7 +26,7 @@ const COMPARISON_ROWS = [
     account: "No",
     uploadPdf: "Yes",
     aiMcp: "Yes (MCP + Deep-Link + JSON)",
-    nameControl: "Yes (Pub. 4163)",
+    estTime: "~1–2 min (upload PDF or AI handoff)",
     bestFor: "Solo LLCs/S-Corps/C-Corps, AI-prepared forms, & completed PDFs",
     highlight: true,
   },
@@ -36,7 +36,7 @@ const COMPARISON_ROWS = [
     account: "Yes",
     uploadPdf: "No (web wizard)",
     aiMcp: "No",
-    nameControl: "Standard check",
+    estTime: "~10–15 min (account + manual entry)",
     bestFor: "Budget filers using a guided web form",
   },
   {
@@ -45,7 +45,7 @@ const COMPARISON_ROWS = [
     account: "Yes",
     uploadPdf: "No (wizard / CSV)",
     aiMcp: "No",
-    nameControl: "Standard check + free retransmit",
+    estTime: "~10–15 min (account + wizard)",
     bestFor: "Firms needing bulk CSV filing",
   },
   {
@@ -54,7 +54,7 @@ const COMPARISON_ROWS = [
     account: "Yes",
     uploadPdf: "No (wizard / CSV)",
     aiMcp: "Enterprise API only",
-    nameControl: "Standard check + free retransmit",
+    estTime: "~10–15 min (account + wizard)",
     bestFor: "High-volume tax pros managing full payroll/1099 suites",
   },
   {
@@ -63,7 +63,7 @@ const COMPARISON_ROWS = [
     account: "Yes",
     uploadPdf: "No (guided wizard)",
     aiMcp: "No",
-    nameControl: "Standard check",
+    estTime: "~10–15 min (account + guided wizard)",
     bestFor: "Filers wanting step-by-step hand-holding",
   },
   {
@@ -72,7 +72,7 @@ const COMPARISON_ROWS = [
     account: "No",
     uploadPdf: "Print & mail PDF",
     aiMcp: "N/A",
-    nameControl: "None (manual)",
+    estTime: "20+ min (print, post office + weeks)",
     bestFor: "Early filers who don't need instant IRS MeF confirmation",
   },
 ];
@@ -125,7 +125,7 @@ export default function TurboTaxForm7004StandalonePage() {
                 <th className="px-3.5 py-3">Account Required?</th>
                 <th className="px-3.5 py-3">Upload Completed PDF?</th>
                 <th className="px-3.5 py-3">AI / MCP / Deep-Link Handoff?</th>
-                <th className="px-3.5 py-3">Auto IRS Name Control Check?</th>
+                <th className="px-3.5 py-3">Est. Time to File</th>
                 <th className="px-3.5 py-3">Best For</th>
               </tr>
             </thead>
@@ -172,10 +172,10 @@ export default function TurboTaxForm7004StandalonePage() {
                   </td>
                   <td
                     className={`px-3.5 py-3.5 ${
-                      row.highlight ? "font-medium text-ink" : "text-muted"
+                      row.highlight ? "font-semibold text-accent" : "text-muted"
                     }`}
                   >
-                    {row.nameControl}
+                    {row.estTime}
                   </td>
                   <td className="px-3.5 py-3.5 text-muted">{row.bestFor}</td>
                 </tr>
