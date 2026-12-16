@@ -174,15 +174,9 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 flex-col items-end justify-center rounded-[12px] border border-accent/20 bg-accent/[0.06] px-4 py-3 text-right">
-                    <span className="text-[11.5px] font-medium text-muted">
-                      Others <span className="line-through">$19.95+</span>
-                    </span>
-                    <span className="mt-0.5 font-serif text-[40px] font-semibold leading-none tracking-[-0.03em] text-accent">
+                  <div className="flex shrink-0 items-center justify-center rounded-[12px] border border-accent/20 bg-accent/[0.06] px-6 py-4">
+                    <span className="font-serif text-[44px] font-semibold leading-none tracking-[-0.03em] text-accent">
                       {SITE_CONFIG.priceDisplay}
-                    </span>
-                    <span className="mt-1 text-[11.5px] font-medium uppercase tracking-[0.06em] text-accent/80">
-                      flat fee
                     </span>
                   </div>
                 </div>
@@ -205,15 +199,9 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 flex-col items-end justify-center rounded-[12px] border border-accent/20 bg-accent/[0.06] px-4 py-3 text-right">
-                    <span className="text-[11.5px] font-medium text-muted">
-                      Others <span className="line-through">$14.95+</span>
-                    </span>
-                    <span className="mt-0.5 font-serif text-[40px] font-semibold leading-none tracking-[-0.03em] text-accent">
+                  <div className="flex shrink-0 items-center justify-center rounded-[12px] border border-accent/20 bg-accent/[0.06] px-6 py-4">
+                    <span className="font-serif text-[44px] font-semibold leading-none tracking-[-0.03em] text-accent">
                       $5
-                    </span>
-                    <span className="mt-1 text-[11.5px] font-medium uppercase tracking-[0.06em] text-accent/80">
-                      flat fee
                     </span>
                   </div>
                 </div>
