@@ -156,41 +156,65 @@ export default function HomePage() {
           <div className="border-y border-line bg-surface/55 py-8 sm:py-10">
             <div className="mx-auto max-w-[1080px] px-6">
               <div className="grid gap-5 sm:grid-cols-2">
-                <div className="flex flex-col justify-between rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition hover:border-accent/40">
-                  <div>
+                <div className="flex items-center justify-between gap-5 rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition hover:border-accent/40">
+                  <div className="min-w-0">
                     <h2 className="text-[19px] font-semibold tracking-[-0.015em] text-ink">
-                      IRS Form 7004 &mdash; {SITE_CONFIG.priceDisplay}
+                      IRS Form 7004
                     </h2>
-                    <p className="mt-1.5 text-[14.5px] text-muted">
+                    <p className="mt-1 text-[14px] leading-[1.5] text-muted">
                       S-Corps, C-Corps, Partnerships, Multi-Member LLCs
                     </p>
+                    <div className="mt-5">
+                      <Link
+                        href="/7004"
+                        className="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
+                      >
+                        Validate &amp; Preview &rarr;
+                      </Link>
+                    </div>
                   </div>
-                  <div className="mt-5">
-                    <Link
-                      href="/7004"
-                      className="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
-                    >
-                      Validate &amp; Preview &rarr;
-                    </Link>
+
+                  <div className="flex shrink-0 flex-col items-end justify-center rounded-[12px] border border-accent/20 bg-accent/[0.06] px-4 py-3 text-right">
+                    <span className="text-[11.5px] font-medium text-muted">
+                      Others <span className="line-through">$19.95+</span>
+                    </span>
+                    <span className="mt-0.5 font-serif text-[40px] font-semibold leading-none tracking-[-0.03em] text-accent">
+                      {SITE_CONFIG.priceDisplay}
+                    </span>
+                    <span className="mt-1 text-[11.5px] font-medium uppercase tracking-[0.06em] text-accent/80">
+                      flat fee
+                    </span>
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition hover:border-accent/40">
-                  <div>
+                <div className="flex items-center justify-between gap-5 rounded-[14px] border border-line bg-card p-6 shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition hover:border-accent/40">
+                  <div className="min-w-0">
                     <h2 className="text-[19px] font-semibold tracking-[-0.015em] text-ink">
-                      IRS Form 4868 &mdash; $5
+                      IRS Form 4868
                     </h2>
-                    <p className="mt-1.5 text-[14.5px] text-muted">
+                    <p className="mt-1 text-[14px] leading-[1.5] text-muted">
                       Individuals &amp; Single-Member LLCs
                     </p>
+                    <div className="mt-5">
+                      <Link
+                        href="/4868"
+                        className="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
+                      >
+                        Validate &amp; Preview &rarr;
+                      </Link>
+                    </div>
                   </div>
-                  <div className="mt-5">
-                    <Link
-                      href="/4868"
-                      className="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-card"
-                    >
-                      Validate &amp; Preview &rarr;
-                    </Link>
+
+                  <div className="flex shrink-0 flex-col items-end justify-center rounded-[12px] border border-accent/20 bg-accent/[0.06] px-4 py-3 text-right">
+                    <span className="text-[11.5px] font-medium text-muted">
+                      Others <span className="line-through">$14.95+</span>
+                    </span>
+                    <span className="mt-0.5 font-serif text-[40px] font-semibold leading-none tracking-[-0.03em] text-accent">
+                      $5
+                    </span>
+                    <span className="mt-1 text-[11.5px] font-medium uppercase tracking-[0.06em] text-accent/80">
+                      flat fee
+                    </span>
                   </div>
                 </div>
               </div>
