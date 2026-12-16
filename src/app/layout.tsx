@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Geist, JetBrains_Mono, Newsreader } from "next/font/google";
 import { SITE_CONFIG } from "@/lib/config";
+import { TaxHossAnalytics } from "@/components/TaxHossAnalytics";
 import "./globals.css";
 
 const geist = Geist({
@@ -145,6 +146,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <TaxHossAnalytics />
       </body>
     </html>
   );

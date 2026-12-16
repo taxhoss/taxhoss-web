@@ -16,6 +16,7 @@
     "bench:run": "node scripts/run-extension-bench.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "@vercel/schedules": "^0.0.4",
     "next": "^15.5.9",
     "pdf-lib": "^1.17.1",
