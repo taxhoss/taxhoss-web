@@ -55,21 +55,19 @@ export default function HomePage() {
               No Account &middot; No Subscription &middot; Under 5 Minutes
             </span>
 
-            <h1 className="mt-5 font-serif text-[clamp(42px,5.8vw,66px)] font-medium leading-[1.06] tracking-[-0.025em] text-ink">
-              E-File IRS Form 7004
-              <br />
-              for {SITE_CONFIG.priceDisplay} Flat.
+            <h1 className="mt-5 font-serif text-[clamp(36px,4.8vw,60px)] font-medium leading-[1.08] tracking-[-0.015em] text-ink">
+              E-File IRS Form 7004 for {SITE_CONFIG.priceDisplay} Flat.
             </h1>
 
-            <p className="mt-3.5 max-w-[540px] text-[16px] leading-[1.6] text-muted sm:text-[17px]">
+            <p className="mt-4 max-w-[780px] text-[16.5px] leading-[1.6] text-muted sm:text-[18px]">
               Upload a completed PDF or self-prep online. Built for businesses
               and AI handoffs.
             </p>
 
-            <div className="mt-6">
+            <div className="mt-7">
               <Link
                 href="/7004"
-                className="inline-flex items-center gap-2 rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-medium text-card shadow-[0_1px_3px_rgba(20,20,19,0.12)] transition hover:bg-accent/90"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-accent px-7 py-3 text-[15px] font-medium text-card shadow-[0_1px_3px_rgba(20,20,19,0.12)] transition hover:bg-accent/90"
               >
                 <span>Validate &amp; Preview</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -77,7 +75,7 @@ export default function HomePage() {
             </div>
 
             {/* 4-Icon Trust Strip */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[13px] font-medium text-muted">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-[13.5px] font-medium text-muted">
               <span className="inline-flex items-center gap-1.5">
                 <svg
                   aria-hidden="true"
