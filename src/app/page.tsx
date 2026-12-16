@@ -51,8 +51,8 @@ export default function HomePage() {
       <SiteHeader animateEntrance />
 
       <main className="flex-1">
-        {/* 1. Above-the-Fold Hero: Raised Transmission Box + Founder Quote */}
-        <section className="relative flex min-h-[calc(100svh-72px)] flex-col items-center justify-start overflow-hidden px-6 pb-20 pt-10 sm:pb-28 sm:pt-16">
+        {/* 1. Above-the-Fold Hero: Open Widescreen Proportions */}
+        <section className="relative flex min-h-[calc(100svh-72px)] flex-col items-center justify-between overflow-hidden px-6 pb-14 pt-10 sm:pb-16 sm:pt-14">
           <div
             aria-hidden="true"
             className="th-hero-backdrop pointer-events-none absolute inset-0"
@@ -62,21 +62,21 @@ export default function HomePage() {
             className="th-hero-aura pointer-events-none absolute inset-0"
           />
 
-          <div className="relative z-10 mx-auto flex w-full max-w-[940px] flex-col items-center">
+          <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 flex-col items-center justify-center">
             <HeroTransmissionBox>
               <HeroRotatingHeadline />
             </HeroTransmissionBox>
 
             <figure
-              className="th-arrive-up mt-9 flex max-w-[580px] flex-col items-center text-center"
+              className="th-arrive-up mt-10 flex max-w-[660px] flex-col items-center text-center"
               style={{ animationDelay: "480ms" }}
             >
-              <blockquote className="font-serif text-[18px] italic leading-[1.5] text-ink/90 sm:text-[20px]">
+              <blockquote className="font-serif text-[19px] italic leading-[1.55] text-ink/90 sm:text-[21px]">
                 &ldquo;Your AI Assistant can help draft a tax form in
                 seconds&mdash;it just can&apos;t file it. TaxHoss is built to
                 validate and transmit it to the IRS.&rdquo;
               </blockquote>
-              <figcaption className="mt-2.5 flex items-center gap-2.5 text-[13.5px]">
+              <figcaption className="mt-3.5 flex items-center gap-2.5 text-[14px]">
                 <Image
                   src="/images/james-speroni.jpg"
                   alt={SITE_CONFIG.reviewer.displayTitle}
@@ -100,7 +100,7 @@ export default function HomePage() {
             </figure>
 
             <div
-              className="th-arrive-up mt-9 flex flex-wrap items-center justify-center gap-4"
+              className="th-arrive-up mt-10 flex flex-wrap items-center justify-center gap-4"
               style={{ animationDelay: "560ms" }}
             >
               <a
@@ -129,103 +129,103 @@ export default function HomePage() {
                 <span>Products</span>
               </a>
             </div>
+          </div>
 
-            {/* 3 Hero Trust & Speed Pillars */}
-            <div
-              className="th-arrive-up mt-16 grid w-full max-w-[920px] grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-12"
-              style={{ animationDelay: "640ms" }}
-            >
-              {/* 1. IRS MeF ATS Approval (Pending) */}
-              <div className="flex flex-col items-center text-center">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-amber-line bg-amber-bg text-amber-ink">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    className="h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
+          {/* 3 Hero Trust & Speed Pillars — Anchored Wide Near Bottom of Hero */}
+          <div
+            className="th-arrive-up relative z-10 mx-auto mt-14 grid w-full max-w-[1120px] grid-cols-1 gap-10 border-t border-line/70 pt-10 sm:grid-cols-3 sm:gap-12"
+            style={{ animationDelay: "640ms" }}
+          >
+            {/* 1. IRS MeF ATS Approval (Pending) */}
+            <div className="flex flex-col items-center text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-amber-line bg-amber-bg text-amber-ink">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 3l8 3.2v5.3c0 4.6-3.1 8.4-8 9.8-4.9-1.4-8-5.2-8-9.8V6.2L12 3z" />
+                  <path d="M9.2 12.2l1.9 1.9 3.8-4.1" />
+                </svg>
+              </div>
+              <p className="mt-3.5 text-[15.5px] font-semibold text-ink">
+                IRS MeF ATS Approval
+              </p>
+              <span className="mt-1.5 inline-flex items-center rounded-full border border-amber-line bg-amber-bg px-2.5 py-0.5 text-[11.5px] font-medium text-amber-ink">
+                Pending Certification
+              </span>
+            </div>
+
+            {/* 2. Animated 60-Second Clock — File in Under One Minute */}
+            <div className="flex flex-col items-center text-center">
+              <div className="relative flex h-12 w-12 items-center justify-center">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 36 36"
+                  className="h-12 w-12"
+                  fill="none"
+                >
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="14"
+                    stroke="#E5E4DF"
+                    strokeWidth="2.2"
+                  />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="14"
+                    stroke="#1F6B4E"
+                    strokeWidth="2.2"
                     strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M12 3l8 3.2v5.3c0 4.6-3.1 8.4-8 9.8-4.9-1.4-8-5.2-8-9.8V6.2L12 3z" />
-                    <path d="M9.2 12.2l1.9 1.9 3.8-4.1" />
-                  </svg>
-                </div>
-                <p className="mt-3 text-[14.5px] font-semibold text-ink">
-                  IRS MeF ATS Approval
-                </p>
-                <span className="mt-1.5 inline-flex items-center rounded-full border border-amber-line bg-amber-bg px-2.5 py-0.5 text-[11px] font-medium text-amber-ink">
-                  Pending Certification
-                </span>
-              </div>
-
-              {/* 2. Animated 60-Second Clock — File in Under One Minute */}
-              <div className="flex flex-col items-center text-center">
-                <div className="relative flex h-11 w-11 items-center justify-center">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 36 36"
-                    className="h-11 w-11"
-                    fill="none"
-                  >
-                    <circle
-                      cx="18"
-                      cy="18"
-                      r="14"
-                      stroke="#E5E4DF"
-                      strokeWidth="2.2"
-                    />
-                    <circle
-                      cx="18"
-                      cy="18"
-                      r="14"
-                      stroke="#1F6B4E"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      transform="rotate(-90 18 18)"
-                      className="th-clock-ring"
-                    />
-                    <line
-                      x1="18"
-                      y1="18"
-                      x2="18"
-                      y2="9"
-                      stroke="#1F6B4E"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      className="th-clock-hand"
-                    />
-                    <circle cx="18" cy="18" r="2" fill="#141413" />
-                  </svg>
-                </div>
-                <p className="mt-3 text-[14.5px] font-semibold text-ink">
-                  File in Under One Minute
-                </p>
-              </div>
-
-              {/* 3. Maximally Secure */}
-              <div className="flex flex-col items-center text-center">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] text-accent">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    className="h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
+                    transform="rotate(-90 18 18)"
+                    className="th-clock-ring"
+                  />
+                  <line
+                    x1="18"
+                    y1="18"
+                    x2="18"
+                    y2="9"
+                    stroke="#1F6B4E"
+                    strokeWidth="2"
                     strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect x="5" y="11" width="14" height="10" rx="2" />
-                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                    <circle cx="12" cy="16" r="1" fill="currentColor" />
-                  </svg>
-                </div>
-                <p className="mt-3 text-[14.5px] font-semibold text-ink">
-                  Maximally Secure
-                </p>
+                    className="th-clock-hand"
+                  />
+                  <circle cx="18" cy="18" r="2" fill="#141413" />
+                </svg>
               </div>
+              <p className="mt-3.5 text-[15.5px] font-semibold text-ink">
+                File in Under One Minute
+              </p>
+            </div>
+
+            {/* 3. Maximally Secure */}
+            <div className="flex flex-col items-center text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] text-accent">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  <circle cx="12" cy="16" r="1" fill="currentColor" />
+                </svg>
+              </div>
+              <p className="mt-3.5 text-[15.5px] font-semibold text-ink">
+                Maximally Secure
+              </p>
             </div>
           </div>
         </section>
