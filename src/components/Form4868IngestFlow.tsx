@@ -28,6 +28,7 @@ import {
   PdfUploadScannerStage,
   type PdfScanPhase,
 } from "@/components/PdfUploadScannerStage";
+import { MachineSparkBurst } from "@/components/MachineSparkBurst";
 
 type IntakeTab = BinderIntakeTab;
 
@@ -56,6 +57,7 @@ export function Form4868IngestFlow() {
   const [pdfScanPhase, setPdfScanPhase] = useState<PdfScanPhase>("idle");
   const [pdfScanStep, setPdfScanStep] = useState<0 | 1 | 2>(0);
   const [scanFileName, setScanFileName] = useState<string | null>(null);
+  const [sparkBurstKey, setSparkBurstKey] = useState(0);
   const [ctaReadyPulse, setCtaReadyPulse] = useState(false);
   const [parseError, setParseError] = useState<string | null>(null);
   const [showPrompt, setShowPrompt] = useState(false);
@@ -133,6 +135,7 @@ export function Form4868IngestFlow() {
       applyResult(res);
       if (res.ok) {
         setPdfScanPhase("complete");
+        setSparkBurstKey((k) => k + 1);
         setCtaReadyPulse(true);
         setTimeout(() => setCtaReadyPulse(false), 1100);
       } else {
@@ -309,7 +312,10 @@ export function Form4868IngestFlow() {
   }
 
   return (
-    <div className="mx-auto">
+    <div className="relative mx-auto">
+      {/* Sparks bursting outside the Hoss Machine perimeter after verification */}
+      <MachineSparkBurst burstKey={sparkBurstKey} />
+
       {/* Option A: Top Manila File-Folder Binder Tabs */}
       <BinderTabBar
         activeTab={activeTab}
@@ -351,16 +357,42 @@ export function Form4868IngestFlow() {
                   pdfInputRef.current?.click();
                 }
               }}
-              className={`cursor-pointer rounded-[12px] border-[1.5px] border-dashed px-6 py-8 text-center transition-all duration-300 ${
+              className={`relative cursor-pointer rounded-[12px] border px-6 py-9 text-center transition-all duration-300 ${
                 pdfScanPhase === "scanning"
-                  ? "border-accent/70 bg-accent/[0.045] shadow-[inset_0_0_24px_rgba(31,107,78,0.06)]"
+                  ? "border-accent/45 bg-[#F8FBF9] shadow-[inset_0_0_28px_rgba(31,107,78,0.05)]"
                   : pdfScanPhase === "complete"
-                    ? "border-accent/50 bg-accent/[0.04]"
+                    ? "border-accent/35 bg-[#FAFDFB] shadow-[0_2px_12px_-4px_rgba(31,107,78,0.1)]"
                     : isDragging
-                      ? "scale-[1.01] border-accent bg-accent/5"
-                      : "border-amber-line bg-amber-bg/65 hover:border-accent/60 hover:bg-amber-bg"
+                      ? "scale-[1.005] border-accent bg-accent/[0.04]"
+                      : "border-line bg-[#FCFBF8] hover:border-ink/25 hover:bg-[#FAF8F2]"
               }`}
             >
+              {/* Subtle architectural corner registration marks */}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute left-2.5 top-2.5 h-2.5 w-2.5 border-l border-t transition-colors ${
+                  pdfScanPhase !== "idle" ? "border-accent/50" : "border-ink/20"
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute right-2.5 top-2.5 h-2.5 w-2.5 border-r border-t transition-colors ${
+                  pdfScanPhase !== "idle" ? "border-accent/50" : "border-ink/20"
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l transition-colors ${
+                  pdfScanPhase !== "idle" ? "border-accent/50" : "border-ink/20"
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b border-r transition-colors ${
+                  pdfScanPhase !== "idle" ? "border-accent/50" : "border-ink/20"
+                }`}
+              />
+
               <input
                 ref={pdfInputRef}
                 type="file"
@@ -379,41 +411,43 @@ export function Form4868IngestFlow() {
                   scanStep={pdfScanStep}
                   fileName={scanFileName}
                   extractedCount={ingestion?.extractedFields.length ?? 0}
-                  summaryLine={
-                    fields.first_name.trim() || fields.last_name.trim()
-                      ? `${`${fields.first_name} ${fields.last_name}`.trim()} · Zero SSN stored`
-                      : null
+                  entityLabel={
+                    `${fields.first_name} ${fields.last_name}`.trim() || null
                   }
+                  detailLabel="Zero SSN Stored"
                   onReplaceClick={() => pdfInputRef.current?.click()}
                 />
               ) : (
-                <>
-                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-[10px] border border-amber-line/80 bg-card text-amber-ink">
+                <div className="flex flex-col items-center">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card text-ink shadow-[0_1px_3px_rgba(20,20,19,0.05)]">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
                       className="h-5 w-5"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="1.7"
+                      strokeWidth="1.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     >
                       <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" />
                       <path d="M14 2v5h5" />
-                      <path d="M12 18v-6" />
-                      <path d="m9.5 14.5 2.5-2.5 2.5 2.5" />
+                      <path d="M12 17v-5.5" />
+                      <path d="m9.5 14 2.5-2.5 2.5 2.5" />
                     </svg>
                   </div>
-                  <p className="mt-3.5 text-[15px] font-medium text-ink">
-                    Drop your completed IRS Form 4868 PDF here
+                  <p className="mt-3.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-muted">
+                    IRS Form 4868 &middot; PDF Document Intake
                   </p>
-                  <div className="mt-3">
-                    <span className="inline-flex items-center rounded-[8px] border border-line bg-card px-4 py-1.5 text-[13px] font-medium text-ink shadow-[0_1px_2px_rgba(20,20,19,0.04)]">
-                      Browse PDF
+                  <p className="mt-1.5 font-serif text-[19px] font-medium tracking-[-0.01em] text-ink">
+                    Drop your completed Form 4868 PDF here
+                  </p>
+                  <div className="mt-4">
+                    <span className="inline-flex items-center rounded-[8px] border border-ink/15 bg-card px-5 py-2 text-[13px] font-medium text-ink shadow-[0_1px_2px_rgba(20,20,19,0.06)] transition hover:border-ink/30">
+                      Select PDF Document
                     </span>
                   </div>
-                </>
+                </div>
               )}
             </div>
 

@@ -802,12 +802,14 @@
   .th-pdf-ring-burst,
   .th-pdf-stamp-pop,
   .th-pdf-check-draw,
-  .th-cta-ready-pulse {
+  .th-cta-ready-pulse,
+  .th-spark-particle {
     animation: none;
   }
 
   .th-pdf-scan-beam,
-  .th-pdf-ring-burst {
+  .th-pdf-ring-burst,
+  .th-spark-particle {
     opacity: 0;
   }
 
@@ -970,4 +972,40 @@
 
 .th-cta-ready-pulse {
   animation: th-cta-ready-pulse 950ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+@keyframes th-spark-fly {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--sr, 0deg)) scaleX(0.35);
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(calc(var(--sx, 60px) * 0.25), calc(var(--sy, -30px) * 0.25), 0)
+      rotate(var(--sr, 0deg)) scaleX(1.35);
+  }
+  55% {
+    opacity: 0.95;
+    transform: translate3d(
+        calc(var(--sx, 60px) * 0.78),
+        calc(var(--sy, -30px) * 0.72 + var(--sg, 24px) * 0.45),
+        0
+      )
+      rotate(calc(var(--sr, 0deg) + var(--st, 10deg))) scaleX(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        var(--sx, 60px),
+        calc(var(--sy, -30px) + var(--sg, 24px)),
+        0
+      )
+      rotate(calc(var(--sr, 0deg) + var(--st, 18deg))) scaleX(0.2);
+  }
+}
+
+.th-spark-particle {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: th-spark-fly var(--sd, 960ms) cubic-bezier(0.12, 0.72, 0.26, 1) var(--sdelay, 260ms) forwards;
 }
