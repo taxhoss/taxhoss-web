@@ -71,34 +71,27 @@ export default function HomePage() {
             </figure>
 
             <div
-              className="th-arrive-up mt-7 flex w-full max-w-[340px] flex-col items-stretch justify-center gap-3 sm:mt-10 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+              className="th-arrive-up mt-8 flex w-full max-w-[340px] justify-center sm:mt-10 sm:w-auto sm:max-w-none"
               style={{ animationDelay: "560ms" }}
             >
               <a
                 href="#file-now"
-                className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[12px] bg-ink px-8 py-3.5 text-[16px] font-semibold text-card shadow-[0_2px_8px_rgba(20,20,19,0.16)] transition hover:bg-ink/90"
+                className="group inline-flex min-h-[56px] w-full items-center justify-center gap-3 rounded-[14px] bg-accent px-11 py-4 text-[18px] font-semibold text-card shadow-[0_6px_20px_-4px_rgba(31,107,78,0.42)] transition hover:bg-accent/90 sm:w-auto"
               >
                 <span>File Now</span>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
-                  className="th-arrow-nudge h-4 w-4"
+                  className="th-arrow-nudge h-[18px] w-[18px]"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="2.1"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
                   <path d="M8 3V13M4.5 9.5L8 13L11.5 9.5" />
                 </svg>
               </a>
-
-              <Link
-                href="/developers"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border border-line bg-card px-5 py-3.5 text-[14.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-surface"
-              >
-                <span>For Developers</span>
-              </Link>
             </div>
           </div>
 
