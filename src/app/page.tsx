@@ -76,13 +76,17 @@ export default function HomePage() {
             >
               <a
                 href="#file-now"
-                className="group inline-flex min-h-[56px] w-full items-center justify-center gap-3 rounded-[14px] bg-accent px-11 py-4 text-[18px] font-semibold text-card shadow-[0_6px_20px_-4px_rgba(31,107,78,0.42)] transition hover:bg-accent/90 sm:w-auto"
+                className="group relative inline-flex min-h-[56px] w-full items-center justify-center gap-3 overflow-hidden rounded-[14px] bg-accent px-11 py-4 text-[18px] font-semibold text-card shadow-[0_6px_20px_-4px_rgba(31,107,78,0.42)] transition-all duration-200 hover:-translate-y-[1.5px] hover:bg-accent/90 hover:shadow-[0_8px_24px_-4px_rgba(31,107,78,0.48)] active:translate-y-0 active:scale-[0.98] sm:w-auto"
               >
-                <span>File Now</span>
+                <span
+                  aria-hidden="true"
+                  className="th-cta-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                />
+                <span className="relative">File Now</span>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
-                  className="th-arrow-nudge h-[18px] w-[18px]"
+                  className="th-arrow-nudge relative h-[18px] w-[18px]"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2.1"
