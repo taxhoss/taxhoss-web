@@ -23,7 +23,7 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* 1. Above-the-Fold Hero: Open Widescreen Proportions */}
-        <section className="relative flex min-h-[calc(100svh-60px)] flex-col items-center justify-between overflow-hidden px-4 pb-10 pt-6 sm:min-h-[calc(100svh-72px)] sm:px-6 sm:pb-16 sm:pt-14">
+        <section className="relative flex min-h-[calc(100svh-60px)] flex-col items-center justify-center overflow-hidden px-4 pb-10 pt-6 sm:min-h-[calc(100svh-72px)] sm:px-6 sm:pb-14 sm:pt-10">
           <div
             aria-hidden="true"
             className="th-hero-backdrop pointer-events-none absolute inset-0"
@@ -33,7 +33,7 @@ export default function HomePage() {
             className="th-hero-aura pointer-events-none absolute inset-0"
           />
 
-          <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 flex-col items-center justify-center">
+          <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col items-center justify-center">
             <HeroTransmissionBox>
               <HeroRotatingHeadline />
             </HeroTransmissionBox>
@@ -95,9 +95,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 3 Hero Trust & Speed Pillars — Anchored Wide Near Bottom of Hero */}
+          {/* 3 Hero Trust & Speed Pillars — Pulled Closer Beneath File Now */}
           <div
-            className="th-arrive-up relative z-10 mx-auto mt-9 grid w-full max-w-[1120px] grid-cols-3 gap-3 border-t border-line/70 pt-6 sm:mt-14 sm:gap-12 sm:pt-10"
+            className="th-arrive-up relative z-10 mx-auto mt-8 grid w-full max-w-[1120px] grid-cols-3 gap-3 border-t border-line/70 pt-6 sm:mt-10 sm:gap-12 sm:pt-7"
             style={{ animationDelay: "640ms" }}
           >
             {/* 1. IRS MeF ATS Approval (Pending) */}
