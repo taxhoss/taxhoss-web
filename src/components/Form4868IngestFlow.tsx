@@ -24,6 +24,10 @@ import {
 } from "@/lib/form4868Ingest";
 import { McpDirectHandoffPanel } from "@/components/McpDirectHandoffPanel";
 import { BinderTabBar, type BinderIntakeTab } from "@/components/BinderTabBar";
+import {
+  PdfUploadScannerStage,
+  type PdfScanPhase,
+} from "@/components/PdfUploadScannerStage";
 
 type IntakeTab = BinderIntakeTab;
 
@@ -49,6 +53,10 @@ export function Form4868IngestFlow() {
   const [jsonInput, setJsonInput] = useState("");
   const [isDragging, setIsDragging] = useState(false);
   const [isParsing, setIsParsing] = useState(false);
+  const [pdfScanPhase, setPdfScanPhase] = useState<PdfScanPhase>("idle");
+  const [pdfScanStep, setPdfScanStep] = useState<0 | 1 | 2>(0);
+  const [scanFileName, setScanFileName] = useState<string | null>(null);
+  const [ctaReadyPulse, setCtaReadyPulse] = useState(false);
   const [parseError, setParseError] = useState<string | null>(null);
   const [showPrompt, setShowPrompt] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
@@ -95,22 +103,60 @@ export function Form4868IngestFlow() {
     }
   }
 
+  async function runAnimatedPdfParse(
+    fileName: string,
+    parseTask: () => Promise<Form4868IngestionResult>
+  ) {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    setIsParsing(true);
+    setParseError(null);
+    setCtaReadyPulse(false);
+    setScanFileName(fileName);
+    setPdfScanStep(0);
+    setPdfScanPhase("scanning");
+
+    let step1Timer: ReturnType<typeof setTimeout> | undefined;
+    let step2Timer: ReturnType<typeof setTimeout> | undefined;
+    if (!prefersReduced) {
+      step1Timer = setTimeout(() => setPdfScanStep(1), 500);
+      step2Timer = setTimeout(() => setPdfScanStep(2), 1020);
+    }
+
+    try {
+      const delay = prefersReduced
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => setTimeout(resolve, 1550));
+      const [res] = await Promise.all([parseTask(), delay]);
+      applyResult(res);
+      if (res.ok) {
+        setPdfScanPhase("complete");
+        setCtaReadyPulse(true);
+        setTimeout(() => setCtaReadyPulse(false), 1100);
+      } else {
+        setPdfScanPhase("idle");
+      }
+    } catch {
+      setPdfScanPhase("idle");
+      setParseError("Unable to read PDF file.");
+    } finally {
+      if (step1Timer) clearTimeout(step1Timer);
+      if (step2Timer) clearTimeout(step2Timer);
+      setIsParsing(false);
+    }
+  }
+
   async function handlePdfFile(file: File) {
     if (file.size > 5 * 1024 * 1024) {
       setParseError("PDF exceeds 5 MB limit.");
       return;
     }
-    setIsParsing(true);
-    setParseError(null);
-    try {
+    await runAnimatedPdfParse(file.name, async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const res = await parseForm4868Pdf(bytes, file.name);
-      applyResult(res);
-    } catch {
-      setParseError("Unable to read PDF file.");
-    } finally {
-      setIsParsing(false);
-    }
+      return parseForm4868Pdf(bytes, file.name);
+    });
   }
 
   async function handleJsonFile(file: File) {
@@ -128,15 +174,10 @@ export function Form4868IngestFlow() {
   }
 
   async function handleTestSamplePdf() {
-    setIsParsing(true);
-    setParseError(null);
-    try {
+    await runAnimatedPdfParse("sample-form-4868.pdf", async () => {
       const bytes = await generateSampleForm4868Pdf();
-      const res = await parseForm4868Pdf(bytes, "sample-form-4868.pdf");
-      applyResult(res);
-    } finally {
-      setIsParsing(false);
-    }
+      return parseForm4868Pdf(bytes, "sample-form-4868.pdf");
+    });
   }
 
   async function handleDownloadSamplePdf() {
@@ -310,10 +351,14 @@ export function Form4868IngestFlow() {
                   pdfInputRef.current?.click();
                 }
               }}
-              className={`cursor-pointer rounded-[12px] border-[1.5px] border-dashed px-6 py-9 text-center transition ${
-                isDragging
-                  ? "border-accent bg-accent/5"
-                  : "border-amber-line bg-amber-bg/65 hover:border-accent/60 hover:bg-amber-bg"
+              className={`cursor-pointer rounded-[12px] border-[1.5px] border-dashed px-6 py-8 text-center transition-all duration-300 ${
+                pdfScanPhase === "scanning"
+                  ? "border-accent/70 bg-accent/[0.045] shadow-[inset_0_0_24px_rgba(31,107,78,0.06)]"
+                  : pdfScanPhase === "complete"
+                    ? "border-accent/50 bg-accent/[0.04]"
+                    : isDragging
+                      ? "scale-[1.01] border-accent bg-accent/5"
+                      : "border-amber-line bg-amber-bg/65 hover:border-accent/60 hover:bg-amber-bg"
               }`}
             >
               <input
@@ -327,33 +372,49 @@ export function Form4868IngestFlow() {
                   e.target.value = "";
                 }}
               />
-              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-[10px] border border-amber-line/80 bg-card text-amber-ink">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" />
-                  <path d="M14 2v5h5" />
-                  <path d="M12 18v-6" />
-                  <path d="m9.5 14.5 2.5-2.5 2.5 2.5" />
-                </svg>
-              </div>
-              <p className="mt-3.5 text-[15px] font-medium text-ink">
-                {isParsing
-                  ? "Extracting Form 4868 fields locally..."
-                  : "Drop your completed IRS Form 4868 PDF here"}
-              </p>
-              <div className="mt-3">
-                <span className="inline-flex items-center rounded-[8px] border border-line bg-card px-4 py-1.5 text-[13px] font-medium text-ink shadow-[0_1px_2px_rgba(20,20,19,0.04)]">
-                  Browse PDF
-                </span>
-              </div>
+              {pdfScanPhase !== "idle" ? (
+                <PdfUploadScannerStage
+                  formLabel="Form 4868"
+                  phase={pdfScanPhase}
+                  scanStep={pdfScanStep}
+                  fileName={scanFileName}
+                  extractedCount={ingestion?.extractedFields.length ?? 0}
+                  summaryLine={
+                    fields.first_name.trim() || fields.last_name.trim()
+                      ? `${`${fields.first_name} ${fields.last_name}`.trim()} · Zero SSN stored`
+                      : null
+                  }
+                  onReplaceClick={() => pdfInputRef.current?.click()}
+                />
+              ) : (
+                <>
+                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-[10px] border border-amber-line/80 bg-card text-amber-ink">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      className="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" />
+                      <path d="M14 2v5h5" />
+                      <path d="M12 18v-6" />
+                      <path d="m9.5 14.5 2.5-2.5 2.5 2.5" />
+                    </svg>
+                  </div>
+                  <p className="mt-3.5 text-[15px] font-medium text-ink">
+                    Drop your completed IRS Form 4868 PDF here
+                  </p>
+                  <div className="mt-3">
+                    <span className="inline-flex items-center rounded-[8px] border border-line bg-card px-4 py-1.5 text-[13px] font-medium text-ink shadow-[0_1px_2px_rgba(20,20,19,0.04)]">
+                      Browse PDF
+                    </span>
+                  </div>
+                </>
+              )}
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-[12px] text-muted">
@@ -851,8 +912,10 @@ export function Form4868IngestFlow() {
           <button
             type="button"
             onClick={() => void handlePrepareReview()}
-            disabled={isSubmitting}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-[11px] bg-accent px-5 py-3.5 text-[14.5px] font-medium text-card shadow-[0_2px_6px_rgba(31,107,78,0.2)] transition hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-55"
+            disabled={isSubmitting || isParsing}
+            className={`mt-5 flex w-full items-center justify-center gap-2 rounded-[11px] bg-accent px-5 py-3.5 text-[14.5px] font-medium text-card shadow-[0_2px_6px_rgba(31,107,78,0.2)] transition hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-55 ${
+              ctaReadyPulse ? "th-cta-ready-pulse" : ""
+            }`}
           >
             <span>
               {isSubmitting
