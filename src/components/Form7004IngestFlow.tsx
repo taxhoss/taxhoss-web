@@ -30,49 +30,6 @@ const AI_EXPORT_PROMPT = `Prepare my IRS Form 7004 business tax extension data a
 Include only: entity_name (exact legal name from IRS CP 575, never a DBA), ein (XX-XXXXXXX, never an SSN), form_code ("09" for Form 1065, "25" for Form 1120-S, or "12" for Form 1120), tax_year (2026), address ({ street, street2, city, state, zip }), tentative_tax_usd (0), payments_and_credits_usd (0), and receipt_email.
 If my business is a default Single-Member LLC (Schedule C), stop and tell me I need Form 4868 instead of Form 7004.`;
 
-function formatShortDate(iso: string | null): string {
-  if (!iso) return "Sep 15, 2027";
-  const d = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
-
-function shortFormLabel(code: Form7004Code): string {
-  if (code === "25") return "Form 1120-S (Code 25)";
-  if (code === "12") return "Form 1120 (Code 12)";
-  return "Form 1065 (Code 09)";
-}
-
-function CheckIcon({ ok }: { ok: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
-        ok
-          ? "bg-accent text-card"
-          : "border border-line bg-surface text-muted"
-      }`}
-    >
-      <svg
-        viewBox="0 0 12 12"
-        className="h-2.5 w-2.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M2.5 6.2L4.9 8.5L9.5 3.5" />
-      </svg>
-    </span>
-  );
-}
-
 export function Form7004IngestFlow() {
   const router = useRouter();
   const pdfInputRef = useRef<HTMLInputElement>(null);
@@ -116,22 +73,6 @@ export function Form7004IngestFlow() {
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
     fields.receipt_email.trim()
   );
-
-  const entityAndEinOk =
-    hasAnyInput &&
-    !validation.errors.some(
-      (e) => e.field === "entity_name" || e.field === "ein"
-    );
-  const nameControlOk =
-    hasAnyInput &&
-    Boolean(validation.derived_name_control) &&
-    !validation.errors.some((e) => e.field === "name_control");
-  const formAndDateOk =
-    hasAnyInput &&
-    Boolean(validation.extended_due_date) &&
-    !validation.errors.some(
-      (e) => e.field === "form_code" || e.field === "tax_year"
-    );
 
   function applyIngestionResult(result: Form7004IngestionResult) {
     setIngestion(result);
@@ -364,10 +305,6 @@ export function Form7004IngestFlow() {
           <h1 className="font-serif text-[26px] font-medium leading-[1.15] tracking-[-0.02em] text-ink sm:text-[32px]">
             Form 7004 Hoss Machine
           </h1>
-          <p className="mt-1.5 text-[13px] text-muted sm:text-[13.5px]">
-            S-Corps, C-Corps, Partnerships &amp; Multi-Member LLCs &middot;{" "}
-            {SITE_CONFIG.priceDisplay} flat
-          </p>
         </div>
 
         {/* Primary Intake Area */}
@@ -435,10 +372,6 @@ export function Form7004IngestFlow() {
                   Browse PDF
                 </span>
               </div>
-              <p className="mt-3 text-[12px] text-muted">
-                Parsed locally in your browser &middot; zero PII uploaded until
-                review
-              </p>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-[12px] text-muted">
@@ -907,82 +840,20 @@ export function Form7004IngestFlow() {
       {/* Instant Pre-Flight Validation Checklist Box (matches mockup) */}
       {activeTab !== "mcp" && (
         <>
-          <div className="mt-5 overflow-hidden rounded-[12px] border border-line bg-surface/60">
-            <div className="flex items-center justify-between border-b border-line/80 px-4 py-2.5">
-              <span className="text-[12.5px] font-semibold text-ink">
-                Instant Pre-Flight Validation
-              </span>
-              {hasAnyInput && (
-                <span
-                  className={`font-mono text-[11px] font-medium ${
-                    validation.valid ? "text-accent" : "text-amber-ink"
-                  }`}
-                >
-                  {validation.valid
-                    ? "IRS MeF Ready"
-                    : `${validation.errors.length} issue${validation.errors.length === 1 ? "" : "s"}`}
-                </span>
-              )}
+          {hasAnyInput && validation.errors.length > 0 && (
+            <div className="mt-5 rounded-[12px] border border-red-200 bg-red-50/70 px-4 py-3 text-[12px] text-red-900">
+              <ul className="space-y-1">
+                {validation.errors.map((err) => (
+                  <li key={`${err.field}-${err.code}`}>
+                    <code className="font-mono font-semibold">
+                      [{err.code}]
+                    </code>{" "}
+                    {err.message}
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <ul className="divide-y divide-line/70 px-4 text-[13px] text-ink">
-              <li className="flex items-center gap-2.5 py-2.5">
-                <CheckIcon ok={hasAnyInput ? entityAndEinOk : true} />
-                <span>
-                  {hasAnyInput && entityAndEinOk ? (
-                    <>
-                      Entity &amp; EIN Verified{" "}
-                      <span className="font-mono text-[12px] text-muted">
-                        ({fields.ein.trim()})
-                      </span>
-                    </>
-                  ) : hasAnyInput ? (
-                    <span className="text-red-800">
-                      Check Legal Business Name &amp; EIN format
-                    </span>
-                  ) : (
-                    "Entity & EIN Verified"
-                  )}
-                </span>
-              </li>
-
-              <li className="flex items-center gap-2.5 py-2.5">
-                <CheckIcon ok={hasAnyInput ? nameControlOk : true} />
-                <span>
-                  IRS Name Control:{" "}
-                  <strong className="font-mono font-semibold">
-                    {hasAnyInput
-                      ? validation.derived_name_control || "—"
-                      : "Auto-Derived"}
-                  </strong>
-                </span>
-              </li>
-
-              <li className="flex items-center gap-2.5 py-2.5">
-                <CheckIcon ok={hasAnyInput ? formAndDateOk : true} />
-                <span>
-                  {hasAnyInput
-                    ? `${shortFormLabel(fields.form_code)} · Due ${formatShortDate(validation.extended_due_date)}`
-                    : "Form 1065 / 1120-S / 1120 · IRC §7503 Due Date"}
-                </span>
-              </li>
-            </ul>
-
-            {hasAnyInput && validation.errors.length > 0 && (
-              <div className="border-t border-red-200 bg-red-50/70 px-4 py-3 text-[12px] text-red-900">
-                <ul className="space-y-1">
-                  {validation.errors.map((err) => (
-                    <li key={`${err.field}-${err.code}`}>
-                      <code className="font-mono font-semibold">
-                        [{err.code}]
-                      </code>{" "}
-                      {err.message}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+          )}
 
           {/* Full-Width Forest-Emerald CTA Button (matches mockup) */}
           <button

@@ -31,43 +31,6 @@ const AI_4868_PROMPT = `Prepare my IRS Form 4868 individual / Single-Member LLC 
 CRITICAL PRIVACY RULE: Do NOT ask for or include my Social Security Number (SSN) or ITIN in this JSON—I will enter my SSN directly on TaxHoss.com's encrypted hosted review page.
 Include only: filing_status ("single_or_hoh" or "married_filing_jointly"), first_name, middle_initial, last_name (matching Social Security card), spouse_first_name/spouse_last_name (if MFJ), is_single_member_llc (true/false), tax_year (2026), address ({ street, street2, city, state, zip }), estimated_total_tax_usd, total_payments_usd, is_out_of_country (false), and receipt_email.`;
 
-function formatShortDate(iso: string | null): string {
-  if (!iso) return "Oct 15, 2027";
-  const d = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
-
-function CheckIcon({ ok }: { ok: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
-        ok
-          ? "bg-accent text-card"
-          : "border border-line bg-surface text-muted"
-      }`}
-    >
-      <svg
-        viewBox="0 0 12 12"
-        className="h-2.5 w-2.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M2.5 6.2L4.9 8.5L9.5 3.5" />
-      </svg>
-    </span>
-  );
-}
-
 export function Form4868IngestFlow() {
   const router = useRouter();
   const pdfInputRef = useRef<HTMLInputElement>(null);
@@ -112,23 +75,6 @@ export function Form4868IngestFlow() {
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
     fields.receipt_email.trim()
   );
-
-  const taxpayerOk =
-    hasAnyInput &&
-    !validation.errors.some(
-      (e) =>
-        e.field === "first_name" ||
-        e.field === "last_name" ||
-        e.field === "spouse_first_name" ||
-        e.field === "spouse_last_name" ||
-        e.field.startsWith("address")
-    );
-  const nameControlOk =
-    hasAnyInput && Boolean(validation.derived_name_control);
-  const datesOk =
-    hasAnyInput &&
-    Boolean(validation.extended_due_date) &&
-    !validation.errors.some((e) => e.field === "tax_year");
 
   function applyResult(res: Form4868IngestionResult) {
     setIngestion(res);
@@ -341,10 +287,6 @@ export function Form4868IngestFlow() {
           <h1 className="font-serif text-[26px] font-medium leading-[1.15] tracking-[-0.02em] text-ink sm:text-[32px]">
             Form 4868 Hoss Machine
           </h1>
-          <p className="mt-1.5 text-[13px] text-muted sm:text-[13.5px]">
-            Individuals, Schedule C &amp; Single-Member LLCs &middot;{" "}
-            {FORM_4868_PRICE_DISPLAY} flat
-          </p>
         </div>
 
         {/* Primary Intake Area */}
@@ -412,10 +354,6 @@ export function Form4868IngestFlow() {
                   Browse PDF
                 </span>
               </div>
-              <p className="mt-3 text-[12px] text-muted">
-                Auto-strips SSN for privacy &middot; enter SSN strictly on the
-                hosted TLS review step
-              </p>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-[12px] text-muted">
@@ -894,82 +832,20 @@ export function Form4868IngestFlow() {
       {/* Instant Pre-Flight Validation Checklist Box (symmetric with /7004) */}
       {activeTab !== "mcp" && (
         <>
-          <div className="mt-5 overflow-hidden rounded-[12px] border border-line bg-surface/60">
-            <div className="flex items-center justify-between border-b border-line/80 px-4 py-2.5">
-              <span className="text-[12.5px] font-semibold text-ink">
-                Instant Pre-Flight Validation
-              </span>
-              {hasAnyInput && (
-                <span
-                  className={`font-mono text-[11px] font-medium ${
-                    validation.valid ? "text-accent" : "text-amber-ink"
-                  }`}
-                >
-                  {validation.valid
-                    ? "IRS MeF Ready"
-                    : `${validation.errors.length} issue${validation.errors.length === 1 ? "" : "s"}`}
-                </span>
-              )}
+          {hasAnyInput && validation.errors.length > 0 && (
+            <div className="mt-5 rounded-[12px] border border-red-200 bg-red-50/70 px-4 py-3 text-[12px] text-red-900">
+              <ul className="space-y-1">
+                {validation.errors.map((err) => (
+                  <li key={`${err.field}-${err.code}`}>
+                    <code className="font-mono font-semibold">
+                      [{err.code}]
+                    </code>{" "}
+                    {err.message}
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <ul className="divide-y divide-line/70 px-4 text-[13px] text-ink">
-              <li className="flex items-center gap-2.5 py-2.5">
-                <CheckIcon ok={hasAnyInput ? taxpayerOk : true} />
-                <span>
-                  {hasAnyInput && taxpayerOk ? (
-                    <>
-                      Taxpayer &amp; Address Verified{" "}
-                      <span className="text-[12px] text-muted">
-                        (Zero SSN in Step 1)
-                      </span>
-                    </>
-                  ) : hasAnyInput ? (
-                    <span className="text-red-800">
-                      Check Taxpayer Name &amp; Home Address
-                    </span>
-                  ) : (
-                    "Taxpayer Name & Address Verified (Zero SSN in Step 1)"
-                  )}
-                </span>
-              </li>
-
-              <li className="flex items-center gap-2.5 py-2.5">
-                <CheckIcon ok={hasAnyInput ? nameControlOk : true} />
-                <span>
-                  IRS Name Control:{" "}
-                  <strong className="font-mono font-semibold">
-                    {hasAnyInput
-                      ? validation.derived_name_control || "—"
-                      : "Auto-Derived"}
-                  </strong>
-                </span>
-              </li>
-
-              <li className="flex items-center gap-2.5 py-2.5">
-                <CheckIcon ok={hasAnyInput ? datesOk : true} />
-                <span>
-                  {hasAnyInput
-                    ? `Form 1040${fields.is_single_member_llc ? " / Schedule C" : ""} · Due ${formatShortDate(validation.extended_due_date)}`
-                    : "Form 1040 / Schedule C · Extended to Oct 15, 2027"}
-                </span>
-              </li>
-            </ul>
-
-            {hasAnyInput && validation.errors.length > 0 && (
-              <div className="border-t border-red-200 bg-red-50/70 px-4 py-3 text-[12px] text-red-900">
-                <ul className="space-y-1">
-                  {validation.errors.map((err) => (
-                    <li key={`${err.field}-${err.code}`}>
-                      <code className="font-mono font-semibold">
-                        [{err.code}]
-                      </code>{" "}
-                      {err.message}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+          )}
 
           {/* Full-Width Forest-Emerald CTA Button */}
           <button

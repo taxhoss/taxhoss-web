@@ -26,17 +26,17 @@ export default function Form7004IngestPage() {
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-[680px] flex-1 px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
-        {/* Top Segmented Form Switcher (matches mockup) */}
+        {/* Top Segmented Form Switcher */}
         <div className="flex justify-center">
           <div className="inline-flex rounded-full border border-line bg-surface p-1 text-[13px] font-medium shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
             <span className="rounded-full bg-accent px-4 py-1.5 text-card shadow-[0_1px_2px_rgba(31,107,78,0.18)]">
-              Form 7004 ({SITE_CONFIG.priceDisplay})
+              Form 7004
             </span>
             <Link
               href="/4868"
               className="rounded-full px-4 py-1.5 text-muted transition hover:text-ink"
             >
-              Form 4868 ($5)
+              Form 4868
             </Link>
           </div>
         </div>

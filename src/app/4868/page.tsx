@@ -34,10 +34,10 @@ export default function Form4868IngestPage() {
               href="/7004"
               className="rounded-full px-4 py-1.5 text-muted transition hover:text-ink"
             >
-              Form 7004 ({SITE_CONFIG.priceDisplay})
+              Form 7004
             </Link>
             <span className="rounded-full bg-accent px-4 py-1.5 text-card shadow-[0_1px_2px_rgba(31,107,78,0.18)]">
-              Form 4868 ({FORM_4868_PRICE_DISPLAY})
+              Form 4868
             </span>
           </div>
         </div>
