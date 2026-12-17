@@ -2,12 +2,39 @@
 
 import { useEffect, useState } from "react";
 
-const STATIC_WORDS = ["Tax", "Transmission", "Hub", "for"];
+interface HeadlineSlide {
+  id: string;
+  prefix: string;
+  highlight: string;
+  line2Prefix: string;
+  line2Emphasis?: string;
+  dwellMs: number;
+}
 
-const AUDIENCE_PHRASES = [
-  { text: "AI Agents", dwellMs: 2400, highlight: false },
-  { text: "Humans", dwellMs: 2400, highlight: false },
-  { text: "Humans and AI Agents", dwellMs: 4200, highlight: true },
+const HEADLINE_SLIDES: readonly HeadlineSlide[] = [
+  {
+    id: "business-extension",
+    prefix: "File Your Business ",
+    highlight: "Tax Extension",
+    line2Prefix: "with TaxHoss",
+    dwellMs: 3400,
+  },
+  {
+    id: "form-7004",
+    prefix: "File Your ",
+    highlight: "Form 7004",
+    line2Prefix: "for ",
+    line2Emphasis: "$9",
+    dwellMs: 2800,
+  },
+  {
+    id: "form-4868",
+    prefix: "File Your ",
+    highlight: "Form 4868",
+    line2Prefix: "for ",
+    line2Emphasis: "$5",
+    dwellMs: 2800,
+  },
 ] as const;
 
 export function HeroRotatingHeadline() {
@@ -19,7 +46,7 @@ export function HeroRotatingHeadline() {
     const sync = () => {
       setReducedMotion(media.matches);
       if (media.matches) {
-        setActiveIndex(2);
+        setActiveIndex(0);
       }
     };
     sync();
@@ -30,62 +57,46 @@ export function HeroRotatingHeadline() {
   useEffect(() => {
     if (reducedMotion) return;
 
-    const currentDwell = AUDIENCE_PHRASES[activeIndex].dwellMs;
+    const currentDwell = HEADLINE_SLIDES[activeIndex].dwellMs;
     const timer = window.setTimeout(() => {
-      setActiveIndex((prev) => (prev + 1) % AUDIENCE_PHRASES.length);
+      setActiveIndex((prev) => (prev + 1) % HEADLINE_SLIDES.length);
     }, currentDwell);
 
     return () => window.clearTimeout(timer);
   }, [activeIndex, reducedMotion]);
 
   return (
-    <h1 className="font-serif text-center text-[clamp(24px,6.6vw,60px)] font-medium leading-[1.15] tracking-[-0.025em] text-ink sm:text-[clamp(30px,5.2vw,60px)] sm:leading-[1.1]">
+    <h1 className="font-serif text-center text-[clamp(24px,6.2vw,54px)] font-medium leading-[1.15] tracking-[-0.025em] text-ink sm:text-[clamp(30px,4.6vw,54px)] sm:leading-[1.12]">
       <span className="sr-only">
-        Tax Transmission Hub for Humans and AI Agents
+        File Your Business Tax Extension with TaxHoss — Form 7004 for $9 and
+        Form 4868 for $5
       </span>
 
-      <span aria-hidden="true" className="block">
-        {STATIC_WORDS.map((word, idx) => (
-          <span key={word}>
-            <span
-              className="th-hero-word inline-block"
-              style={{ animationDelay: `${140 + idx * 80}ms` }}
-            >
-              <span
-                className="th-hero-word-ink inline-block"
-                style={{ animationDelay: `${900 + idx * 110}ms` }}
-              >
-                {word}
-              </span>
-            </span>
-            {idx < STATIC_WORDS.length - 1 ? " " : null}
-          </span>
-        ))}
-      </span>
-
-      {/* Fixed-footprint grid stack prevents any box width/height jump while switching */}
+      {/* Fixed-footprint grid stack prevents any box width/height jump while rotating */}
       <span
         aria-hidden="true"
-        className="th-hero-word relative mt-1 inline-grid w-full grid-cols-1 grid-rows-1 place-items-center overflow-hidden py-[0.06em] sm:w-auto"
-        style={{ animationDelay: "460ms" }}
+        className="relative inline-grid w-full grid-cols-1 grid-rows-1 place-items-center overflow-hidden py-[0.06em] sm:w-auto"
       >
-        {/* Invisible sizer locked to widest phrase */}
+        {/* Invisible sizer locked to widest 2-line slide */}
         <span className="invisible select-none [grid-area:1/1]">
-          Humans and AI Agents
+          <span className="block">
+            File Your Business{" "}
+            <strong className="font-semibold">Tax Extension</strong>
+          </span>
+          <span className="mt-1 block">with TaxHoss</span>
         </span>
 
-        {AUDIENCE_PHRASES.map((phrase, idx) => {
+        {HEADLINE_SLIDES.map((slide, idx) => {
           const isActive = idx === activeIndex;
           const isPrevious =
             idx ===
-            (activeIndex - 1 + AUDIENCE_PHRASES.length) %
-              AUDIENCE_PHRASES.length;
+            (activeIndex - 1 + HEADLINE_SLIDES.length) % HEADLINE_SLIDES.length;
 
-          let stateClass = "translate-y-[45%] opacity-0 blur-[4px]";
+          let stateClass = "translate-y-[40%] opacity-0 blur-[4px]";
           if (isActive) {
             stateClass = "translate-y-0 opacity-100 blur-0";
           } else if (isPrevious) {
-            stateClass = "-translate-y-[45%] opacity-0 blur-[4px]";
+            stateClass = "-translate-y-[40%] opacity-0 blur-[4px]";
           }
 
           const transitionClass =
@@ -95,12 +106,23 @@ export function HeroRotatingHeadline() {
 
           return (
             <span
-              key={phrase.text}
-              className={`[grid-area:1/1] ${transitionClass} ${stateClass} ${
-                phrase.highlight ? "text-accent" : "text-ink"
-              }`}
+              key={slide.id}
+              className={`block w-full [grid-area:1/1] ${transitionClass} ${stateClass}`}
             >
-              {phrase.text}
+              <span className="block">
+                <span>{slide.prefix}</span>
+                <strong className="font-semibold text-accent">
+                  {slide.highlight}
+                </strong>
+              </span>
+              <span className="mt-1 block text-ink">
+                <span>{slide.line2Prefix}</span>
+                {slide.line2Emphasis ? (
+                  <strong className="font-semibold text-ink">
+                    {slide.line2Emphasis}
+                  </strong>
+                ) : null}
+              </span>
             </span>
           );
         })}
