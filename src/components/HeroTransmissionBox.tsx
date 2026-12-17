@@ -110,26 +110,6 @@ export function HeroTransmissionBox({ children }: HeroTransmissionBoxProps) {
               strokeWidth="1"
               className="th-box-draw stroke-[#E2E2DC] transition-colors duration-300 group-hover:stroke-[#C9D8D1]"
             />
-            <path
-              d={paths.orbitPath}
-              pathLength={100}
-              stroke="#1F6B4E"
-              strokeOpacity="0.26"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeDasharray="11 89"
-              className="th-box-trail-outer"
-            />
-            <path
-              d={paths.orbitPath}
-              pathLength={100}
-              stroke="#2B8A66"
-              strokeOpacity="0.76"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeDasharray="4 96"
-              className="th-box-trail-inner"
-            />
           </svg>
 
           {/* Subtle architectural corner ticks */}
@@ -165,23 +145,7 @@ export function HeroTransmissionBox({ children }: HeroTransmissionBoxProps) {
               <path d="M3 0V6M0 3H6" />
             </svg>
           </span>
-
-          <span
-            aria-hidden="true"
-            className="th-orbit-runner pointer-events-none absolute left-0 top-0 flex h-2 w-2 items-center justify-center"
-            style={{ offsetPath: `path("${paths.orbitPath}")` }}
-          >
-            <span className="th-hub-ring-initial absolute h-2.5 w-2.5 rounded-full border border-accent/60" />
-            <span className="th-hub-node block h-2 w-2 rounded-full bg-accent shadow-[0_0_0_3px_rgba(31,107,78,0.16)] transition-shadow duration-300 group-hover:shadow-[0_0_0_5px_rgba(31,107,78,0.24)]" />
-          </span>
         </>
-      )}
-
-      {!paths && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent opacity-0"
-        />
       )}
 
       <div className="relative z-10">{children}</div>

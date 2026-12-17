@@ -17,7 +17,7 @@ const HEADLINE_SLIDES: readonly HeadlineSlide[] = [
     prefix: "File Your Business ",
     highlight: "Tax Extension",
     line2Prefix: "with TaxHoss",
-    dwellMs: 3400,
+    dwellMs: 4800,
   },
   {
     id: "form-7004",
@@ -25,7 +25,7 @@ const HEADLINE_SLIDES: readonly HeadlineSlide[] = [
     highlight: "Form 7004",
     line2Prefix: "for ",
     line2Emphasis: "$9",
-    dwellMs: 2800,
+    dwellMs: 4000,
   },
   {
     id: "form-4868",
@@ -33,7 +33,7 @@ const HEADLINE_SLIDES: readonly HeadlineSlide[] = [
     highlight: "Form 4868",
     line2Prefix: "for ",
     line2Emphasis: "$5",
-    dwellMs: 2800,
+    dwellMs: 4000,
   },
 ] as const;
 
@@ -101,7 +101,7 @@ export function HeroRotatingHeadline() {
 
           const transitionClass =
             isActive || isPrevious
-              ? "transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+              ? "transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
               : "transition-none";
 
           return (
