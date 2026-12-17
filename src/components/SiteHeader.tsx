@@ -370,49 +370,41 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
           })}
         </nav>
 
-        {/* Mobile Quick Action + Menu Button */}
-        <div className="flex items-center gap-2 md:hidden">
-          <Link
-            href="/7004"
-            className="inline-flex h-9 items-center rounded-[9px] bg-ink px-3.5 text-[13px] font-medium text-card transition hover:bg-ink/90"
-          >
-            File Now
-          </Link>
-          <button
-            type="button"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-line bg-card text-ink transition hover:bg-surface"
-          >
-            {mobileOpen ? (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 20 20"
-                className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              >
-                <path d="M5 5L15 15M15 5L5 15" />
-              </svg>
-            ) : (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 20 20"
-                className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              >
-                <path d="M3.5 5.5H16.5M3.5 10H16.5M3.5 14.5H16.5" />
-              </svg>
-            )}
-          </button>
-        </div>
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-nav-drawer"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-line bg-card text-ink transition hover:bg-surface md:hidden"
+        >
+          {mobileOpen ? (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            >
+              <path d="M5 5L15 15M15 5L5 15" />
+            </svg>
+          ) : (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            >
+              <path d="M3.5 5.5H16.5M3.5 10H16.5M3.5 14.5H16.5" />
+            </svg>
+          )}
+        </button>
       </div>
 
       {/* Mobile Navigation Drawer */}

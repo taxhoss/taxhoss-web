@@ -22,8 +22,9 @@ import {
   toValidationInput,
 } from "@/lib/form7004Ingest";
 import { McpDirectHandoffPanel } from "@/components/McpDirectHandoffPanel";
+import { BinderTabBar, type BinderIntakeTab } from "@/components/BinderTabBar";
 
-type IntakeTab = "pdf" | "manual" | "json" | "mcp";
+type IntakeTab = BinderIntakeTab;
 
 const AI_EXPORT_PROMPT = `Prepare my IRS Form 7004 business tax extension data as a single JSON object compatible with TaxHoss.com.
 Include only: entity_name (exact legal name from IRS CP 575, never a DBA), ein (XX-XXXXXXX, never an SSN), form_code ("09" for Form 1065, "25" for Form 1120-S, or "12" for Form 1120), tax_year (2026), address ({ street, street2, city, state, zip }), tentative_tax_usd (0), payments_and_credits_usd (0), and receipt_email.
@@ -335,89 +336,42 @@ export function Form7004IngestFlow() {
 
   const showEditor = activeTab === "manual" || showFieldsEditor;
 
+  function handleSelectTab(tab: IntakeTab) {
+    setActiveTab(tab);
+    if (tab === "manual") {
+      setShowFieldsEditor(true);
+      if (!ingestion) setSourceChannel("manual");
+    }
+  }
+
   return (
-    <section
-      aria-label="Form 7004 Hoss Machine"
-      className="mx-auto overflow-hidden rounded-[18px] border border-line bg-card p-6 shadow-[0_8px_30px_rgba(20,20,19,0.06)] sm:p-8"
-    >
-      {/* Centered Serif Card Title */}
-      <div className="text-center">
-        <h1 className="font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-ink sm:text-[32px]">
-          Form 7004 Hoss Machine
-        </h1>
-        <p className="mt-1.5 text-[13.5px] text-muted">
-          S-Corps, C-Corps, Partnerships &amp; Multi-Member LLCs &middot;{" "}
-          {SITE_CONFIG.priceDisplay} flat
-        </p>
-      </div>
+    <div className="mx-auto">
+      {/* Option A: Top Manila File-Folder Binder Tabs */}
+      <BinderTabBar
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        ariaLabel="Form 7004 input method"
+      />
 
-      {/* Clean Underline Tabs (Upload Completed PDF | Quick Self-Prep) */}
-      <div className="mt-6 border-b border-line">
-        <div
-          role="tablist"
-          aria-label="Form 7004 input method"
-          className="grid grid-cols-2"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "pdf"}
-            onClick={() => setActiveTab("pdf")}
-            className={`border-b-2 pb-3 text-[13.5px] font-medium transition ${
-              activeTab === "pdf"
-                ? "border-accent text-ink"
-                : "border-transparent text-muted hover:text-ink"
-            }`}
-          >
-            Upload Completed PDF
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "manual"}
-            onClick={() => {
-              setActiveTab("manual");
-              setShowFieldsEditor(true);
-              if (!ingestion) setSourceChannel("manual");
-            }}
-            className={`border-b-2 pb-3 text-[13.5px] font-medium transition ${
-              activeTab === "manual"
-                ? "border-accent text-ink"
-                : "border-transparent text-muted hover:text-ink"
-            }`}
-          >
-            Quick Self-Prep
-          </button>
+      <section
+        aria-label="Form 7004 Hoss Machine"
+        className={`relative z-0 overflow-hidden rounded-[16px] border border-line bg-card p-5 shadow-[0_8px_30px_rgba(20,20,19,0.06)] sm:rounded-[18px] sm:p-8 ${
+          activeTab === "pdf" ? "sm:rounded-tl-none" : ""
+        } ${activeTab === "mcp" ? "sm:rounded-tr-none" : ""}`}
+      >
+        {/* Centered Serif Card Title */}
+        <div className="text-center">
+          <h1 className="font-serif text-[26px] font-medium leading-[1.15] tracking-[-0.02em] text-ink sm:text-[32px]">
+            Form 7004 Hoss Machine
+          </h1>
+          <p className="mt-1.5 text-[13px] text-muted sm:text-[13.5px]">
+            S-Corps, C-Corps, Partnerships &amp; Multi-Member LLCs &middot;{" "}
+            {SITE_CONFIG.priceDisplay} flat
+          </p>
         </div>
-      </div>
 
-      {/* Subtle Secondary Intake Links (JSON / AI MCP) */}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px] text-muted">
-        <button
-          type="button"
-          onClick={() => setActiveTab(activeTab === "json" ? "pdf" : "json")}
-          className={`underline decoration-line underline-offset-4 transition hover:text-ink ${
-            activeTab === "json" ? "font-medium text-accent decoration-accent" : ""
-          }`}
-        >
-          {activeTab === "json" ? "← Back to PDF upload" : "Import JSON from AI"}
-        </button>
-        <span aria-hidden="true" className="text-line">
-          &middot;
-        </span>
-        <button
-          type="button"
-          onClick={() => setActiveTab(activeTab === "mcp" ? "pdf" : "mcp")}
-          className={`underline decoration-line underline-offset-4 transition hover:text-ink ${
-            activeTab === "mcp" ? "font-medium text-accent decoration-accent" : ""
-          }`}
-        >
-          {activeTab === "mcp" ? "← Back to PDF upload" : "Connect via MCP"}
-        </button>
-      </div>
-
-      {/* Primary Intake Area */}
-      <div className="mt-5">
+        {/* Primary Intake Area */}
+        <div className="mt-6">
         {activeTab === "pdf" && (
           <div>
             {/* Warm-Tinted Dashed PDF Dropzone (matches mockup) */}
@@ -1111,6 +1065,7 @@ export function Form7004IngestFlow() {
           </div>
         </>
       )}
-    </section>
+      </section>
+    </div>
   );
 }

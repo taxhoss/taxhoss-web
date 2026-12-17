@@ -25,7 +25,7 @@ export default function Form7004IngestPage() {
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-[660px] flex-1 px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
+      <main className="mx-auto w-full max-w-[680px] flex-1 px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
         {/* Top Segmented Form Switcher (matches mockup) */}
         <div className="flex justify-center">
           <div className="inline-flex rounded-full border border-line bg-surface p-1 text-[13px] font-medium shadow-[0_1px_2px_rgba(20,20,19,0.03)]">

@@ -23,8 +23,9 @@ import {
   toForm4868ValidationInput,
 } from "@/lib/form4868Ingest";
 import { McpDirectHandoffPanel } from "@/components/McpDirectHandoffPanel";
+import { BinderTabBar, type BinderIntakeTab } from "@/components/BinderTabBar";
 
-type IntakeTab = "pdf" | "manual" | "json" | "mcp";
+type IntakeTab = BinderIntakeTab;
 
 const AI_4868_PROMPT = `Prepare my IRS Form 4868 individual / Single-Member LLC tax extension data as a single JSON object compatible with TaxHoss.com.
 CRITICAL PRIVACY RULE: Do NOT ask for or include my Social Security Number (SSN) or ITIN in this JSON—I will enter my SSN directly on TaxHoss.com's encrypted hosted review page.
@@ -312,89 +313,42 @@ export function Form4868IngestFlow() {
 
   const showEditor = activeTab === "manual" || showFieldsEditor;
 
+  function handleSelectTab(tab: IntakeTab) {
+    setActiveTab(tab);
+    if (tab === "manual") {
+      setShowFieldsEditor(true);
+      if (!ingestion) setSourceChannel("manual");
+    }
+  }
+
   return (
-    <section
-      aria-label="Form 4868 Hoss Machine"
-      className="mx-auto overflow-hidden rounded-[18px] border border-line bg-card p-6 shadow-[0_8px_30px_rgba(20,20,19,0.06)] sm:p-8"
-    >
-      {/* Centered Serif Card Title */}
-      <div className="text-center">
-        <h1 className="font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-ink sm:text-[32px]">
-          Form 4868 Hoss Machine
-        </h1>
-        <p className="mt-1.5 text-[13.5px] text-muted">
-          Individuals, Schedule C &amp; Single-Member LLCs &middot;{" "}
-          {FORM_4868_PRICE_DISPLAY} flat
-        </p>
-      </div>
+    <div className="mx-auto">
+      {/* Option A: Top Manila File-Folder Binder Tabs */}
+      <BinderTabBar
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        ariaLabel="Form 4868 input method"
+      />
 
-      {/* Clean Underline Tabs (Upload Completed PDF | Quick Self-Prep) */}
-      <div className="mt-6 border-b border-line">
-        <div
-          role="tablist"
-          aria-label="Form 4868 input method"
-          className="grid grid-cols-2"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "pdf"}
-            onClick={() => setActiveTab("pdf")}
-            className={`border-b-2 pb-3 text-[13.5px] font-medium transition ${
-              activeTab === "pdf"
-                ? "border-accent text-ink"
-                : "border-transparent text-muted hover:text-ink"
-            }`}
-          >
-            Upload Completed PDF
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "manual"}
-            onClick={() => {
-              setActiveTab("manual");
-              setShowFieldsEditor(true);
-              if (!ingestion) setSourceChannel("manual");
-            }}
-            className={`border-b-2 pb-3 text-[13.5px] font-medium transition ${
-              activeTab === "manual"
-                ? "border-accent text-ink"
-                : "border-transparent text-muted hover:text-ink"
-            }`}
-          >
-            Quick Self-Prep
-          </button>
+      <section
+        aria-label="Form 4868 Hoss Machine"
+        className={`relative z-0 overflow-hidden rounded-[16px] border border-line bg-card p-5 shadow-[0_8px_30px_rgba(20,20,19,0.06)] sm:rounded-[18px] sm:p-8 ${
+          activeTab === "pdf" ? "sm:rounded-tl-none" : ""
+        } ${activeTab === "mcp" ? "sm:rounded-tr-none" : ""}`}
+      >
+        {/* Centered Serif Card Title */}
+        <div className="text-center">
+          <h1 className="font-serif text-[26px] font-medium leading-[1.15] tracking-[-0.02em] text-ink sm:text-[32px]">
+            Form 4868 Hoss Machine
+          </h1>
+          <p className="mt-1.5 text-[13px] text-muted sm:text-[13.5px]">
+            Individuals, Schedule C &amp; Single-Member LLCs &middot;{" "}
+            {FORM_4868_PRICE_DISPLAY} flat
+          </p>
         </div>
-      </div>
 
-      {/* Subtle Secondary Intake Links (JSON / AI MCP) */}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px] text-muted">
-        <button
-          type="button"
-          onClick={() => setActiveTab(activeTab === "json" ? "pdf" : "json")}
-          className={`underline decoration-line underline-offset-4 transition hover:text-ink ${
-            activeTab === "json" ? "font-medium text-accent decoration-accent" : ""
-          }`}
-        >
-          {activeTab === "json" ? "← Back to PDF upload" : "Import JSON from AI"}
-        </button>
-        <span aria-hidden="true" className="text-line">
-          &middot;
-        </span>
-        <button
-          type="button"
-          onClick={() => setActiveTab(activeTab === "mcp" ? "pdf" : "mcp")}
-          className={`underline decoration-line underline-offset-4 transition hover:text-ink ${
-            activeTab === "mcp" ? "font-medium text-accent decoration-accent" : ""
-          }`}
-        >
-          {activeTab === "mcp" ? "← Back to PDF upload" : "Connect via MCP"}
-        </button>
-      </div>
-
-      {/* Primary Intake Area */}
-      <div className="mt-5">
+        {/* Primary Intake Area */}
+        <div className="mt-6">
         {activeTab === "pdf" && (
           <div>
             {/* Warm-Tinted Dashed PDF Dropzone (matches /7004 & mockup) */}
@@ -1100,6 +1054,7 @@ export function Form4868IngestFlow() {
           </div>
         </>
       )}
-    </section>
+      </section>
+    </div>
   );
 }
