@@ -43,7 +43,7 @@ export default function HomePage() {
               style={{ animationDelay: "480ms" }}
             >
               <blockquote className="font-serif text-[17px] italic leading-[1.5] text-ink/90 sm:text-[21px] sm:leading-[1.55]">
-                &ldquo;Your AI Assistant can help draft a tax form in
+                &ldquo;Your AI Assistant can draft a tax form in
                 seconds&mdash;it just can&apos;t file it. TaxHoss is built to
                 validate and transmit it to the IRS.&rdquo;
               </blockquote>
@@ -93,12 +93,12 @@ export default function HomePage() {
                 </svg>
               </a>
 
-              <a
-                href="#file-now"
+              <Link
+                href="/developers"
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border border-line bg-card px-5 py-3.5 text-[14.5px] font-medium text-ink transition hover:border-ink/25 hover:bg-surface"
               >
-                <span>Products</span>
-              </a>
+                <span>For Developers</span>
+              </Link>
             </div>
           </div>
 
