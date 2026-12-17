@@ -673,6 +673,52 @@
   animation: th-env-ring 4.4s ease-out infinite;
 }
 
+@keyframes th-cta-sheen {
+  0%,
+  64% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  96% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes th-arrow-nudge-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+.th-cta-sheen {
+  animation: th-cta-sheen 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.th-cta-sheen-delayed {
+  animation: th-cta-sheen 4.4s cubic-bezier(0.22, 1, 0.36, 1) 2.2s infinite;
+}
+
+.th-arrow-nudge-x {
+  animation: th-arrow-nudge-x 1.8s ease-in-out infinite;
+}
+
+.group:hover .th-arrow-nudge-x {
+  animation: none;
+  transform: translateX(4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .th-fade-msg,
   .th-fade-check,
@@ -717,6 +763,9 @@
   }
 
   .th-arrow-nudge,
+  .th-arrow-nudge-x,
+  .th-cta-sheen,
+  .th-cta-sheen-delayed,
   .th-hg-body,
   .th-hg-top,
   .th-hg-bot,
@@ -732,6 +781,8 @@
   }
 
   .th-hg-stream,
+  .th-cta-sheen,
+  .th-cta-sheen-delayed,
   .th-env-doc,
   .th-env-flap-back,
   .th-env-ring {
