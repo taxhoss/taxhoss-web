@@ -86,9 +86,16 @@ curl -X POST https://www.taxhoss.com/api/v1/7004/validate \
   }'
 ```
 
-Full API docs, OpenAPI 3.1, MCP & AI benchmark:
+Full API docs, OpenAPI 3.1, MCP, AI benchmark & filing guides:
 - Form 7004 e-File API & Comparison: [taxhoss.com/form-7004-api](https://www.taxhoss.com/form-7004-api)
 - Live Streamable HTTP MCP Endpoint: `https://www.taxhoss.com/api/mcp`
+- Free IRS 4-Character Business Name Control Lookup: [taxhoss.com/irs-name-control](https://www.taxhoss.com/irs-name-control)
+- How to File an AI-Prepared Tax Extension (ChatGPT / Claude / Gemini): [taxhoss.com/file-ai-prepared-tax-extension](https://www.taxhoss.com/file-ai-prepared-tax-extension)
+- Upload & Transmit a Completed Form 7004 PDF (No Re-Typing): [taxhoss.com/transmit-form-7004-pdf](https://www.taxhoss.com/transmit-form-7004-pdf)
+- TurboTax Form 7004 Standalone Guide & Alternatives Under $10: [taxhoss.com/turbotax-form-7004-standalone](https://www.taxhoss.com/turbotax-form-7004-standalone)
+- Multi-LLC Form 7004 Bulk Extensions ($9 Flat Each): [taxhoss.com/multi-llc-form-7004-extension](https://www.taxhoss.com/multi-llc-form-7004-extension)
+- Form 1065 / 1120-S Late-Filing Penalty Calculator: [taxhoss.com/penalty-calculator](https://www.taxhoss.com/penalty-calculator)
+- 50-State Form 7004 Conformity Guide: [taxhoss.com/state-business-tax-extensions](https://www.taxhoss.com/state-business-tax-extensions)
 - AI Extension A/B Benchmark (ExtensionBench-20): [taxhoss.com/ai-tax-extension-benchmark](https://www.taxhoss.com/ai-tax-extension-benchmark)
 - OpenAPI: `https://www.taxhoss.com/openapi.json`
 - Remote MCP Spec: `https://www.taxhoss.com/mcp-spec.json`

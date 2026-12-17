@@ -21,6 +21,19 @@ Pre-launch landing page, live stateless Form 7004 validation & sandbox API (`/ap
   - `public/robots.txt` — Explicitly allows search and AI crawlers
   - `scripts/submit-indexnow.mjs` (`npm run indexnow`) — Submits all canonical HTML URLs to IndexNow
 
+## Live Web Tools & Filing Guides
+
+- **Free Form 7004 Pre-Flight Checker:** https://www.taxhoss.com/form-7004-checker
+- **Free IRS 4-Character Business Name Control Lookup:** https://www.taxhoss.com/irs-name-control
+- **How to File an AI-Prepared Tax Extension (ChatGPT / Claude / Gemini):** https://www.taxhoss.com/file-ai-prepared-tax-extension
+- **Upload & Transmit a Completed Form 7004 PDF (No Re-Typing):** https://www.taxhoss.com/transmit-form-7004-pdf
+- **TurboTax Form 7004 Standalone Guide & Alternatives Under $10:** https://www.taxhoss.com/turbotax-form-7004-standalone
+- **Multi-LLC Form 7004 Extensions ($9 Flat Each):** https://www.taxhoss.com/multi-llc-form-7004-extension
+- **Form 1065 / 1120-S Late-Filing Penalty Calculator:** https://www.taxhoss.com/penalty-calculator
+- **50-State Form 7004 Conformity Guide:** https://www.taxhoss.com/state-business-tax-extensions
+- **Open-Source npm Validator:** [`@taxhoss/form-7004-validator`](https://www.npmjs.com/package/@taxhoss/form-7004-validator) · [`taxhoss/form-7004-validator`](https://github.com/taxhoss/form-7004-validator)
+- **Remote MCP Server Repo:** [`taxhoss/form-7004-mcp`](https://github.com/taxhoss/form-7004-mcp)
+
 ## Local Development
 
 ```bash
