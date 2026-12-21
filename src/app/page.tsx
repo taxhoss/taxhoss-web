@@ -43,9 +43,21 @@ export default function HomePage() {
           <div className="mt-9 flex items-center justify-center">
             <a
               href="#hoss-machine"
-              className="th-amber-glow transform rounded-full bg-amber-500 px-12 py-5 text-lg font-extrabold text-slate-950 transition hover:scale-[1.02] hover:bg-amber-400 sm:text-xl"
+              className="th-amber-glow inline-flex transform items-center gap-2.5 rounded-full bg-amber-500 px-12 py-5 text-lg font-extrabold text-slate-950 transition hover:scale-[1.02] hover:bg-amber-400 sm:text-xl"
             >
-              File Now &rarr;
+              <span>File Now</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                className="th-arrow-nudge h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M8 3V13M4.5 9.5L8 13L11.5 9.5" />
+              </svg>
             </a>
           </div>
         </div>
