@@ -806,8 +806,20 @@
   .th-spark-particle,
   .th-anim-pulse-ring,
   .th-anim-hourglass,
-  .th-anim-float {
+  .th-anim-float,
+  .th-mef-check-draw,
+  .th-seal-pop {
     animation: none;
+  }
+
+  .th-mef-check-draw {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .th-seal-pop {
+    opacity: 1;
+    transform: none;
   }
 
   .th-pdf-scan-beam,
@@ -1065,4 +1077,54 @@
 
 .th-anim-float {
   animation: th-gentle-float 3s ease-in-out infinite;
+}
+
+@keyframes th-mef-check-draw {
+  0%,
+  15% {
+    stroke-dashoffset: 24;
+    opacity: 0.3;
+  }
+  45%,
+  82% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    stroke-dashoffset: 24;
+    opacity: 0.3;
+  }
+}
+
+@keyframes th-seal-pop {
+  0%,
+  25% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  42% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  50%,
+  82% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  94%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
+.th-mef-check-draw {
+  stroke-dasharray: 24;
+  animation: th-mef-check-draw 3.8s ease-in-out infinite;
+}
+
+.th-seal-pop {
+  transform-origin: 24px 27px;
+  animation: th-seal-pop 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }

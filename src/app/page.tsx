@@ -50,26 +50,63 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* On-Theme Animated 3-Icon Trust Strip */}
+        {/* Bespoke Animated 3-Icon Trust Strip */}
         <div className="mx-auto mt-14 w-full max-w-4xl border-t border-slate-800/80 pt-8">
           <div className="grid grid-cols-1 gap-8 text-center sm:grid-cols-3">
-            {/* 1. IRS MeF ATS Approval */}
+            {/* 1. Self-drawing IRS MeF Verification Check */}
             <div className="flex flex-col items-center">
-              <div className="th-anim-pulse-ring mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-amber-500/35 bg-amber-500/10 text-amber-400">
-                <svg
-                  aria-hidden="true"
-                  className="h-6 w-6"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
+              <svg
+                aria-hidden="true"
+                className="mb-3 h-12 w-12"
+                viewBox="0 0 48 48"
+                fill="none"
+              >
+                <rect
+                  x="11"
+                  y="7"
+                  width="26"
+                  height="34"
+                  rx="4"
+                  fill="#0F172A"
+                  stroke="#334155"
+                  strokeWidth="1.8"
+                />
+                <line
+                  x1="17"
+                  y1="15"
+                  x2="31"
+                  y2="15"
+                  stroke="#475569"
                   strokeWidth="1.8"
                   strokeLinecap="round"
+                />
+                <line
+                  x1="17"
+                  y1="20"
+                  x2="26"
+                  y2="20"
+                  stroke="#475569"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+                <circle
+                  cx="24"
+                  cy="31"
+                  r="7"
+                  fill="#F59E0B"
+                  fillOpacity="0.15"
+                  stroke="#F59E0B"
+                  strokeWidth="1.6"
+                />
+                <path
+                  d="M20.5 31.2 L23 33.7 L27.8 28.6"
+                  stroke="#FBBF24"
+                  strokeWidth="2"
+                  strokeLinecap="round"
                   strokeLinejoin="round"
-                >
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </div>
+                  className="th-mef-check-draw"
+                />
+              </svg>
               <div className="text-sm font-bold text-white">
                 IRS MeF ATS Approval
               </div>
@@ -78,25 +115,69 @@ export default function HomePage() {
               </span>
             </div>
 
-            {/* 2. File in Under One Minute */}
+            {/* 2. Draining Amber Sand Hourglass */}
             <div className="flex flex-col items-center">
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-amber-500/35 bg-amber-500/10 text-amber-400">
-                <svg
-                  aria-hidden="true"
-                  className="th-anim-hourglass h-6 w-6"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M5 22h14" />
-                  <path d="M5 2h14" />
-                  <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
-                  <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
-                </svg>
-              </div>
+              <svg
+                aria-hidden="true"
+                className="mb-3 h-12 w-12"
+                viewBox="0 0 48 48"
+                fill="none"
+              >
+                <g className="th-hg-body">
+                  <line
+                    x1="13"
+                    y1="8.5"
+                    x2="35"
+                    y2="8.5"
+                    stroke="#94A3B8"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1="13"
+                    y1="39.5"
+                    x2="35"
+                    y2="39.5"
+                    stroke="#94A3B8"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M16 9.5v4.5c0 4.5 5 7.5 8 10 3-2.5 8-5.5 8-10V9.5"
+                    fill="#0F172A"
+                    stroke="#CBD5E1"
+                    strokeWidth="1.7"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M16 38.5V34c0-4.5 5-7.5 8-10 3 2.5 8 5.5 8 10v4.5"
+                    fill="#0F172A"
+                    stroke="#CBD5E1"
+                    strokeWidth="1.7"
+                    strokeLinejoin="round"
+                  />
+                  <polygon
+                    points="18.2,13.5 29.8,13.5 24,22.2"
+                    fill="#F59E0B"
+                    className="th-hg-top"
+                  />
+                  <line
+                    x1="24"
+                    y1="24"
+                    x2="24"
+                    y2="36.5"
+                    stroke="#FBBF24"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    className="th-hg-stream"
+                  />
+                  <path
+                    d="M18 37.2 Q24 29.2 30 37.2 Z"
+                    fill="#F59E0B"
+                    className="th-hg-bot"
+                  />
+                </g>
+              </svg>
               <div className="text-sm font-bold text-white">
                 File in Under One Minute
               </div>
@@ -105,23 +186,48 @@ export default function HomePage() {
               </span>
             </div>
 
-            {/* 3. IRS-Grade Data Security */}
+            {/* 3. Sealed Amber Tax Envelope */}
             <div className="flex flex-col items-center">
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-amber-500/35 bg-amber-500/10 text-amber-400">
-                <svg
-                  aria-hidden="true"
-                  className="th-anim-float h-6 w-6"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
+              <svg
+                aria-hidden="true"
+                className="mb-3 h-12 w-12"
+                viewBox="0 0 48 48"
+                fill="none"
+              >
+                <rect
+                  x="8"
+                  y="15"
+                  width="32"
+                  height="22"
+                  rx="3"
+                  fill="#0F172A"
+                  stroke="#CBD5E1"
+                  strokeWidth="1.7"
+                />
+                <path
+                  d="M8.5 16.5 L24 27 L39.5 16.5"
+                  stroke="#94A3B8"
+                  strokeWidth="1.6"
                   strokeLinejoin="round"
-                >
-                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </svg>
-              </div>
+                />
+                <g className="th-seal-pop">
+                  <circle
+                    cx="24"
+                    cy="27"
+                    r="6.5"
+                    fill="#F59E0B"
+                    stroke="#0B1120"
+                    strokeWidth="1.8"
+                  />
+                  <path
+                    d="M21.2 27.1 L23.1 29 L27 25"
+                    stroke="#0B1120"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </g>
+              </svg>
               <div className="text-sm font-bold text-white">
                 IRS-Grade Data Security
               </div>
