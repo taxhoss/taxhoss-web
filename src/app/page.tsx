@@ -136,42 +136,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SCREEN 2 (BELOW THE FOLD): QUOTE + CPA FOUNDER + NO ACCOUNTS / FLAT PRICE TABLE */}
+      {/* SCREEN 2 (BELOW THE FOLD): NO ACCOUNTS / FLAT PRICE TABLE */}
       <section
         id="page-2"
-        className="flex min-h-[calc(100svh-4rem)] flex-col justify-center border-b border-slate-200 bg-white px-4 py-20 text-slate-900 sm:px-6"
+        className="flex flex-col justify-center border-b border-slate-200 bg-white px-4 py-20 text-slate-900 sm:px-6 sm:py-24"
       >
         <div className="mx-auto max-w-3xl text-center">
-          {/* Editorial Quote */}
-          <blockquote className="mx-auto max-w-2xl font-serif text-xl italic leading-relaxed text-slate-800 sm:text-2xl">
-            &ldquo;Your AI Assistant can help draft a tax form in seconds&mdash;it
-            just can&rsquo;t file it.
-            <br className="hidden sm:inline" />
-            TaxHoss is built to validate and transmit it to the IRS.&rdquo;
-          </blockquote>
-
-          {/* CPA Founder Pill */}
-          <Link
-            href="/about"
-            className="mt-6 inline-flex items-center gap-3 rounded-full border border-slate-800 bg-[#0B1120] px-4 py-2 shadow-sm transition hover:bg-slate-900"
-          >
-            <Image
-              src="/images/james-speroni.jpg"
-              alt={SITE_CONFIG.reviewer.displayTitle}
-              width={36}
-              height={36}
-              className="h-9 w-9 rounded-full border-2 border-amber-400 object-cover object-top"
-            />
-            <span className="text-sm font-semibold text-white">
-              {SITE_CONFIG.reviewer.displayTitle}
-            </span>
-            <span className="rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
-              Founder
-            </span>
-          </Link>
-
           {/* Stacked Headline */}
-          <h2 className="mt-14 text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0B1120] sm:text-5xl">
+          <h2 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0B1120] sm:text-5xl">
             No Accounts Required.
             <br />
             No Upselling.
@@ -275,10 +247,10 @@ export default function HomePage() {
                 className="h-14 w-14 shrink-0 rounded-full border-2 border-amber-400 object-cover object-top"
               />
               <div>
-                <p className="text-sm font-medium leading-relaxed text-slate-100 sm:text-base">
-                  &ldquo;I built TaxHoss so you don&rsquo;t have to pay
-                  $20&ndash;$35 or create an account just to transmit a 1-page
-                  IRS extension.&rdquo;
+                <p className="font-serif text-base italic leading-relaxed text-slate-100 sm:text-lg">
+                  &ldquo;Your AI Assistant can help draft a tax form in
+                  seconds&mdash;it just can&rsquo;t file it. TaxHoss is built to
+                  validate and transmit it to the IRS.&rdquo;
                 </p>
                 <p className="mt-1.5 text-xs font-semibold text-amber-400 group-hover:underline">
                   {SITE_CONFIG.reviewer.displayTitle} &bull; Founder (
