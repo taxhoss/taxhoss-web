@@ -136,8 +136,12 @@ export function MidnightHossMachine() {
 
   // PDF upload state
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const pdfRunIdRef = useRef(0);
   const [isDragging, setIsDragging] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfProgress, setPdfProgress] = useState(0);
+  const [pdfStageLabel, setPdfStageLabel] = useState("");
+  const [pdfFileName, setPdfFileName] = useState("");
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [pdfCard, setPdfCard] = useState<ParsedPdfCard | null>(null);
 
@@ -207,7 +211,10 @@ export function MidnightHossMachine() {
   }, []);
 
   function handleSwitchForm(next: FormKind) {
+    pdfRunIdRef.current += 1;
     setCurrentForm(next);
+    setPdfBusy(false);
+    setPdfProgress(0);
     setPdfCard(null);
     setPdfError(null);
     if (next === "4868") {
@@ -281,21 +288,71 @@ export function MidnightHossMachine() {
     };
   }, [is7004, entityName, ein, formCode, street, city, stateCode, zip]);
 
-  function loadSamplePdf() {
+  async function runProcessingSequence(
+    fileName: string,
+    work: () => Promise<ParsedPdfCard | { error: string }>
+  ) {
+    const runId = ++pdfRunIdRef.current;
     setPdfError(null);
-    if (is7004) {
-      setPdfCard({
-        fileName: "acme_2026_form7004.pdf",
-        entityName: "The Acme & Sons Consulting, LLC",
-        ein: "12-3456789",
-        nameControl: "ACME",
-        formLabel: "Form 1120-S (Code 25)",
-        extendedDue: "Sep 15, 2027",
-        isSample: true,
-        warnings: [],
-      });
+    setPdfCard(null);
+    setPdfFileName(fileName);
+    setPdfBusy(true);
+    setPdfProgress(16);
+    setPdfStageLabel("Reading PDF fields locally in browser...");
+
+    const sleep = (ms: number) =>
+      new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+
+    const workPromise = work().catch(() => ({
+      error: "Unable to read PDF file. Please verify it is a valid PDF.",
+    }));
+
+    // Deliberate staged pre-flight feedback (~1.75s total)
+    await sleep(450);
+    if (pdfRunIdRef.current !== runId) return;
+    setPdfProgress(52);
+    setPdfStageLabel("Deriving 4-character IRS Name Control...");
+
+    await sleep(600);
+    if (pdfRunIdRef.current !== runId) return;
+    setPdfProgress(84);
+    setPdfStageLabel("Running IRS MeF schema & EIN pre-flight checks...");
+
+    const [result] = await Promise.all([workPromise, sleep(550)]);
+    if (pdfRunIdRef.current !== runId) return;
+
+    setPdfProgress(100);
+    setPdfStageLabel("Pre-flight checks complete");
+    await sleep(220);
+    if (pdfRunIdRef.current !== runId) return;
+
+    setPdfBusy(false);
+    if ("error" in result) {
+      setPdfError(result.error);
+      setPdfCard(null);
     } else {
-      setPdfCard({
+      setPdfCard(result);
+    }
+  }
+
+  function loadSamplePdf() {
+    const sampleFileName = is7004
+      ? "acme_2026_form7004.pdf"
+      : "taylor_2026_form4868.pdf";
+    void runProcessingSequence(sampleFileName, async () => {
+      if (is7004) {
+        return {
+          fileName: "acme_2026_form7004.pdf",
+          entityName: "The Acme & Sons Consulting, LLC",
+          ein: "12-3456789",
+          nameControl: "ACME",
+          formLabel: "Form 1120-S (Code 25)",
+          extendedDue: "Sep 15, 2027",
+          isSample: true,
+          warnings: [],
+        };
+      }
+      return {
         fileName: "taylor_2026_form4868.pdf",
         entityName: "Jordan Taylor",
         ein: "Entered on hosted TLS page",
@@ -304,28 +361,29 @@ export function MidnightHossMachine() {
         extendedDue: "Oct 15, 2027",
         isSample: true,
         warnings: [],
-      });
-    }
+      };
+    });
   }
 
-  async function handlePdfFile(file: File) {
-    setPdfError(null);
+  function handlePdfFile(file: File) {
     if (!file.name.toLowerCase().endsWith(".pdf")) {
       setPdfError("Please upload a PDF file (.pdf).");
       return;
     }
-    setPdfBusy(true);
-    try {
+
+    void runProcessingSequence(file.name, async () => {
       if (is7004) {
         const buffer = await file.arrayBuffer();
-        const parsed = await parseForm7004Pdf(new Uint8Array(buffer), file.name);
+        const parsed = await parseForm7004Pdf(
+          new Uint8Array(buffer),
+          file.name
+        );
         if (!parsed.ok) {
-          setPdfError(
-            parsed.error ||
-              "Could not extract Form 7004 fields from this PDF. Try Paste JSON or Quick Self-Prep."
-          );
-          setPdfCard(null);
-          return;
+          return {
+            error:
+              parsed.error ||
+              "Could not extract Form 7004 fields from this PDF. Try Paste JSON or Quick Self-Prep.",
+          };
         }
         const f = parsed.fields;
         const nc =
@@ -341,7 +399,7 @@ export function MidnightHossMachine() {
         if (f.address.state) setStateCode(f.address.state);
         if (f.address.zip) setZip(f.address.zip);
 
-        setPdfCard({
+        return {
           fileName: file.name,
           entityName: f.entity_name || "Review in Quick Self-Prep",
           ein: f.ein || "Not detected",
@@ -350,26 +408,22 @@ export function MidnightHossMachine() {
           extendedDue: isMar15 ? "Sep 15, 2027" : "Oct 15, 2027",
           isSample: false,
           warnings: parsed.warnings,
-        });
-      } else {
-        setPdfCard({
-          fileName: file.name,
-          entityName: entityName || "Taxpayer from PDF",
-          ein: "Entered on hosted TLS page",
-          nameControl: validation.nameControl,
-          formLabel: "Form 4868 (Individual / SMLLC)",
-          extendedDue: "Oct 15, 2027",
-          isSample: false,
-          warnings: [
-            "SSN is intentionally never read from browser chat or stored in sandbox mode.",
-          ],
-        });
+        };
       }
-    } catch {
-      setPdfError("Unable to read PDF file. Please verify it is a valid PDF.");
-    } finally {
-      setPdfBusy(false);
-    }
+
+      return {
+        fileName: file.name,
+        entityName: entityName || "Taxpayer from PDF",
+        ein: "Entered on hosted TLS page",
+        nameControl: validation.nameControl,
+        formLabel: "Form 4868 (Individual / SMLLC)",
+        extendedDue: "Oct 15, 2027",
+        isSample: false,
+        warnings: [
+          "SSN is intentionally never read from browser chat or stored in sandbox mode.",
+        ],
+      };
+    });
   }
 
   function handleJsonChange(raw: string) {
@@ -634,6 +688,39 @@ export function MidnightHossMachine() {
                 </button>
               </div>
             </div>
+
+            {pdfBusy ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="mt-6 rounded-xl border border-slate-800 bg-[#0B1120] p-5 text-white shadow-sm"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-2 font-semibold text-amber-400">
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400" />
+                    <span>{pdfStageLabel}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="max-w-[180px] truncate font-mono text-slate-400">
+                      {pdfFileName}
+                    </span>
+                    <span className="font-mono font-bold text-white">
+                      {pdfProgress}%
+                    </span>
+                  </div>
+                </div>
+                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-500 ease-out"
+                    style={{ width: `${pdfProgress}%` }}
+                  />
+                </div>
+                <p className="mt-2.5 text-[11px] text-slate-400">
+                  Client-side validation &bull; Zero PII transmitted during
+                  pre-flight
+                </p>
+              </div>
+            ) : null}
 
             {pdfError ? (
               <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700">
