@@ -7,6 +7,7 @@ import {
   MidnightHossMachine,
   MidnightPriceTable,
 } from "@/components/MidnightHossMachine";
+import { MidnightHeroHeadline } from "@/components/MidnightHeroHeadline";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -27,14 +28,7 @@ export default function HomePage() {
       >
         {/* Top Hero Block */}
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-6xl">
-            File your business
-            <br />
-            <span className="whitespace-nowrap text-amber-400">
-              tax extension
-            </span>{" "}
-            for $9.
-          </h1>
+          <MidnightHeroHeadline />
 
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
             Upload a completed PDF, paste JSON, or self-prep online.
