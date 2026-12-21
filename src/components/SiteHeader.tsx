@@ -114,9 +114,13 @@ const DROPDOWN_MENUS: Record<PrimaryNavSectionSlug, DropdownItem[]> = {
 
 interface SiteHeaderProps {
   animateEntrance?: boolean;
+  theme?: "light" | "dark";
 }
 
-export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
+export function SiteHeader({
+  animateEntrance = false,
+  theme = "light",
+}: SiteHeaderProps) {
   const pathname = usePathname();
   const activeGuide = REFERENCE_GUIDES.find((g) => g.href === pathname);
   const [openMenu, setOpenMenu] = useState<PrimaryNavSectionSlug | null>(null);
@@ -152,6 +156,251 @@ export function SiteHeader({ animateEntrance = false }: SiteHeaderProps) {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
+
+  if (theme === "dark") {
+    const infoHubItems = DROPDOWN_MENUS["information-hub"];
+    const isInfoOpen = openMenu === "information-hub";
+
+    function jumpToForm(form: "7004" | "4868") {
+      setOpenMenu(null);
+      setMobileOpen(false);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(
+          new CustomEvent("taxhoss:select-form", { detail: form })
+        );
+        const el = document.getElementById("hoss-machine");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    }
+
+    return (
+      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0B1120]/95 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          <Link
+            href="/"
+            className="inline-flex shrink-0 items-center gap-2.5 text-lg font-bold tracking-tight text-white"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-500/40 bg-amber-500/15 text-sm font-black text-amber-400">
+              TH
+            </span>
+            <span>TaxHoss</span>
+          </Link>
+
+          {/* Desktop Dark Nav */}
+          <nav
+            ref={navRef}
+            aria-label="Primary"
+            className="hidden items-center gap-7 text-sm text-slate-300 md:flex"
+          >
+            <button
+              type="button"
+              onClick={() => jumpToForm("7004")}
+              className="cursor-pointer transition hover:text-white"
+            >
+              Form 7004
+            </button>
+            <button
+              type="button"
+              onClick={() => jumpToForm("4868")}
+              className="cursor-pointer transition hover:text-white"
+            >
+              Form 4868
+            </button>
+            <a href="#pricing" className="transition hover:text-white">
+              Pricing
+            </a>
+
+            {/* Preserve Information Hub dropdown for SEO & CPA guides */}
+            <div className="relative">
+              <button
+                type="button"
+                aria-expanded={isInfoOpen}
+                aria-haspopup="menu"
+                onClick={() =>
+                  setOpenMenu((prev) =>
+                    prev === "information-hub" ? null : "information-hub"
+                  )
+                }
+                className={`inline-flex cursor-pointer items-center gap-1 transition ${
+                  isInfoOpen ? "text-white" : "hover:text-white"
+                }`}
+              >
+                <span>Guides</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 12 12"
+                  className={`h-3 w-3 transition-transform duration-200 ${
+                    isInfoOpen ? "rotate-180 text-white" : "text-slate-400"
+                  }`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M3 4.5L6 7.5L9 4.5" />
+                </svg>
+              </button>
+
+              <div
+                role="menu"
+                data-open={isInfoOpen ? "true" : "false"}
+                className="th-dropdown absolute right-0 top-full mt-3 max-h-[70vh] w-[270px] overflow-y-auto rounded-xl border border-slate-800 bg-[#0F172A] shadow-2xl"
+              >
+                <ul className="divide-y divide-slate-800/80">
+                  {infoHubItems
+                    .filter((item) => !item.placeholder && item.href)
+                    .map((item) => (
+                      <li key={item.href} role="none">
+                        <Link
+                          role="menuitem"
+                          href={item.href!}
+                          onClick={() => setOpenMenu(null)}
+                          className="group block px-4 py-3 text-left transition-colors hover:bg-slate-800/70"
+                        >
+                          <span className="block text-sm font-semibold text-white">
+                            {item.label}
+                          </span>
+                          {item.description ? (
+                            <span className="mt-0.5 block text-xs text-slate-400">
+                              {item.description}
+                            </span>
+                          ) : null}
+                        </Link>
+                      </li>
+                    ))}
+                  <li role="none">
+                    <Link
+                      role="menuitem"
+                      href="/other"
+                      onClick={() => setOpenMenu(null)}
+                      className="group block px-4 py-3 text-left transition-colors hover:bg-slate-800/70"
+                    >
+                      <span className="block text-sm font-semibold text-amber-400">
+                        All Tools &amp; Sitemap &rarr;
+                      </span>
+                      <span className="mt-0.5 block text-xs text-slate-400">
+                        Pre-flight checker, API, MCP &amp; calculators
+                      </span>
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <a href="#founder" className="transition hover:text-white">
+              About
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <a
+              href="#hoss-machine"
+              className="rounded-full bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
+            >
+              File Now
+            </a>
+            <button
+              type="button"
+              aria-label={
+                mobileOpen ? "Close navigation menu" : "Open navigation menu"
+              }
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-dark-nav-drawer"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition hover:bg-slate-800 md:hidden"
+            >
+              {mobileOpen ? (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                >
+                  <path d="M5 5L15 15M15 5L5 15" />
+                </svg>
+              ) : (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                >
+                  <path d="M3.5 5.5H16.5M3.5 10H16.5M3.5 14.5H16.5" />
+                </svg>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Dark Mobile Drawer */}
+        {mobileOpen ? (
+          <div
+            id="mobile-dark-nav-drawer"
+            className="border-t border-slate-800 bg-[#0B1120] md:hidden"
+          >
+            <nav
+              aria-label="Mobile navigation"
+              className="mx-auto max-w-6xl space-y-1 px-4 py-3 text-sm text-slate-200"
+            >
+              <button
+                type="button"
+                onClick={() => jumpToForm("7004")}
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left font-medium hover:bg-slate-800/70"
+              >
+                <span>Form 7004 ($9)</span>
+                <span className="text-amber-400">&rarr;</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => jumpToForm("4868")}
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left font-medium hover:bg-slate-800/70"
+              >
+                <span>Form 4868 ($5)</span>
+                <span className="text-amber-400">&rarr;</span>
+              </button>
+              <a
+                href="#pricing"
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-lg px-3 py-2.5 font-medium hover:bg-slate-800/70"
+              >
+                Pricing
+              </a>
+              <Link
+                href="/information-hub/extensions"
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-lg px-3 py-2.5 font-medium hover:bg-slate-800/70"
+              >
+                Extension Guides
+              </Link>
+              <Link
+                href="/information-hub/research"
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-lg px-3 py-2.5 font-medium hover:bg-slate-800/70"
+              >
+                Research &amp; IRS Data
+              </Link>
+              <Link
+                href="/about"
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-lg px-3 py-2.5 font-medium hover:bg-slate-800/70"
+              >
+                About James Speroni, CPA
+              </Link>
+            </nav>
+          </div>
+        ) : null}
+      </header>
+    );
+  }
 
   return (
     <header className="relative z-40">

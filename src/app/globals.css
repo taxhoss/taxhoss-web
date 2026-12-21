@@ -803,7 +803,10 @@
   .th-pdf-stamp-pop,
   .th-pdf-check-draw,
   .th-cta-ready-pulse,
-  .th-spark-particle {
+  .th-spark-particle,
+  .th-anim-pulse-ring,
+  .th-anim-hourglass,
+  .th-anim-float {
     animation: none;
   }
 
@@ -1008,4 +1011,58 @@
   opacity: 0;
   will-change: transform, opacity;
   animation: th-spark-fly var(--sd, 960ms) cubic-bezier(0.12, 0.72, 0.26, 1) var(--sdelay, 260ms) forwards;
+}
+
+/* Midnight + Amber Homepage Theme */
+.th-amber-glow {
+  box-shadow: 0 0 28px rgba(245, 158, 11, 0.28);
+}
+
+.th-midnight-hero-bg {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.08), transparent 50%),
+    radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.05), transparent 50%);
+}
+
+@keyframes th-pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+  }
+}
+
+@keyframes th-flip-hourglass {
+  0%,
+  65% {
+    transform: rotate(0deg);
+  }
+  80%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes th-gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.th-anim-pulse-ring {
+  animation: th-pulse-ring 2.6s ease-in-out infinite;
+}
+
+.th-anim-hourglass {
+  animation: th-flip-hourglass 4.5s ease-in-out infinite;
+}
+
+.th-anim-float {
+  animation: th-gentle-float 3s ease-in-out infinite;
 }
