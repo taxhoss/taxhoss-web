@@ -139,7 +139,7 @@ export function MidnightHossMachine() {
   const pdfRunIdRef = useRef(0);
   const [isDragging, setIsDragging] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
-  const [pdfProgress, setPdfProgress] = useState(0);
+  const [pdfStep, setPdfStep] = useState(0);
   const [pdfStageLabel, setPdfStageLabel] = useState("");
   const [pdfFileName, setPdfFileName] = useState("");
   const [pdfError, setPdfError] = useState<string | null>(null);
@@ -214,7 +214,7 @@ export function MidnightHossMachine() {
     pdfRunIdRef.current += 1;
     setCurrentForm(next);
     setPdfBusy(false);
-    setPdfProgress(0);
+    setPdfStep(0);
     setPdfCard(null);
     setPdfError(null);
     if (next === "4868") {
@@ -297,7 +297,7 @@ export function MidnightHossMachine() {
     setPdfCard(null);
     setPdfFileName(fileName);
     setPdfBusy(true);
-    setPdfProgress(16);
+    setPdfStep(0);
     setPdfStageLabel("Reading PDF fields locally in browser...");
 
     const sleep = (ms: number) =>
@@ -307,21 +307,24 @@ export function MidnightHossMachine() {
       error: "Unable to read PDF file. Please verify it is a valid PDF.",
     }));
 
-    // Deliberate staged pre-flight feedback (~1.75s total)
-    await sleep(450);
+    // Deliberate 3-segment staged pre-flight feedback (~1.75s total)
+    await sleep(120);
     if (pdfRunIdRef.current !== runId) return;
-    setPdfProgress(52);
+    setPdfStep(1);
+
+    await sleep(480);
+    if (pdfRunIdRef.current !== runId) return;
+    setPdfStep(2);
     setPdfStageLabel("Deriving 4-character IRS Name Control...");
 
-    await sleep(600);
+    await sleep(580);
     if (pdfRunIdRef.current !== runId) return;
-    setPdfProgress(84);
+    setPdfStep(3);
     setPdfStageLabel("Running IRS MeF schema & EIN pre-flight checks...");
 
-    const [result] = await Promise.all([workPromise, sleep(550)]);
+    const [result] = await Promise.all([workPromise, sleep(520)]);
     if (pdfRunIdRef.current !== runId) return;
 
-    setPdfProgress(100);
     setPdfStageLabel("Pre-flight checks complete");
     await sleep(220);
     if (pdfRunIdRef.current !== runId) return;
@@ -693,32 +696,51 @@ export function MidnightHossMachine() {
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-6 rounded-xl border border-slate-800 bg-[#0B1120] p-5 text-white shadow-sm"
+                className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5 text-slate-900"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <div className="flex items-center gap-2 font-semibold text-amber-400">
-                    <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400" />
-                    <span>{pdfStageLabel}</span>
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-bold text-slate-900">
+                    {pdfStageLabel}
+                  </span>
+                  <span className="max-w-[200px] truncate font-mono text-slate-500">
+                    {pdfFileName}
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <div>
+                    <div className="h-2 overflow-hidden rounded-full bg-slate-200">
+                      <div
+                        className="h-full rounded-full bg-amber-500 transition-all duration-500 ease-out"
+                        style={{ width: pdfStep >= 1 ? "100%" : "0%" }}
+                      />
+                    </div>
+                    <div className="mt-1.5 text-[11px] font-semibold text-slate-600">
+                      1. Read PDF
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="max-w-[180px] truncate font-mono text-slate-400">
-                      {pdfFileName}
-                    </span>
-                    <span className="font-mono font-bold text-white">
-                      {pdfProgress}%
-                    </span>
+                  <div>
+                    <div className="h-2 overflow-hidden rounded-full bg-slate-200">
+                      <div
+                        className="h-full rounded-full bg-amber-500 transition-all duration-500 ease-out"
+                        style={{ width: pdfStep >= 2 ? "100%" : "0%" }}
+                      />
+                    </div>
+                    <div className="mt-1.5 text-[11px] font-semibold text-slate-600">
+                      2. Name Control
+                    </div>
+                  </div>
+                  <div>
+                    <div className="h-2 overflow-hidden rounded-full bg-slate-200">
+                      <div
+                        className="h-full rounded-full bg-emerald-500 transition-all duration-500 ease-out"
+                        style={{ width: pdfStep >= 3 ? "100%" : "0%" }}
+                      />
+                    </div>
+                    <div className="mt-1.5 text-[11px] font-semibold text-slate-600">
+                      3. MeF Check
+                    </div>
                   </div>
                 </div>
-                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-500 ease-out"
-                    style={{ width: `${pdfProgress}%` }}
-                  />
-                </div>
-                <p className="mt-2.5 text-[11px] text-slate-400">
-                  Client-side validation &bull; Zero PII transmitted during
-                  pre-flight
-                </p>
               </div>
             ) : null}
 
